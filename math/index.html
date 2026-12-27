@@ -125,8 +125,7 @@ select{font:inherit;color:inherit;font-size:17px;min-height:48px;width:100%;bord
 .sent{font-size:clamp(23px,6.4vw,32px);line-height:1.45;direction:ltr}.sent .slot{display:inline-block;min-width:3.2em;border-bottom:4px dashed var(--ink);line-height:1.1}.sent .slot.ok{border:0;color:var(--deep);min-width:0}
 .pass{direction:ltr;text-align:start;background:#fff;border-radius:20px;padding:14px 16px;font-size:clamp(18px,4.8vw,22px);line-height:1.5;font-weight:400}
 .ask{font-size:21px;unicode-bidi:plaintext}
-[data-he]{cursor:pointer;text-decoration:underline dotted #a99bbd 2px;text-underline-offset:5px}
-.mean{font-size:18px;min-height:40px;background:#fff;padding:4px 16px;margin-inline:auto}
+[data-say]{cursor:pointer;text-decoration:underline dotted #a99bbd 2px;text-underline-offset:5px}
 .said{font-size:clamp(34px,10vw,50px);font-weight:600;line-height:1.1;direction:ltr}
 .words{direction:ltr;display:grid;gap:10px}.words button{font-size:24px;font-weight:600;min-height:60px;box-shadow:0 5px 0 #e2cd80}.words.long button{font-size:19px;font-weight:500;text-align:start;line-height:1.3}
 .words button:disabled{opacity:.35;text-decoration:line-through}
@@ -202,7 +201,7 @@ en:{other:'עברית',grown:'Grown-ups',title:'Learning Meadow',count:n=>n===1?
  pen:'Writing paper',colors:['Dark pen','Pink pen','Blue pen'],rub:'Eraser',undo:'Undo',clear:'Clean page',swap:'Move paper to the other side',hide:'Put paper away',
  yes:['Yes!','You got it!','That works!','Nice thinking!'],retry:'Not yet. Look at the picture and try again.',
  subj:{math:'Math',read:'Reading',write:'Writing'},grade:'Grade',step:(a,b)=>`Level ${a} of ${b}`,
- word:'Hear the word',mean:'In Hebrew',yesno:['Yes','No'],match:'Which picture matches?',which:'Which word is it?',isit:'Is this true?',orderq:'Put the words in order.',traceq:'Trace the word with your finger.',freeq:'Now write it by yourself.',aloudq:'Read this to a grown-up.',readit:'I read it!',wrote:'I wrote it!',redo:'Clean',look:'Does yours look like the grey one?',space:'space',shift:'Capital letter',startover:'Start over',
+ word:'Hear the word',yesno:['Yes','No'],match:'Which picture matches?',which:'Which word is it?',isit:'Is this true?',orderq:'Put the words in order.',traceq:'Trace the word with your finger.',freeq:'Now write it by yourself.',aloudq:'Read this to a grown-up.',readit:'I read it!',wrote:'I wrote it!',redo:'Clean',look:'Does yours look like the grey one?',space:'space',shift:'Capital letter',startover:'Start over',
  row:n=>`${n} in a row!`,stuck:'You kept trying. That is how we learn!',top:g=>`You finished the last level of this grade. Grade ${g} is ready when you are!`,
  topic:'Subject and grade',gt:'Going well',ht:'Needs more practice',nogood:'Play a few rounds and this fills in.',nohard:'Nothing stands out right now.',
  mixl:'Mixing up',wkt:'Work on paper',wkp:'What was on the writing paper when an answer was wrong. Kept only on this device.',tlt:'Stories',funOn:'Celebrations are on',funOff:'Celebrations are calm',
@@ -225,7 +224,7 @@ he:{other:'English',grown:'להורים',title:'אחו הלמידה',count:n=>n=
  pen:'דף טיוטה',colors:['עט כהה','עט ורוד','עט כחול'],rub:'מחק',undo:'ביטול',clear:'דף נקי',swap:'העברת הדף לצד השני',hide:'סגירת הדף',
  yes:['כן!','נכון!','איזה יופי!','חשיבה מצוינת!'],retry:'עוד לא. אפשר להסתכל בציור ולנסות שוב.',
  subj:{math:'חשבון',read:'קריאה באנגלית',write:'כתיבה באנגלית'},grade:'כיתה',step:(a,b)=>`רמה ${a} מתוך ${b}`,
- word:'שומעים את המילה',mean:'בעברית',yesno:['Yes','No'],match:'איזה ציור מתאים?',which:'איזו מילה זאת?',isit:'זה נכון?',orderq:'מסדרים את המילים.',traceq:'עוברים על המילה עם האצבע.',freeq:'עכשיו כותבים לבד.',aloudq:'קוראים את זה בקול למבוגר.',readit:'קראתי!',wrote:'כתבתי!',redo:'ניקוי',look:'זה דומה למילה האפורה?',space:'רווח',shift:'אות גדולה',startover:'מהתחלה',
+ word:'שומעים את המילה',yesno:['Yes','No'],match:'איזה ציור מתאים?',which:'איזו מילה זאת?',isit:'זה נכון?',orderq:'מסדרים את המילים.',traceq:'עוברים על המילה עם האצבע.',freeq:'עכשיו כותבים לבד.',aloudq:'קוראים את זה בקול למבוגר.',readit:'קראתי!',wrote:'כתבתי!',redo:'ניקוי',look:'זה דומה למילה האפורה?',space:'רווח',shift:'אות גדולה',startover:'מהתחלה',
  row:n=>`${n} ברצף!`,stuck:'לא ויתרת. ככה לומדים!',top:g=>`סיימת את הרמה האחרונה בכיתה הזאת. כיתה ${g} מחכה!`,
  topic:'מקצוע וכיתה',gt:'הולך טוב',ht:'כדאי לתרגל עוד',nogood:'אחרי כמה סיבובים יופיע כאן סיכום.',nohard:'אין כרגע משהו שבולט.',
  mixl:'בלבול בין',wkt:'דף הטיוטה',wkp:'מה היה כתוב בדף כשהתשובה לא הייתה נכונה. נשמר רק במכשיר הזה.',tlt:'הסיפורים',funOn:'חגיגות פועלות',funOff:'חגיגות רגועות',
@@ -613,7 +612,6 @@ function times(a,b){return N(`${a} × ${b}`,a*b,['times',a,b])}
 
 // ---------- lessons: English reading and writing, from lessons/g1.js to g4.js ----------
 const HEB={};for(const g in window.LESSONS||{})for(const w in LESSONS[g].he)HEB[w]=HEB[w]||LESSONS[g].he[w];
-const hebrew=w=>LESSONS[R.grade]?.he[w]||HEB[w];
 const qid=q=>[q.t,q.w,q.s,q.q,q.t==='quiz'?q.p.slice(0,40):''].join('~'), FREE=['trace','aloud','story'], RANK={num:0,trace:0,hear:1,pic:1,miss:1,part:1,tiles:2,spell:3,yn:4,scene:4,gap:5,fix:5,order:6,quiz:7,dict:8,aloud:9,story:9}, CAP={trace:2,aloud:1,story:1,quiz:3,dict:3};
 function buildItems(){
   const k=R.subj+R.grade,l=levelOf(k),list=[],ids=new Set(),n={},math=R.subj==='math',seen=S.seen[k]=S.seen[k]||[];
@@ -629,7 +627,7 @@ function buildItems(){
   return list.map(ready);
 }
 function ready(q){
-  q={...q,tries:0,help:false,done:false,shown:false,wrong:[],put:[],val:'',tip:'',tap:'',mean:false,ink:[]};
+  q={...q,tries:0,help:false,done:false,shown:false,wrong:[],put:[],val:'',tip:'',ink:[]};
   const right=answerOf(q);
   if(q.t==='yn')q.opts=['yes','no'];else if(q.t==='scene')q.opts=shuffle([q.a,...q.o]).map(x=>x.join(' '));else if(q.t==='part')q.opts=[...new Set(q.parts)];
   else if(q.o)q.opts=shuffle([right,...q.o]);
@@ -640,8 +638,8 @@ function ready(q){
 const answerOf=q=>q.t==='yn'?(q.a?'yes':'no'):q.t==='scene'?q.a.join(' '):q.t==='miss'?q.w.substr(q.i,q.n):q.t==='hear'||q.t==='pic'||q.t==='spell'?q.w:q.t==='dict'?q.s:q.t==='tiles'?q.w:q.t==='order'?q.s.join(' '):q.a;
 const opening=q=>q.t==='num'?'':q.t==='yn'?T.en.isit:q.t==='scene'?T.en.match:q.t==='order'?T.en.orderq:q.t==='aloud'?T.en.aloudq:q.t==='trace'?SAY.ask(q)+' '+(q.lv>2?T.en.freeq:T.en.traceq):q.t==='pic'||q.t==='gap'?T.en.which:SAY.ask(q);
 const spoken=q=>q.t==='num'?'':q.done?SAY.done(q):q.help||q.tries?SAY.aid(q)||q.h||'':SAY.ask(q);
-function sent(s,slot=''){                                                             // words with a Hebrew meaning can be tapped
-  return s.split(' ').map(x=>{if(x.includes('___'))return x.replace('___',slot);const w=x.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g,'');return HEB[w]?`<span data-he="${w}">${x}</span>`:x}).join(' ');
+function sent(s,slot=''){                                                             // words in the lessons' word lists can be tapped to hear them
+  return s.split(' ').map(x=>{if(x.includes('___'))return x.replace('___',slot);const w=x.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g,'');return HEB[w]?`<span data-say="${w}">${x}</span>`:x}).join(' ');
 }
 const boxes={};
 function boxOf(n){if(!boxes[n]){const d=document.createElement('div');d.innerHTML=`<svg viewBox="0 0 100 100" style="position:absolute;width:100px;height:100px;visibility:hidden"><g>${PIC[n]||''}</g></svg>`;document.body.append(d);const b=d.querySelector('g').getBBox();boxes[n]=[b.x,b.y,b.width||1,b.height||1];d.remove()}return boxes[n]}
@@ -656,9 +654,8 @@ function numHint(q){
   const [k,a,b]=q.h,d=(k==='times'&&a<=10&&b<=10)?`<div class="dots">${`<div>${'<i></i>'.repeat(a)}</div>`.repeat(b)}</div>`:'';return d+`<p>${t().mh[k](a,b)}</p>`;
 }
 function drawItem(q){
-  const h=t(),w=q.w,mean=w&&hebrew(w),pic=w&&PIC[w];let b='',p='';
+  const h=t(),w=q.w,pic=w&&PIC[w];let b='',p='';
   $('help').hidden=q.done||q.help||FREE.includes(q.t);$('say').hidden=!spoken(q);$('q').dataset.t=q.t;$('q').dataset.sum='';
-  const meanBtn=mean?`<button type="button" class="mean" data-k="mean" lang="he">${q.mean||q.done?mean:h.mean}</button>`:'';
   const grid=(c,o=q.opts,show=x=>x)=>`<div class="words ${c}">${o.map((x,i)=>`<button type="button" data-k="opt" data-v="${i}" ${q.wrong.includes(x)?'disabled':''}>${show(x)}</button>`).join('')}</div>`;
   const typed=v=>`<div class="typed ${q.t==='dict'?'sm':''}">${v}<u></u></div>`;
   const bank=()=>`<div class="bank">${q.bank.map((x,i)=>`<button type="button" data-k="put" data-v="${i}" ${q.put.includes(i)?'disabled':''}>${x}</button>`).join('')}</div><div class="duo"><button type="button" data-k="undo">${h.undo}</button><button type="button" class="big" data-k="build">${h.check}</button></div>`;
@@ -667,7 +664,7 @@ function drawItem(q){
     b=q.shown?'':`<h1>${q.praise}</h1>`;
     if(pic)b+=`<div class="bigpic">${draws(pic)}</div>`;
     if(q.t==='num')b+=numEq(q,q.a);
-    else if(w)b+=`<div class="said">${w}</div>${meanBtn}`;
+    else if(w)b+=`<div class="said">${w}</div>`;
     else if(q.t==='gap')b+=`<p class="sent">${sent(q.s,`<span class="slot ok">${q.a}</span>`)}</p>`;
     else if(q.t==='scene')b+=`<div style="width:min(46vw,190px);margin-inline:auto">${scene(answerOf(q))}</div><p class="sent">${sent(q.s)}</p>`;
     else if(q.t==='yn')b+=`<p class="sent">${sent(q.s)}</p><div class="said">${q.a?'Yes':'No'}</div>`;
@@ -676,24 +673,23 @@ function drawItem(q){
     p=`<div class="next"><button type="button" class="big" data-k="next">${h.next}</button></div>`;
   }else switch(q.t){
     case 'num':b=numEq(q,q.val);p=q.opts?`<div class="opts">${q.opts.map((o,i)=>`<button type="button" data-k="opt" data-v="${i}" ${q.wrong.includes(o)?'disabled':''}>${o}</button>`).join('')}</div>`:keysHtml();break;
-    case 'hear':b=spk()+meanBtn;p=grid('');break;
+    case 'hear':b=spk();p=grid('');break;
     case 'pic':b=`<div class="bigpic">${draws(pic)}</div>`;p=grid('');break;
-    case 'miss':b=(pic?`<div class="bigpic">${draws(pic)}</div>`:spk())+`<div class="eq" style="gap:.04em">${w.slice(0,q.i)}<span class="box">&nbsp;</span>${w.slice(q.i+q.n)}</div>`+(pic?'':meanBtn);p=grid('two');break;
+    case 'miss':b=(pic?`<div class="bigpic">${draws(pic)}</div>`:spk())+`<div class="eq" style="gap:.04em">${w.slice(0,q.i)}<span class="box">&nbsp;</span>${w.slice(q.i+q.n)}</div>`;p=grid('two');break;
     case 'gap':b=`<p class="ask">${h.which}</p><p class="sent">${sent(q.s,'<span class="slot">&nbsp;</span>')}</p>`;p=grid(q.a.length>14?'long':'');break;
     case 'yn':b=`<p class="ask">${h.isit}</p><p class="sent">${sent(q.s)}</p>`;p=grid('two',q.opts,x=>x==='yes'?'Yes':'No');break;
     case 'scene':b=`<p class="ask">${h.match}</p><p class="sent">${sent(q.s)}</p>`;p=`<div class="pics">${q.opts.map((o,i)=>`<button type="button" data-k="opt" data-v="${i}" aria-label="${o}" ${q.wrong.includes(o)?'disabled':''}>${scene(o)}</button>`).join('')}</div>`;break;
     case 'part':b=`<div class="said">${w}</div><p class="ask">${q.q}</p>`;p=grid('');break;
     case 'quiz':b=`<div class="pass">${sent(q.p)}</div><p class="ask">${q.q}</p>`;p=grid('long');break;
     case 'fix':b=`<p class="ask">${q.q}</p>`;p=grid('long');break;
-    case 'tiles':b=(pic?`<div class="bigpic" style="width:96px">${draws(pic)}</div>`:'')+spk()+(pic?'':meanBtn)+tray();p=bank();break;
+    case 'tiles':b=(pic?`<div class="bigpic" style="width:96px">${draws(pic)}</div>`:'')+spk()+tray();p=bank();break;
     case 'order':b=`<p class="ask">${h.orderq}</p>`+tray();p=bank();break;
-    case 'spell':b=spk()+meanBtn+typed(q.val);p=letters(q);break;
+    case 'spell':b=spk()+typed(q.val);p=letters(q);break;
     case 'dict':b=spk()+typed(q.val);p=letters(q);break;
-    case 'trace':b=(q.lv>2?`<p class="ask">${q.look?h.look:h.freeq}</p><div class="said">${w}</div>`:`<p class="ask">${h.traceq}</p>`)+(q.tip?`<p>${q.tip}</p>`:'')+'<canvas id="trace"></canvas>'+meanBtn;p=`<div class="duo"><button type="button" data-k="wipe">${h.redo}</button><button type="button" class="big" data-k="traced">${q.look?h.wrote:h.check}</button></div>`;break;
+    case 'trace':b=(q.lv>2?`<p class="ask">${q.look?h.look:h.freeq}</p><div class="said">${w}</div>`:`<p class="ask">${h.traceq}</p>`)+(q.tip?`<p>${q.tip}</p>`:'')+'<canvas id="trace"></canvas>';p=`<div class="duo"><button type="button" data-k="wipe">${h.redo}</button><button type="button" class="big" data-k="traced">${q.look?h.wrote:h.check}</button></div>`;break;
     case 'aloud':b=`<p class="ask">${h.aloudq}</p><p class="sent">${sent(q.s)}</p>`;p=`<button type="button" class="big" style="width:100%" data-k="free">${h.readit}</button>`;break;
     case 'story':b=`<p class="ask">${q.q}</p><textarea id="tell" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="${h.tlt}"></textarea><div class="chk">${q.c.map((c,i)=>`<label><input type="checkbox" id="c${i}" ${q.put.includes(i)?'checked':''}>${c}</label>`).join('')}</div>`;p=`<button type="button" class="big" style="width:100%" data-k="free">${h.wrote}</button>`;break;
   }
-  if(q.tap)b+=`<p class="mean" style="border-radius:18px;padding-block:6px"><bdi>${q.tap}</bdi> = <bdi lang="he">${hebrew(q.tap)}</bdi></p>`;
   if(!q.done&&(q.help||q.tries)&&!FREE.includes(q.t))b+=`<div class="hint">${q.tries?`<p>${tip(q.tip)}</p>`:''}${q.t==='num'?numHint(q):`<p style="direction:ltr">${q.h}</p>`}</div>`;
   if(q.done&&R.streak>1&&!q.tries&&!q.help&&q.praise!==h.row(R.streak))b+=`<div class="streak">${h.row(R.streak)}</div>`;
   $('q').innerHTML=b;$('pad').innerHTML=p;
@@ -790,7 +786,6 @@ const ACT={
   free(q){
     if(q.t==='story'){const x=q.val.trim();if(!x)return $('tell').focus();const d=new Date();S.tales=[{d:`${d.getDate()}.${d.getMonth()+1}`,q:q.q,x:x.slice(0,2000)},...S.tales].slice(0,20)}free(q);
   },
-  mean(q){q.mean=true;draw()},
   say(q){speak(spoken(q),undefined,'en')},
   next(){next()},
 };
@@ -864,8 +859,8 @@ $('pad').onclick=e=>{
 };
 const drag=e=>{const s=e.target.closest?.('#line')||(drag.on&&$('line'));if(!s)return;const r=s.getBoundingClientRect(),m=+s.dataset.m,q=R.list[R.i];const v=Math.max(0,Math.min(m,Math.round(((e.clientX-r.left)/r.width*360-16)/(328/m))));if(v!==+q.val){q.val=v;draw()}};
 $('q').addEventListener('click',e=>{
-  if(isSum())return;const q=R.list[R.i],w=e.target.closest('[data-he]'),b=e.target.closest('[data-k]');
-  if(w){q.tap=w.dataset.he;draw();speak(q.tap+'.',undefined,'en')}else if(b)ACT[b.dataset.k]?.(q,+b.dataset.v,b.dataset.v);
+  if(isSum())return;const q=R.list[R.i],w=e.target.closest('[data-say]'),b=e.target.closest('[data-k]');
+  if(w)speak(w.dataset.say+'.',undefined,'en');else if(b)ACT[b.dataset.k]?.(q,+b.dataset.v,b.dataset.v);
 });
 $('q').addEventListener('pointerdown',e=>{if(e.target.closest('#line')){drag.on=true;drag(e)}});
 addEventListener('pointermove',e=>{if(drag.on)drag(e)});
