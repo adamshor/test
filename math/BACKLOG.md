@@ -2,6 +2,7 @@
 
 ## To do
 
+- Next release: natural recorded voice for grade 3 and 4 reading and writing. Until then those lessons use the device's own voice (grade 3 single words are already recorded).
 - Natural recorded voice for Hebrew. It still uses the device's own voice.
 - Reading and writing in Hebrew.
 
