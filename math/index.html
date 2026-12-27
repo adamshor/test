@@ -139,6 +139,7 @@ select{font:inherit;color:inherit;font-size:17px;min-height:48px;width:100%;bord
   <section><h2 id="lt"></h2><p id="lp"></p><select id="level"></select></section>
   <section><h2 id="pt"></h2><p id="pp"></p><div id="bars"></div></section>
   <section><h2 id="ft"></h2><div id="facts" class="facts"></div></section>
+  <section><h2 id="vt"></h2><p id="vp"></p><select id="voice"></select><div class="acts" style="margin-top:10px"><button id="vtry" type="button"></button></div></section>
   <div class="acts"><button id="sound" type="button"></button><button id="reset" type="button"></button></div>
 </div></main>
 <script>
@@ -157,6 +158,7 @@ en:{other:'עברית',grown:'Grown-ups',title:'Math meadow',go:'Play',count:n=>
  winT:'A new friend!',winP:'You worked through 10 questions, so a new friend came to the meadow.',allT:'Great work!',allP:'You worked through 10 more questions. All your friends are here!',again:'Play again',stop:'Done for today',
  at:'For grown-ups',back:'Back',lt:'Level',lp:'It moves up after 8 of 10 right on the first try, and down after 4 or fewer. Set it yourself if it feels too easy or too hard.',
  pt:'Right on the first try',pp:'One round a day is plenty. Hints count as practice, not as mistakes.',ft:'Facts to practice more',none:'None right now.',new:'Not played yet',
+ vt:'Voice',vp:'The voice comes from this device. If it is too quiet, turn up the media volume while it is speaking, or try another voice.',vno:'This device has no English voice. Add one in its text-to-speech settings, then reopen the app.',vtry:'Test the voice',vsay:'8 plus 5 equals 13. Nice thinking!',
  on:'Sound is on',off:'Sound is off',reset:'Erase all progress',sure:'Tap again to erase',
  lv:['Up to 5','Up to 10','Friends of 10','Ten and some more','Doubles and near doubles','Adding past 10','Taking away past 10','Everything up to 20'],
  sa:[(a,b)=>`${a} frogs sit by the pond. ${b} more hop over. How many frogs now?`,(a,b)=>`You see ${a} rabbits. Then you see ${b} more. How many rabbits is that?`,(a,b)=>`${a} cats are napping. ${b} more lie down. How many cats are napping?`],
@@ -172,6 +174,7 @@ he:{other:'English',grown:'להורים',title:'אחו החשבון',go:'משח�
  winT:'חבר חדש!',winP:'פתרת 10 שאלות, וחבר חדש הגיע לאחו.',allT:'כל הכבוד!',allP:'פתרת עוד 10 שאלות. כל החברים כבר כאן!',again:'עוד סיבוב',stop:'מספיק להיום',
  at:'להורים',back:'חזרה',lt:'רמה',lp:'הרמה עולה אחרי 8 תשובות נכונות מתוך 10 בניסיון ראשון, ויורדת אחרי 4 או פחות. אפשר לשנות אותה כאן אם קל או קשה מדי.',
  pt:'נכון בניסיון ראשון',pp:'סיבוב אחד ביום מספיק בהחלט. רמז נחשב תרגול, לא טעות.',ft:'תרגילים שכדאי לחזור עליהם',none:'אין כרגע.',new:'עוד לא שיחקו',
+ vt:'קול',vp:'הקול מגיע מהמכשיר. אם הוא חלש, כדאי להגביר את עוצמת המדיה בזמן ההקראה, או לנסות קול אחר.',vno:'במכשיר הזה אין קול בעברית. אפשר להוסיף אותו בהגדרות המרת טקסט לדיבור של המכשיר ולפתוח שוב את האפליקציה.',vtry:'בדיקת הקול',vsay:'8 ועוד 5 שווה 13. חשיבה מצוינת!',
  on:'הצליל פועל',off:'הצליל כבוי',reset:'מחיקת כל ההתקדמות',sure:'לחיצה נוספת תמחק',
  lv:['עד 5','עד 10','משלימים ל-10','עשר ועוד קצת','כפולים וכמעט כפולים','חיבור מעבר ל-10','חיסור מעבר ל-10','הכול עד 20'],
  sa:[(a,b)=>`ליד הבריכה יש צפרדעים: ${a}. קפצו לשם עוד ${b}. כמה צפרדעים יש עכשיו?`,(a,b)=>`בשדה יש ארנבים: ${a}. הגיעו עוד ${b}. כמה ארנבים יש עכשיו?`,(a,b)=>`על השטיח יש חתולים: ${a}. הגיעו עוד ${b}. כמה חתולים יש עכשיו?`],
@@ -209,7 +212,7 @@ const ART=[
 const art=i=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[i]}</svg>`, HERD=[0,1,2];
 
 // ---------- saved progress ----------
-const fresh=()=>({lang:(navigator.language||'').startsWith('he')?'he':'en',level:0,friends:1,rounds:0,sound:true,paper:true,left:false,stats:{},miss:{}});
+const fresh=()=>({lang:(navigator.language||'').startsWith('he')?'he':'en',level:0,friends:1,rounds:0,sound:true,paper:true,left:false,voice:{},stats:{},miss:{}});
 let S=fresh(), R=null, view='home';
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -251,8 +254,26 @@ function prep(q){
 
 // ---------- sound ----------
 let AC;
-const beep=(...ns)=>{if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();ns.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+.25);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+.26)})}catch{}};
-const speak=s=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=S.lang==='he'?'he-IL':'en-US';u.rate=.85;speechSynthesis.speak(u)}catch{}};
+let quietAt=0, hush=0;                                                               // when the chime ends; timer that switches the chime off
+const beep=(...ns)=>{if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();ns.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+.25);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+.26)});
+  const ms=ns.length*110+180;quietAt=Date.now()+ms;clearTimeout(hush);hush=setTimeout(()=>AC.suspend(),ms)}catch{}};
+// The device supplies the voices. Speech waits for the chime to end, because some devices turn one down while the other plays.
+const TTS=window.speechSynthesis;
+const allVoices=()=>{try{return TTS.getVoices()}catch{return []}};
+const good=v=>(/natural|neural|enhanced|premium|siri/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/en[-_]US|he|iw/i.test(v.lang)?1:0)-(/compact|espeak|eloquence/i.test(v.name+v.voiceURI)?4:0);
+const voices=()=>allVoices().filter(v=>(S.lang==='he'?/^(he|iw)\b|^(he|iw)_/i:/^en\b|^en_/i).test(v.lang)).sort((a,b)=>good(b)-good(a));
+const voice=()=>{const l=voices();return l.find(v=>v.voiceURI===S.voice[S.lang])||l[0]};
+const mute=()=>!TTS||(allVoices().length>0&&!voice());                                // no voice for this language on the device
+let said=null, sayT=0;                                                               // said: some browsers stop mid-sentence unless it is kept
+const quiet=()=>{clearTimeout(sayT);try{TTS.cancel()}catch{}};
+const speak=s=>{
+  if(mute())return;
+  const busy=TTS.speaking||TTS.pending;quiet();
+  const u=said=new SpeechSynthesisUtterance(s),v=voice();
+  if(v)u.voice=v;u.lang=v?v.lang.replace('_','-'):S.lang==='he'?'he-IL':'en-US';u.volume=1;u.rate=.92;u.pitch=1.05;
+  const wait=Math.max(quietAt-Date.now(),busy?120:0),run=()=>{try{TTS.resume();TTS.speak(u)}catch{}};
+  if(wait>0)sayT=setTimeout(run,wait);else run();                                     // straight away when possible: iPhones need the first one inside a tap
+};
 const words=s=>s.replace(/[\u2066\u2069]/g,'').replace(/\+/g,` ${t().plus} `).replace(/−/g,` ${t().minus} `).replace(/=/g,` ${t().eq} `);
 const story=q=>t()[q.op==='+'?'sa':'ss'][q.kind](q.a,q.b);
 const readQ=q=>q.mode==='story'?story(q):q.hide==='b'?`${q.a} ${t().plus} ${t().what} ${t().eq} ${total(q)}?`:`${q.a} ${q.op==='+'?t().plus:t().minus} ${q.b}?`;
@@ -379,12 +400,19 @@ function next(){
 }
 
 // ---------- screens ----------
+function voiceBox(){
+  const h=t(),l=voices(),no=mute();$('vt').textContent=h.vt;$('vp').textContent=no?h.vno:h.vp;$('vtry').textContent=h.vtry;$('vtry').hidden=no;
+  const e=$('voice');e.hidden=!l.length;e.ariaLabel=h.vt;e.replaceChildren(...l.map(v=>new Option(v.name,v.voiceURI)));if(l.length)e.value=voice().voiceURI;
+}
+const heard=()=>{$('say').hidden=mute();if(view==='adult')voiceBox()};
+TTS?.addEventListener?.('voiceschanged',heard);
 function show(v){
-  if(v!=='play')try{speechSynthesis.cancel()}catch{}
+  if(v!=='play')quiet()
   view=v;const h=t(),d=document.documentElement;d.lang=S.lang;d.dir=S.lang==='he'?'rtl':'ltr';
   for(const x of ['home','play','win','adult'])$(x).hidden=x!==v;
   $('title').textContent=h.title;$('lang').textContent=h.other;$('grown').textContent=h.grown;$('go').textContent=h.go;
   $('quit').ariaLabel=h.close;$('say').ariaLabel=h.say;$('help').ariaLabel=h.help;
+  $('say').hidden=mute();
   if(v==='home'){$('count').textContent=h.count(S.friends);$('friends').innerHTML=ART.map((_,i)=>`<div class="${i<S.friends?'':'off'}">${art(i)}</div>`).join('')}
   $('game').dir=d.dir;
   if(v==='play'){draw();paper()}
@@ -394,6 +422,7 @@ function show(v){
     $('level').innerHTML=h.lv.map((n,i)=>`<option value="${i}" ${i===S.level?'selected':''}>${i+1}. ${n}</option>`).join('');$('level').ariaLabel=h.lt;
     $('bars').innerHTML=h.lv.map((n,i)=>{const s=S.stats[i],p=s?Math.round(100*s[0]/s[1]):0;return `<div class="row"><div><span>${n}</span><span>${s?p+'%':h.new}</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('');
     const m=Object.keys(S.miss).map(unid);$('facts').innerHTML=m.length?m.map(q=>`<span>${q.a} ${q.op==='+'?'+':'−'} ${q.hide==='b'?'? = '+total(q):q.b}</span>`).join(''):`<p>${h.none}</p>`;
+    voiceBox();
     $('sound').textContent=S.sound?h.on:h.off;$('reset').textContent=h.reset;delete $('reset').dataset.sure;
   }
   scrollTo(0,0);
@@ -404,9 +433,11 @@ $('grown').onclick=()=>show('adult');
 $('lang').onclick=()=>{S.lang=S.lang==='he'?'en':'he';save();show('home')};
 $('say').onclick=()=>speak(readQ(R.list[R.i]));
 $('help').onclick=()=>{const q=R.list[R.i];q.help=true;draw();if(S.sound)speak(words(hintText(q)))};
+$('vtry').onclick=()=>speak(t().vsay);
+$('voice').onchange=e=>{S.voice[S.lang]=e.target.value;save();speak(t().vsay)};
 $('level').onchange=e=>{S.level=+e.target.value;save()};
 $('sound').onclick=()=>{S.sound=!S.sound;save();show('adult')};
-$('reset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent=t().sure;return}S={...fresh(),lang:S.lang,sound:S.sound,paper:S.paper,left:S.left};R=null;save();show('adult')};
+$('reset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent=t().sure;return}S={...fresh(),lang:S.lang,sound:S.sound,paper:S.paper,left:S.left,voice:S.voice};R=null;save();show('adult')};
 $('pad').onclick=e=>{
   const b=e.target.closest('[data-k]');if(!b||b.disabled)return;
   const q=R.list[R.i],v=+b.dataset.v;

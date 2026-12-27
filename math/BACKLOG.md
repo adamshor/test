@@ -10,7 +10,7 @@
 
 ## To check on a real device
 
-- Does the Hebrew read-aloud voice sound clear?
+- Is the read-aloud voice loud and clear now? (It was reported as very low.) If a device's own voice is still poor, use recorded audio instead.
 - Does the writing paper feel right with a finger and with a stylus?
 
 ## Done
