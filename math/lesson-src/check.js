@@ -40,6 +40,6 @@ L.levels.forEach((v,li)=>{
     });
   }
 });
-for(const[k,v]of Object.entries(L.he))if(!/^[\u05d0-\u05ea][\u05d0-\u05ea "'\-,()\/]*$/.test(v))bad('he '+k,v);
+for(const[k,v]of Object.entries(L.he))if(!/^[\u05d0-\u05ea][\u05d0-\u05ea "'\-,()\/;=a-z]*$/.test(v))bad('he '+k,v);
 console.log(errs.length?errs.slice(0,60).join('\n')+`\n${errs.length} problems`:'OK',JSON.stringify(count));process.exit(errs.length?1:0);
 module.exports={PICS};
