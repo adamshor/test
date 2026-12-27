@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Math meadow</title>
-<meta name="claude:search" content="A phone game for practicing first grade addition and subtraction up to 20. A child answers ten mixed questions by picking, typing or hopping a frog along a number line, gets ten-frame picture hints after a mistake, and collects animal friends in a green meadow. In English and Hebrew, with a progress page for grown-ups. A math facts practice app.">
+<meta name="claude:search" content="A phone game for practicing first grade addition and subtraction up to 20. A child answers ten mixed questions by picking, typing or hopping a frog along a number line, can work things out by hand on squared writing paper beside the question, gets ten-frame picture hints after a mistake, and collects animal friends in a green meadow. In English and Hebrew, with a progress page for grown-ups. A math facts practice app.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--ink:#2d1b46;--sky:#8fdcf5;--sun:#ffd23f;--hot:#e8386d;--grass:#5cbf4a;--deep:#2f8f3e;--blue:#2667d8;--paper:#fff}
@@ -34,7 +34,29 @@ h2{font-size:22px;font-weight:600}
 .friends .off svg{filter:brightness(0);opacity:.13}
 .field p{text-align:center;padding-bottom:10px;font-size:18px}
 
-#play{height:100%;background:#fff3c4}
+#play{height:100%;background:#fff3c4;direction:ltr;position:relative;overflow:hidden}
+.game{flex:1;display:flex;flex-direction:column;overflow-y:auto}
+#paper{display:none;flex-direction:column;background:#fff}
+.tools{display:flex;gap:6px;padding:8px;background:#ffe08a}
+.tools button{width:48px;min-height:48px;padding:0;display:grid;place-items:center;border-radius:14px;flex:0 1 48px}
+.tools button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.tools svg{width:26px;height:26px}.tools .end{margin-inline-start:auto}
+.tools i{width:24px;height:24px;border-radius:50%}
+#sheet{flex:1;min-height:0;position:relative;background:#fff linear-gradient(#d5e6f7 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(#d5e6f7 1px,transparent 1px),linear-gradient(90deg,#d5e6f7 1px,transparent 1px)}
+#ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
+#play.wrote #paper{display:flex}
+@keyframes up{from{transform:translateY(100%)}}@keyframes side{from{transform:translateX(100%)}}@keyframes sideL{from{transform:translateX(-100%)}}
+@media(max-width:699px){
+ #play.wrote .game{flex:0 0 44%}#play.wrote #pad{display:none}
+ #play.wrote #q{justify-content:safe center}
+ #paper{flex:1;min-height:0;border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 -4px 0 #e2cd80;animation:up .25s ease-out}
+ #swap{display:none!important}
+}
+@media(min-width:700px){
+ #play{flex-direction:row}
+ #paper{flex:0 0 46%;border-left:4px solid #e2cd80;animation:side .25s ease-out}
+ #play.left #paper{order:-1;border-left:0;border-right:4px solid #e2cd80;animation-name:sideL}
+}
 .top{display:flex;align-items:center;gap:10px;padding-block:10px}
 .top button{width:48px;padding:0;display:grid;place-items:center;flex:none}
 .top svg{width:26px;height:26px}
@@ -101,11 +123,15 @@ select{font:inherit;color:inherit;font-size:17px;min-height:48px;width:100%;bord
   <div class="field"><div class="in"><p id="count"></p><div id="friends" class="friends"></div></div></div>
 </main>
 <main id="play" class="view" hidden>
+ <div class="game" id="game">
   <div class="in top"><button id="quit" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="trail" class="trail"></div>
   <button id="say" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/></svg></button>
-  <button id="help" type="button"><svg viewBox="0 0 24 24" fill="#ffd23f" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17c0-3-3-4-3-8a6 6 0 0112 0c0 4-3 5-3 8z"/><path d="M10 21h4"/></svg></button></div>
+  <button id="help" type="button"><svg viewBox="0 0 24 24" fill="#ffd23f" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17c0-3-3-4-3-8a6 6 0 0112 0c0 4-3 5-3 8z"/><path d="M10 21h4"/></svg></button>
+  <button id="pencil" type="button"><svg viewBox="0 0 24 24" fill="#ffd23f" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.500-5.500L16 4l4 4L9.500 18.500zM13.500 6.500l4 4"/></svg></button></div>
   <div id="q" class="in" aria-live="polite"></div>
   <div id="pad" class="in pad"></div>
+ </div>
+ <aside id="paper"><div id="tools" class="tools"></div><div id="sheet"><canvas id="ink"></canvas></div></aside>
 </main>
 <main id="win" class="view" hidden><h1 id="wt"></h1><div id="who" class="who"></div><p id="wp"></p><button id="more" class="big" type="button"></button><button id="stop" type="button"></button></main>
 <main id="adult" class="view" hidden><div class="in">
@@ -125,6 +151,7 @@ const KEY='math-meadow-1', LEN=10;
 const T={
 en:{other:'עברית',grown:'Grown-ups',title:'Math meadow',go:'Play',count:n=>n===1?'1 friend lives here. Play to meet more!':`${n} friends live here`,
  close:'Stop',say:'Read aloud',help:'Show me a picture',next:'Next',check:'Check',less:'Hop back',more1:'Hop forward',erase:'Erase',
+ pen:'Writing paper',colors:['Dark pen','Pink pen','Blue pen'],rub:'Eraser',undo:'Undo',clear:'Clean page',swap:'Move paper to the other side',hide:'Put paper away',
  yes:['Yes!','You got it!','That works!','Nice thinking!'],retry:'Not yet. Look at the picture and try again.',
  plus:'plus',minus:'minus',eq:'equals',what:'what number',
  winT:'A new friend!',winP:'You worked through 10 questions, so a new friend came to the meadow.',allT:'Great work!',allP:'You worked through 10 more questions. All your friends are here!',again:'Play again',stop:'Done for today',
@@ -139,6 +166,7 @@ en:{other:'עברית',grown:'Grown-ups',title:'Math meadow',go:'Play',count:n=>
  hTen:(a,x,y)=>`First fill the ten: ${a} + ${x} = 10. Then add ${y} more.`,hBack:(a,x,y)=>`First go down to ten: ${a} − ${x} = 10. Then take away ${y} more.`},
 he:{other:'English',grown:'להורים',title:'אחו החשבון',go:'משחקים',count:n=>n===1?'חבר אחד גר כאן. משחקים ופוגשים עוד!':`${n} חברים גרים כאן`,
  close:'יציאה',say:'הקראה',help:'ציור שעוזר',next:'הלאה',check:'בדיקה',less:'קפיצה אחורה',more1:'קפיצה קדימה',erase:'מחיקה',
+ pen:'דף טיוטה',colors:['עט כהה','עט ורוד','עט כחול'],rub:'מחק',undo:'ביטול',clear:'דף נקי',swap:'העברת הדף לצד השני',hide:'סגירת הדף',
  yes:['כן!','נכון!','איזה יופי!','חשיבה מצוינת!'],retry:'עוד לא. אפשר להסתכל בציור ולנסות שוב.',
  plus:'ועוד',minus:'פחות',eq:'שווה',what:'כמה',
  winT:'חבר חדש!',winP:'פתרת 10 שאלות, וחבר חדש הגיע לאחו.',allT:'כל הכבוד!',allP:'פתרת עוד 10 שאלות. כל החברים כבר כאן!',again:'עוד סיבוב',stop:'מספיק להיום',
@@ -181,7 +209,7 @@ const ART=[
 const art=i=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[i]}</svg>`, HERD=[0,1,2];
 
 // ---------- saved progress ----------
-const fresh=()=>({lang:(navigator.language||'').startsWith('he')?'he':'en',level:0,friends:1,rounds:0,sound:true,stats:{},miss:{}});
+const fresh=()=>({lang:(navigator.language||'').startsWith('he')?'he':'en',level:0,friends:1,rounds:0,sound:true,paper:true,left:false,stats:{},miss:{}});
 let S=fresh(), R=null, view='home';
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -269,6 +297,56 @@ function draw(){
   else p.innerHTML=`<div class="hop"><button data-k="hop" data-v="-1" aria-label="${h.less}">−1</button><button class="go" data-k="check">${h.check}</button><button data-k="hop" data-v="1" aria-label="${h.more1}">+1</button></div>`;
 }
 
+// ---------- writing paper: beside the question on tablets, slides up on phones ----------
+const wide=matchMedia('(min-width:700px)'), INK=[D,'#e8386d','#2667d8'], cv=$('ink'), cx=cv.getContext('2d');
+let up=false, tool=0, stroke=null, penAt=-1e9;                                       // up: phone paper is showing; tool 3 is the eraser
+const ico=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+function paper(){
+  const h=t(),open=wide.matches?S.paper:up;
+  $('play').classList.toggle('wrote',open);$('play').classList.toggle('left',S.left);
+  $('pencil').ariaLabel=h.pen;$('pencil').ariaExpanded=String(open);
+  const b=(k,l,x,c='')=>`<button type="button" data-t="${k}" aria-label="${l}" ${c}>${x}</button>`;
+  $('tools').innerHTML=INK.map((c,i)=>b(i,h.colors[i],`<i style="background:${c}"></i>`,`aria-pressed="${tool===i}"`)).join('')
+    +b(3,h.rub,ico('M9 19l-5-5L14 4l6 6-9 9zM9 9l6 6M9 19h11'),`aria-pressed="${tool===3}"`)+b('undo',h.undo,ico('M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-4'))+b('clear',h.clear,ico('M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'))
+    +b('swap',h.swap,ico('M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18'),'class="end" id="swap"')+b('hide',h.hide,ico('M6 9l6 6 6-6'),wide.matches?'':'class="end"');
+  ink();
+}
+function line(s,from=1){
+  cx.globalCompositeOperation=s.c===3?'destination-out':'source-over';
+  cx.strokeStyle=cx.fillStyle=INK[s.c]||'#000';cx.lineWidth=s.c===3?34:5;cx.lineCap=cx.lineJoin='round';
+  const p=s.p;cx.beginPath();
+  if(p.length===2){cx.arc(p[0],p[1],cx.lineWidth/2,0,7);cx.fill();return}
+  cx.moveTo(p[2*from-2],p[2*from-1]);for(let i=from;i<p.length/2;i++)cx.lineTo(p[2*i],p[2*i+1]);cx.stroke();
+}
+function ink(){
+  const w=cv.clientWidth,h=cv.clientHeight,k=devicePixelRatio||1;if(!w||!h)return;
+  if(cv.width!==Math.round(w*k)||cv.height!==Math.round(h*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}
+  cx.setTransform(k,0,0,k,0,0);cx.globalCompositeOperation='source-over';cx.clearRect(0,0,w,h);
+  const a=R?.ink||[];for(const s of a.slice(a.findLastIndex?.(s=>s.clear)+1||0))if(s.p)line(s);
+}
+const spot=e=>{const r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)*10)/10,Math.round((e.clientY-r.top)*10)/10]};
+cv.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='pen')penAt=e.timeStamp;else if(e.pointerType==='touch'&&e.timeStamp-penAt<3000)return;   // a resting palm next to a stylus
+  if(stroke||e.button)return;e.preventDefault();
+  try{cv.setPointerCapture(e.pointerId)}catch{}
+  stroke={id:e.pointerId,s:{c:tool,p:spot(e)}};(R.ink=R.ink||[]).push(stroke.s);line(stroke.s);
+});
+cv.addEventListener('pointermove',e=>{
+  if(stroke?.id!==e.pointerId)return;if(e.pointerType==='pen')penAt=e.timeStamp;
+  const p=stroke.s.p,n=p.length/2,ev=e.getCoalescedEvents?.()||[];for(const x of ev.length?ev:[e])p.push(...spot(x));line(stroke.s,n);
+});
+for(const n of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(n,e=>{if(stroke?.id===e.pointerId)stroke=null});
+$('tools').onclick=e=>{
+  const k=e.target.closest('[data-t]')?.dataset.t;if(!k)return;const a=R.ink=R.ink||[];
+  if(k==='undo')a.pop();else if(k==='clear'){if(a.length&&!a[a.length-1].clear)a.push({clear:true})}
+  else if(k==='swap'){S.left=!S.left;save()}else if(k==='hide')toggle();else tool=+k;
+  paper();$('tools').querySelector(`[data-t="${k}"]`)?.focus({preventScroll:true});
+};
+function toggle(){if(wide.matches){S.paper=!S.paper;save()}else up=!up;paper()}
+$('pencil').onclick=toggle;
+wide.addEventListener('change',()=>{if(view==='play')paper()});
+const inkSize=new ResizeObserver(ink);inkSize.observe($('sheet'));
+
 // ---------- playing ----------
 function answer(v){
   const q=R.list[R.i], right=v===ans(q);
@@ -290,10 +368,11 @@ function answer(v){
   save();draw();
   if(S.sound)speak(q.done?(q.shown?words(q.hide==='b'?`${q.a}+${q.b}=${total(q)}`:`${q.a}${q.op==='+'?'+':'−'}${q.b}=${ans(q)}`):t().yes[R.i%4]):words(t().retry+' '+hintText(q)));
 }
-function start(){R={i:0,first:0,repeat:[],list:build()};show('play');auto()}
+function start(){up=false;R={i:0,first:0,repeat:[],list:build()};show('play');auto()}
 function auto(){if(S.sound&&R.list[R.i].mode==='story')speak(readQ(R.list[R.i]))}
 function next(){
-  if(++R.i<LEN){draw();auto();return}
+  R.ink=[];stroke=null;up=false;if(tool===3)tool=0;                                                       // a clean page for each question
+  if(++R.i<LEN){draw();paper();auto();return}
   if(R.first>=8&&S.level<GEN.length-1)S.level++;else if(R.first<=4&&S.level>0)S.level--;
   S.rounds++;R.fresh=S.friends<ART.length;if(R.fresh)S.friends++;
   save();beep(523,659,784,1047);show('win');
@@ -307,7 +386,8 @@ function show(v){
   $('title').textContent=h.title;$('lang').textContent=h.other;$('grown').textContent=h.grown;$('go').textContent=h.go;
   $('quit').ariaLabel=h.close;$('say').ariaLabel=h.say;$('help').ariaLabel=h.help;
   if(v==='home'){$('count').textContent=h.count(S.friends);$('friends').innerHTML=ART.map((_,i)=>`<div class="${i<S.friends?'':'off'}">${art(i)}</div>`).join('')}
-  if(v==='play')draw();
+  $('game').dir=d.dir;
+  if(v==='play'){draw();paper()}
   if(v==='win'){const n=R?.fresh;$('wt').textContent=n?h.winT:h.allT;$('wp').textContent=n?h.winP:h.allP;$('who').innerHTML=art(n?S.friends-1:S.rounds%ART.length);$('more').textContent=h.again;$('stop').textContent=h.stop}
   if(v==='adult'){
     for(const k of ['at','back','lt','lp','pt','pp','ft'])$(k).textContent=h[k];
@@ -326,7 +406,7 @@ $('say').onclick=()=>speak(readQ(R.list[R.i]));
 $('help').onclick=()=>{const q=R.list[R.i];q.help=true;draw();if(S.sound)speak(words(hintText(q)))};
 $('level').onchange=e=>{S.level=+e.target.value;save()};
 $('sound').onclick=()=>{S.sound=!S.sound;save();show('adult')};
-$('reset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent=t().sure;return}S={...fresh(),lang:S.lang,sound:S.sound};R=null;save();show('adult')};
+$('reset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent=t().sure;return}S={...fresh(),lang:S.lang,sound:S.sound,paper:S.paper,left:S.left};R=null;save();show('adult')};
 $('pad').onclick=e=>{
   const b=e.target.closest('[data-k]');if(!b||b.disabled)return;
   const q=R.list[R.i],v=+b.dataset.v;
