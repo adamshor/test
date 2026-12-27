@@ -3,8 +3,9 @@
 pip install kokoro-onnx numpy, plus ffmpeg on the PATH. Then:
   node sentences.js > sentences.json
   python build.py sentences.json model_quantized.onnx af_heart.bin ../voice en2
+Lessons: node lessons.js <dir>, then the same command for each <dir>/<set>.json with the name w1-<set>.
 """
-import json, subprocess, sys
+import json, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np, onnxruntime as ort
@@ -16,7 +17,15 @@ opt = ort.SessionOptions(); opt.intra_op_num_threads = 1
 net = ort.InferenceSession(model, opt, providers=['CPUExecutionProvider'])
 style = np.fromfile(voice, dtype=np.float32).reshape(-1, 1, 256)
 tok = Tokenizer()
-ready = [(k, pack, tok.tokenize(tok.phonemize(text, 'en-us'))) for k, (pack, text) in want.items()]
+# spellings and letter teams that the pronouncer reads wrongly: (in the text, sounds it gives, sounds to say)
+FIX = [(r'\b[Uu]se\b', r'jˈuːs(?=[ .,!?]|$)', 'jˈuːz'), (r'\bow\b', r'ˈoʊ(?=[ .,!?]|$)', 'ˈaʊ'), (r'\bcher\b', 'ʃˈɛɹ', 'tʃˈɚ'), (r'the ey\b', 'ðɪ ˈaɪ', 'ðɪ ˈiː wˈaɪ'),
+       (r'\bqu\b', r'\bk(?=[ .,!?]|$)', 'kjˈuː jˈuː'), (r'\bshh\b', 'ˌɛsˌeɪtʃˈeɪtʃ', 'ʃʃʃ'), ('-tion', 'tɪˈɑːn', 'ʃˈən'), ('the a long', 'ðɪ ɐ lˈɔŋ', 'ðɪ ˈeɪ lˈɔŋ'), (r'^st\.$', 'sənt', 'ˈɛs tˈiː')]
+def say(text):
+    p = tok.phonemize(text, 'en-us')
+    for where, bad, good in FIX:
+        if re.search(where, text): p = re.sub(bad, good, p)
+    return p
+ready = [(k, pack, tok.tokenize(say(text))) for k, (pack, text) in want.items()]
 
 def record(job):
     key, pack, ids = job
@@ -37,7 +46,7 @@ with ThreadPoolExecutor(4) as pool:
     for key, pack, mp3, sec in pool.map(record, ready):
         buf = packs.setdefault(pack, bytearray())
         index[key] = [pack, len(buf), len(mp3)]; buf += mp3; secs[key] = sec
-gap = encode(np.zeros(4800)); index['gap'] = ['story', len(packs['story']), len(gap)]; packs['story'] += gap  # pause between sentences
+first = next(iter(packs)); gap = encode(np.zeros(4800)); index['gap'] = [first, len(packs[first]), len(gap)]; packs[first] += gap  # pause between sentences
 Path(out).mkdir(exist_ok=True)
 for pack, buf in packs.items():
     Path(out, f'{name}-{pack}.mp3').write_bytes(buf); print(pack, len(buf) // 1024, 'KB')

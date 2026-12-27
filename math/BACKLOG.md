@@ -4,7 +4,11 @@
 
 - Natural recorded voice for Hebrew. It still uses the device's own voice.
 
+- Reading and writing in Hebrew.
+
 ## Ideas to decide on
+
+- Connect the app to an AI model (Gemini was suggested) so tips respond to how she thinks, it can look at the writing paper, and a parent can ask about her results. Needs a small private server, because a key placed in a public web page can be copied and run up charges. Also needs a check of the provider's terms on children's data, a parent's consent step, and a spending limit.
 
 - Make the short address (`/test/`) open the game instead of the old test page.
 - Separate progress for two children who share one tablet.

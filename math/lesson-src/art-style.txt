@@ -1,0 +1,26 @@
+const D='#2d1b46', ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`, el=(x,y,a,b,f,t='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${t}/>`, pa=(d,f,t='')=>`<path d="${d}" fill="${f}" ${t}/>`;
+const two=f=>f(1)+`<g transform="matrix(-1 0 0 1 100 0)">${f(1)}</g>`;
+const ear={round:(c,i)=>two(()=>ci(24,28,15,c)+ci(24,28,8,i)),point:(c,i)=>two(()=>pa('M16 50L18 12Q34 16 46 30Z',c)+pa('M23 38L24 21Q31 24 37 31Z',i)),
+ long:(c,i)=>two(()=>el(34,24,10,24,c,'transform="rotate(-10 34 24)"')+el(34,25,5,17,i,'transform="rotate(-10 34 25)"')),flop:()=>'',
+ eye:c=>two(()=>ci(29,30,15,c)),mane:(c,i)=>Array.from({length:12},(_,k)=>ci(50+36*Math.cos(k*Math.PI/6),56+36*Math.sin(k*Math.PI/6),13,i)).join(''),tuft:c=>pa('M50 30Q38 12 46 8Q50 12 52 8Q62 12 50 30Z',c)};
+const face=(c,e,i,o={})=>ear[e](c,i)+el(50,59,38,34,c)+pa('M84 45A38 34 0 0 1 22 79Q66 88 84 45Z',D,'opacity=".1"')+(o.patch?two(()=>el(34,54,11,13,o.patch,'transform="rotate(20 34 54)"')):'')
+ +(e==='flop'?two(()=>pa('M26 30Q4 30 8 62Q18 74 26 58Z',i)):'')
+ +(o.muz?el(50,71,19,14,o.muz):'')
+ +(e==='eye'?two(()=>ci(29,30,10,'#fff')+ci(31,31,5.5,D)):two(()=>ci(35,54,5.500,o.patch?'#fff':D)+(o.patch?ci(35.500,54,3.500,D):ci(33.500,52,1.800,'#fff'))))
+ +two(()=>el(22,67,6,4,'#ff6f91','opacity=".55"'))
+ +(o.beak?pa('M40 62Q50 55 60 62Q50 78 40 62Z',o.beak):o.snout?el(50,68,14,10,o.snout)+ci(45,68,2.500,D)+ci(55,68,2.500,D):e==='eye'?'':el(50,65,o.nose||5,(o.nose||5)*.75,D))
+ +(o.beak?'':`<path d="${e==='eye'?'M30 62Q50 82 70 62':o.snout?'M43 82Q50 87 57 82':'M42 73Q46 78 50 72Q54 78 58 73'}" fill="none" stroke="${D}" stroke-width="3" stroke-linecap="round"/>`);
+const stars='M50 8L62 36L92 39L69 59L76 89L50 73L24 89L31 59L8 39L38 36Z';
+const smile=y=>ci(41,y,4,D)+ci(59,y,4,D)+`<path d="M43 ${y+9}Q50 ${y+16} 57 ${y+9}" fill="none" stroke="${D}" stroke-width="3" stroke-linecap="round"/>`;
+const ART=[
+ face('#7ed321','eye'), face('#fbf4ff','long','#ffb3c7'), face('#ff9f43','point','#ffd9ae',{muz:'#fff1de'}), face('#a86b3c','round','#e0a878',{muz:'#ecc79c',nose:7}),
+ pa(stars,'#ffe14d','stroke="#f0a500" stroke-width="5" stroke-linejoin="round"')+smile(48),
+ face('#ffa9c0','point','#ff7d9f',{snout:'#ff7d9f'}), face('#ffffff','round',D,{patch:D}), face('#ffcf4a','mane','#d9731c',{muz:'#ffeab5',nose:7}),
+ face('#ffe14d','tuft','',{beak:'#ff8a1f'}),
+ pa('M30 60L14 84L34 78ZM70 60L86 84L66 78Z','#e8386d')+pa('M42 78Q50 104 58 78Z','#ff9f1c')+pa('M50 4Q78 34 68 80H32Q22 34 50 4Z','#fff')+pa('M50 4Q66 20 69 38H31Q34 20 50 4Z','#e8386d')+ci(50,54,12,'#2667d8')+ci(47,51,4,'#a9d4ff'),
+ face('#9fb0c3','round','#ffc4d3',{nose:9}), face('#e8622c','point',D,{muz:'#fff'}), face('#d9a066','flop','#8a5528',{muz:'#fff0dc',nose:7}),
+ pa('M30 52L50 97L70 52Z','#e0a050')+ci(50,30,20,'#ff8fb3')+ci(35,46,15,'#fff0b8')+ci(65,46,15,'#9be0c4')+ci(50,10,6,'#e8386d'),
+ face('#cdb7f0','round','#f7b8d8',{nose:4}),
+ ['#e8386d','#ff9f1c','#ffe14d','#5cbf4a','#2667d8'].map((c,i)=>`<path d="M${10+i*7} 72A${40-i*7} ${40-i*7} 0 0 1 ${90-i*7} 72" fill="none" stroke="${c}" stroke-width="7.500"/>`).join('')+two(()=>ci(16,74,12,'#fff')+ci(30,76,11,'#fff'))
+];
+const art=i=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[i]}</svg>`, HERD=[0,1,2];
