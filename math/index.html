@@ -158,12 +158,12 @@ en:{other:'עברית',grown:'Grown-ups',title:'Math meadow',go:'Play',count:n=>
  winT:'A new friend!',winP:'You worked through 10 questions, so a new friend came to the meadow.',allT:'Great work!',allP:'You worked through 10 more questions. All your friends are here!',again:'Play again',stop:'Done for today',
  at:'For grown-ups',back:'Back',lt:'Level',lp:'It moves up after 8 of 10 right on the first try, and down after 4 or fewer. Set it yourself if it feels too easy or too hard.',
  pt:'Right on the first try',pp:'One round a day is plenty. Hints count as practice, not as mistakes.',ft:'Facts to practice more',none:'None right now.',new:'Not played yet',
- vt:'Voice',vp:'The voice comes from this device. If it is too quiet, turn up the media volume while it is speaking, or try another voice.',vno:'This device has no English voice. Add one in its text-to-speech settings, then reopen the app.',vtry:'Test the voice',vsay:'8 plus 5 equals 13. Nice thinking!',
+ vt:'Voice',vp:'A recorded voice, the same on every device. If it is too quiet, turn up the media volume while it is speaking.',vno:'This device has no English voice. Add one in its text-to-speech settings, then reopen the app.',vtry:'Test the voice',vsay:'8 plus 5 equals 13. Nice thinking!',
  on:'Sound is on',off:'Sound is off',reset:'Erase all progress',sure:'Tap again to erase',
  lv:['Up to 5','Up to 10','Friends of 10','Ten and some more','Doubles and near doubles','Adding past 10','Taking away past 10','Everything up to 20'],
  sa:[(a,b)=>`${a} frogs sit by the pond. ${b} more hop over. How many frogs now?`,(a,b)=>`You see ${a} rabbits. Then you see ${b} more. How many rabbits is that?`,(a,b)=>`${a} cats are napping. ${b} more lie down. How many cats are napping?`],
  ss:[(a,b)=>`There are ${a} frogs. ${b} hop away. How many are left?`,(a,b)=>`There are ${a} rabbits. ${b} go home. How many stay?`,(a,b)=>`There are ${a} cats. ${b} run off to play. How many are left?`],
- hMiss:(a)=>`${a} places are full. How many are empty?`,hAdd:(a,b)=>`Start at ${a} and count ${b} more.`,hSub:(a,b)=>`Start with ${a}. Cross out ${b}. How many are left?`,
+ hMiss:(a)=>`${a} places are full. How many are empty?`,hAdd:(a,b)=>`Start at ${a}. Count ${b} more.`,hSub:(a,b)=>`Start with ${a}. Cross out ${b}. How many are left?`,
  hUp:(a,c)=>`Count up from ${a} to ${c}. How many steps?`,
  hTen:(a,x,y)=>`First fill the ten: ${a} + ${x} = 10. Then add ${y} more.`,hBack:(a,x,y)=>`First go down to ten: ${a} − ${x} = 10. Then take away ${y} more.`},
 he:{other:'English',grown:'להורים',title:'אחו החשבון',go:'משחקים',count:n=>n===1?'חבר אחד גר כאן. משחקים ופוגשים עוד!':`${n} חברים גרים כאן`,
@@ -254,24 +254,43 @@ function prep(q){
 
 // ---------- sound ----------
 let AC;
-let quietAt=0, hush=0;                                                               // when the chime ends; timer that switches the chime off
-const beep=(...ns)=>{if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();ns.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+.25);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+.26)});
-  const ms=ns.length*110+180;quietAt=Date.now()+ms;clearTimeout(hush);hush=setTimeout(()=>AC.suspend(),ms)}catch{}};
-// The device supplies the voices. Speech waits for the chime to end, because some devices turn one down while the other plays.
+let quietAt=0;                                                                       // when the chime ends
+const wake=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(navigator.audioSession)navigator.audioSession.type='playback';AC.resume()}catch{}};
+const beep=(...ns)=>{if(!S.sound)return;try{wake();ns.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+.25);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+.26)});quietAt=Date.now()+ns.length*110+180}catch{}};
+// Recorded voice: voice/en1.json maps each sentence to [pack, start, length] in voice/en1-<pack>.mp3. Made by voice-src/build.py.
+const REC={en:'en1'}, got={};
+const load=(f,as)=>got[f]=got[f]||fetch('voice/'+f).then(r=>{if(!r.ok)throw r.status;return r[as]()}).catch(e=>{delete got[f];throw e});
+const parts=s=>(s.match(/[^.!?]+[.!?]*/g)||[]).map(x=>x.trim().replace(/\s+/g,' ').replace(/\.$/,'')).filter(Boolean);
+let playing=[], turn=0;
+async function clips(s,me){
+  const n=REC[S.lang],ix=await load(n+'.json','json'),at=parts(s).map(k=>ix[k]);
+  if(!at.length||at.includes(undefined))throw 'not recorded';
+  const bufs=await Promise.all(at.map(async([p,o,l])=>AC.decodeAudioData((await load(`${n}-${p}.mp3`,'arrayBuffer')).slice(o,o+l))));
+  if(me!==turn)return;
+  let when=AC.currentTime+Math.max(.03,(quietAt-Date.now())/1000);
+  for(const b of bufs){const x=AC.createBufferSource();x.buffer=b;x.connect(AC.destination);x.start(when);playing.push(x);when+=b.duration+.2}
+}
+const preload=async()=>{const n=REC[S.lang];if(n&&S.sound)try{await load(n+'.json','json');for(const p of ['story','ask','tell'])await load(`${n}-${p}.mp3`,'arrayBuffer')}catch{}};
+// Otherwise the device supplies the voice. Speech waits for the chime to end, because some devices turn one down while the other plays.
 const TTS=window.speechSynthesis;
 const allVoices=()=>{try{return TTS.getVoices()}catch{return []}};
 const good=v=>(/natural|neural|enhanced|premium|siri/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/en[-_]US|he|iw/i.test(v.lang)?1:0)-(/compact|espeak|eloquence/i.test(v.name+v.voiceURI)?4:0);
 const voices=()=>allVoices().filter(v=>(S.lang==='he'?/^(he|iw)\b|^(he|iw)_/i:/^en\b|^en_/i).test(v.lang)).sort((a,b)=>good(b)-good(a));
 const voice=()=>{const l=voices();return l.find(v=>v.voiceURI===S.voice[S.lang])||l[0]};
-const mute=()=>!TTS||(allVoices().length>0&&!voice());                                // no voice for this language on the device
+const mute=()=>!REC[S.lang]&&(!TTS||(allVoices().length>0&&!voice()));                                // no voice for this language on the device
 let said=null, sayT=0;                                                               // said: some browsers stop mid-sentence unless it is kept
-const quiet=()=>{clearTimeout(sayT);try{TTS.cancel()}catch{}};
+const quiet=()=>{turn++;for(const x of playing)try{x.stop()}catch{}playing=[];clearTimeout(sayT);try{TTS.cancel()}catch{}};
 const speak=s=>{
   if(mute())return;
+  if(!REC[S.lang])return device(s);
+  quiet();wake();const me=turn;clips(s,me).catch(()=>{if(me===turn)device(s)});
+};
+const device=s=>{
+  if(!TTS)return;
   const busy=TTS.speaking||TTS.pending;quiet();
   const u=said=new SpeechSynthesisUtterance(s),v=voice();
   if(v)u.voice=v;u.lang=v?v.lang.replace('_','-'):S.lang==='he'?'he-IL':'en-US';u.volume=1;u.rate=.92;u.pitch=1.05;
-  const wait=Math.max(quietAt-Date.now(),busy?120:0),run=()=>{try{TTS.resume();TTS.speak(u)}catch{}};
+  const wait=Math.max(quietAt-Date.now(),busy?120:0),run=()=>{try{AC?.suspend();TTS.resume();TTS.speak(u)}catch{}};
   if(wait>0)sayT=setTimeout(run,wait);else run();                                     // straight away when possible: iPhones need the first one inside a tap
 };
 const words=s=>s.replace(/[\u2066\u2069]/g,'').replace(/\+/g,` ${t().plus} `).replace(/−/g,` ${t().minus} `).replace(/=/g,` ${t().eq} `);
@@ -389,7 +408,7 @@ function answer(v){
   save();draw();
   if(S.sound)speak(q.done?(q.shown?words(q.hide==='b'?`${q.a}+${q.b}=${total(q)}`:`${q.a}${q.op==='+'?'+':'−'}${q.b}=${ans(q)}`):t().yes[R.i%4]):words(t().retry+' '+hintText(q)));
 }
-function start(){up=false;R={i:0,first:0,repeat:[],list:build()};show('play');auto()}
+function start(){wake();up=false;R={i:0,first:0,repeat:[],list:build()};show('play');auto()}
 function auto(){if(S.sound&&R.list[R.i].mode==='story')speak(readQ(R.list[R.i]))}
 function next(){
   R.ink=[];stroke=null;up=false;if(tool===3)tool=0;                                                       // a clean page for each question
@@ -401,7 +420,7 @@ function next(){
 
 // ---------- screens ----------
 function voiceBox(){
-  const h=t(),l=voices(),no=mute();$('vt').textContent=h.vt;$('vp').textContent=no?h.vno:h.vp;$('vtry').textContent=h.vtry;$('vtry').hidden=no;
+  const h=t(),l=REC[S.lang]?[]:voices(),no=mute();$('vt').textContent=h.vt;$('vp').textContent=no?h.vno:h.vp;$('vtry').textContent=h.vtry;$('vtry').hidden=no;
   const e=$('voice');e.hidden=!l.length;e.ariaLabel=h.vt;e.replaceChildren(...l.map(v=>new Option(v.name,v.voiceURI)));if(l.length)e.value=voice().voiceURI;
 }
 const heard=()=>{$('say').hidden=mute();if(view==='adult')voiceBox()};
@@ -430,7 +449,7 @@ function show(v){
 $('go').onclick=$('more').onclick=start;
 $('quit').onclick=$('stop').onclick=$('back').onclick=()=>show('home');
 $('grown').onclick=()=>show('adult');
-$('lang').onclick=()=>{S.lang=S.lang==='he'?'en':'he';save();show('home')};
+$('lang').onclick=()=>{S.lang=S.lang==='he'?'en':'he';save();show('home');preload()};
 $('say').onclick=()=>speak(readQ(R.list[R.i]));
 $('help').onclick=()=>{const q=R.list[R.i];q.help=true;draw();if(S.sound)speak(words(hintText(q)))};
 $('vtry').onclick=()=>speak(t().vsay);
@@ -455,6 +474,7 @@ addEventListener('keydown',e=>{
 const hot=window.claude?.hot, boot=d=>{if(d?.R){R=d.R;show(d.view||'home')}else show('home')};
 hot?.snapshot?.(()=>({R,view}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
+preload();
 }
 </script>
 </body>
