@@ -2,7 +2,7 @@
 
 pip install kokoro-onnx numpy, plus ffmpeg on the PATH. Then:
   node sentences.js > sentences.json
-  python build.py sentences.json model_quantized.onnx af_heart.bin ../voice en1
+  python build.py sentences.json model_quantized.onnx af_heart.bin ../voice en2
 """
 import json, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -26,15 +26,18 @@ def record(job):
     body = x[np.abs(x) > .02]
     x = np.tanh(x * .2 / np.sqrt((body ** 2).mean())) * .97       # same loudness for every sentence
     x[-480:] *= np.linspace(1, 0, 480)
-    mp3 = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '40k',
-                          '-write_xing', '0', '-id3v2_version', '0', '-f', 'mp3', '-'], input=x.astype('<f4').tobytes(), capture_output=True, check=True).stdout
-    return key, pack, mp3, len(x) / 24000
+    return key, pack, encode(x), len(x) / 24000
+
+def encode(x):
+    return subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '40k',
+                           '-write_xing', '0', '-id3v2_version', '0', '-f', 'mp3', '-'], input=x.astype('<f4').tobytes(), capture_output=True, check=True).stdout
 
 packs, index, secs = {}, {}, {}
 with ThreadPoolExecutor(4) as pool:
     for key, pack, mp3, sec in pool.map(record, ready):
         buf = packs.setdefault(pack, bytearray())
         index[key] = [pack, len(buf), len(mp3)]; buf += mp3; secs[key] = sec
+gap = encode(np.zeros(4800)); index['gap'] = ['story', len(packs['story']), len(gap)]; packs['story'] += gap  # pause between sentences
 Path(out).mkdir(exist_ok=True)
 for pack, buf in packs.items():
     Path(out, f'{name}-{pack}.mp3').write_bytes(buf); print(pack, len(buf) // 1024, 'KB')

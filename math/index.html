@@ -139,7 +139,7 @@ select{font:inherit;color:inherit;font-size:17px;min-height:48px;width:100%;bord
   <section><h2 id="lt"></h2><p id="lp"></p><select id="level"></select></section>
   <section><h2 id="pt"></h2><p id="pp"></p><div id="bars"></div></section>
   <section><h2 id="ft"></h2><div id="facts" class="facts"></div></section>
-  <section><h2 id="vt"></h2><p id="vp"></p><select id="voice"></select><div class="acts" style="margin-top:10px"><button id="vtry" type="button"></button></div></section>
+  <section><h2 id="vt"></h2><p id="vp"></p><select id="voice"></select><div class="acts" style="margin-top:10px"><button id="vtry" type="button"></button></div><p id="vs" role="status" style="margin-top:8px"></p></section>
   <div class="acts"><button id="sound" type="button"></button><button id="reset" type="button"></button></div>
 </div></main>
 <script>
@@ -158,7 +158,7 @@ en:{other:'עברית',grown:'Grown-ups',title:'Math meadow',go:'Play',count:n=>
  winT:'A new friend!',winP:'You worked through 10 questions, so a new friend came to the meadow.',allT:'Great work!',allP:'You worked through 10 more questions. All your friends are here!',again:'Play again',stop:'Done for today',
  at:'For grown-ups',back:'Back',lt:'Level',lp:'It moves up after 8 of 10 right on the first try, and down after 4 or fewer. Set it yourself if it feels too easy or too hard.',
  pt:'Right on the first try',pp:'One round a day is plenty. Hints count as practice, not as mistakes.',ft:'Facts to practice more',none:'None right now.',new:'Not played yet',
- vt:'Voice',vp:'A recorded voice, the same on every device. If it is too quiet, turn up the media volume while it is speaking.',vno:'This device has no English voice. Add one in its text-to-speech settings, then reopen the app.',vtry:'Test the voice',vsay:'8 plus 5 equals 13. Nice thinking!',
+ vt:'Voice',vp:'A recorded voice, the same on every device. If it is too quiet, turn up the media volume while it is speaking.',vno:'This device has no English voice. Add one in its text-to-speech settings, then reopen the app.',vtry:'Test the voice',vst:{wait:'Loading the voice…',player:'Playing the recorded voice.',mixer:'Playing the recorded voice (backup way).',device:'Using this device\'s own voice.',none:'No voice could play here.'},vsay:'8 plus 5 equals 13. Nice thinking!',
  on:'Sound is on',off:'Sound is off',reset:'Erase all progress',sure:'Tap again to erase',
  lv:['Up to 5','Up to 10','Friends of 10','Ten and some more','Doubles and near doubles','Adding past 10','Taking away past 10','Everything up to 20'],
  sa:[(a,b)=>`${a} frogs sit by the pond. ${b} more hop over. How many frogs now?`,(a,b)=>`You see ${a} rabbits. Then you see ${b} more. How many rabbits is that?`,(a,b)=>`${a} cats are napping. ${b} more lie down. How many cats are napping?`],
@@ -174,7 +174,7 @@ he:{other:'English',grown:'להורים',title:'אחו החשבון',go:'משח�
  winT:'חבר חדש!',winP:'פתרת 10 שאלות, וחבר חדש הגיע לאחו.',allT:'כל הכבוד!',allP:'פתרת עוד 10 שאלות. כל החברים כבר כאן!',again:'עוד סיבוב',stop:'מספיק להיום',
  at:'להורים',back:'חזרה',lt:'רמה',lp:'הרמה עולה אחרי 8 תשובות נכונות מתוך 10 בניסיון ראשון, ויורדת אחרי 4 או פחות. אפשר לשנות אותה כאן אם קל או קשה מדי.',
  pt:'נכון בניסיון ראשון',pp:'סיבוב אחד ביום מספיק בהחלט. רמז נחשב תרגול, לא טעות.',ft:'תרגילים שכדאי לחזור עליהם',none:'אין כרגע.',new:'עוד לא שיחקו',
- vt:'קול',vp:'הקול מגיע מהמכשיר. אם הוא חלש, כדאי להגביר את עוצמת המדיה בזמן ההקראה, או לנסות קול אחר.',vno:'במכשיר הזה אין קול בעברית. אפשר להוסיף אותו בהגדרות המרת טקסט לדיבור של המכשיר ולפתוח שוב את האפליקציה.',vtry:'בדיקת הקול',vsay:'8 ועוד 5 שווה 13. חשיבה מצוינת!',
+ vt:'קול',vp:'הקול מגיע מהמכשיר. אם הוא חלש, כדאי להגביר את עוצמת המדיה בזמן ההקראה, או לנסות קול אחר.',vno:'במכשיר הזה אין קול בעברית. אפשר להוסיף אותו בהגדרות המרת טקסט לדיבור של המכשיר ולפתוח שוב את האפליקציה.',vtry:'בדיקת הקול',vst:{wait:'הקול נטען…',player:'מתנגן הקול המוקלט.',mixer:'מתנגן הקול המוקלט (דרך חלופית).',device:'מתנגן הקול של המכשיר.',none:'אין כאן קול שאפשר להשמיע.'},vsay:'8 ועוד 5 שווה 13. חשיבה מצוינת!',
  on:'הצליל פועל',off:'הצליל כבוי',reset:'מחיקת כל ההתקדמות',sure:'לחיצה נוספת תמחק',
  lv:['עד 5','עד 10','משלימים ל-10','עשר ועוד קצת','כפולים וכמעט כפולים','חיבור מעבר ל-10','חיסור מעבר ל-10','הכול עד 20'],
  sa:[(a,b)=>`ליד הבריכה יש צפרדעים: ${a}. קפצו לשם עוד ${b}. כמה צפרדעים יש עכשיו?`,(a,b)=>`בשדה יש ארנבים: ${a}. הגיעו עוד ${b}. כמה ארנבים יש עכשיו?`,(a,b)=>`על השטיח יש חתולים: ${a}. הגיעו עוד ${b}. כמה חתולים יש עכשיו?`],
@@ -255,20 +255,33 @@ function prep(q){
 // ---------- sound ----------
 let AC;
 let quietAt=0;                                                                       // when the chime ends
-const wake=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(navigator.audioSession)navigator.audioSession.type='playback';AC.resume()}catch{}};
+const tape=new Audio(), HUSH='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';
+const wake=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch{}
+  try{navigator.audioSession.type='playback'}catch{}
+  if(!tape.src){tape.src=HUSH;tape.play().catch(()=>{})}};                             // iPhones let a player start later only if a tap has started it once
 const beep=(...ns)=>{if(!S.sound)return;try{wake();ns.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+.25);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+.26)});quietAt=Date.now()+ns.length*110+180}catch{}};
-// Recorded voice: voice/en1.json maps each sentence to [pack, start, length] in voice/en1-<pack>.mp3. Made by voice-src/build.py.
-const REC={en:'en1'}, got={};
+// Recorded voice: voice/en2.json maps each sentence to [pack, start, length] in voice/en2-<pack>.mp3. Made by voice-src/build.py.
+const REC={en:'en2'}, got={};
 const load=(f,as)=>got[f]=got[f]||fetch('voice/'+f).then(r=>{if(!r.ok)throw r.status;return r[as]()}).catch(e=>{delete got[f];throw e});
 const parts=s=>(s.match(/[^.!?]+[.!?]*/g)||[]).map(x=>x.trim().replace(/\s+/g,' ').replace(/\.$/,'')).filter(Boolean);
-let playing=[], turn=0;
+let playing=[], turn=0, tapeUrl='';
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
 async function clips(s,me){
   const n=REC[S.lang],ix=await load(n+'.json','json'),at=parts(s).map(k=>ix[k]);
   if(!at.length||at.includes(undefined))throw 'not recorded';
-  const bufs=await Promise.all(at.map(async([p,o,l])=>AC.decodeAudioData((await load(`${n}-${p}.mp3`,'arrayBuffer')).slice(o,o+l))));
-  if(me!==turn)return;
-  let when=AC.currentTime+Math.max(.03,(quietAt-Date.now())/1000);
-  for(const b of bufs){const x=AC.createBufferSource();x.buffer=b;x.connect(AC.destination);x.start(when);playing.push(x);when+=b.duration+.2}
+  const cut=async([p,o,l])=>(await load(`${n}-${p}.mp3`,'arrayBuffer')).slice(o,o+l), bufs=await Promise.all(at.map(cut)), gap=await cut(ix.gap);
+  await nap(Math.max(0,quietAt-Date.now()));
+  if(me!==turn)return '';
+  try{                                                                               // an ordinary player first: an iPhone's silent switch does not mute it
+    if(tapeUrl)URL.revokeObjectURL(tapeUrl);
+    tape.src=tapeUrl=URL.createObjectURL(new Blob(bufs.flatMap(b=>[b,gap]),{type:'audio/mpeg'}));
+    await tape.play();return 'player';
+  }catch(e){if(me!==turn)return ''}
+  await Promise.race([AC.resume(),nap(800)]);if(AC.state!=='running')throw 'sound is blocked';
+  const wavs=await Promise.all(bufs.map(b=>AC.decodeAudioData(b)));if(me!==turn)return '';
+  let when=AC.currentTime+.03;
+  for(const b of wavs){const x=AC.createBufferSource();x.buffer=b;x.connect(AC.destination);x.start(when);playing.push(x);when+=b.duration+.2}
+  return 'mixer';
 }
 const preload=async()=>{const n=REC[S.lang];if(n&&S.sound)try{await load(n+'.json','json');for(const p of ['story','ask','tell'])await load(`${n}-${p}.mp3`,'arrayBuffer')}catch{}};
 // Otherwise the device supplies the voice. Speech waits for the chime to end, because some devices turn one down while the other plays.
@@ -279,11 +292,12 @@ const voices=()=>allVoices().filter(v=>(S.lang==='he'?/^(he|iw)\b|^(he|iw)_/i:/^
 const voice=()=>{const l=voices();return l.find(v=>v.voiceURI===S.voice[S.lang])||l[0]};
 const mute=()=>!REC[S.lang]&&(!TTS||(allVoices().length>0&&!voice()));                                // no voice for this language on the device
 let said=null, sayT=0;                                                               // said: some browsers stop mid-sentence unless it is kept
-const quiet=()=>{turn++;for(const x of playing)try{x.stop()}catch{}playing=[];clearTimeout(sayT);try{TTS.cancel()}catch{}};
-const speak=s=>{
+const quiet=()=>{turn++;if(tapeUrl)tape.pause();for(const x of playing)try{x.stop()}catch{}playing=[];clearTimeout(sayT);try{TTS.cancel()}catch{}};
+const speak=(s,note=()=>{})=>{                                                        // note: tells the voice test what happened
   if(mute())return;
-  if(!REC[S.lang])return device(s);
-  quiet();wake();const me=turn;clips(s,me).catch(()=>{if(me===turn)device(s)});
+  wake();if(!REC[S.lang]){device(s);return note('device')}
+  quiet();const me=turn;note('wait');
+  clips(s,me).then(how=>how&&note(how),e=>{if(me===turn){device(s);note(TTS?'device':'none',e)}});
 };
 const device=s=>{
   if(!TTS)return;
@@ -420,7 +434,7 @@ function next(){
 
 // ---------- screens ----------
 function voiceBox(){
-  const h=t(),l=REC[S.lang]?[]:voices(),no=mute();$('vt').textContent=h.vt;$('vp').textContent=no?h.vno:h.vp;$('vtry').textContent=h.vtry;$('vtry').hidden=no;
+  const h=t(),l=REC[S.lang]?[]:voices(),no=mute();$('vt').textContent=h.vt;$('vp').textContent=no?h.vno:h.vp;$('vtry').textContent=h.vtry;$('vtry').hidden=no;$('vs').textContent='';
   const e=$('voice');e.hidden=!l.length;e.ariaLabel=h.vt;e.replaceChildren(...l.map(v=>new Option(v.name,v.voiceURI)));if(l.length)e.value=voice().voiceURI;
 }
 const heard=()=>{$('say').hidden=mute();if(view==='adult')voiceBox()};
@@ -452,7 +466,7 @@ $('grown').onclick=()=>show('adult');
 $('lang').onclick=()=>{S.lang=S.lang==='he'?'en':'he';save();show('home');preload()};
 $('say').onclick=()=>speak(readQ(R.list[R.i]));
 $('help').onclick=()=>{const q=R.list[R.i];q.help=true;draw();if(S.sound)speak(words(hintText(q)))};
-$('vtry').onclick=()=>speak(t().vsay);
+$('vtry').onclick=()=>speak(t().vsay,(k,e)=>{$('vs').textContent=t().vst[k]+(e?` (${e?.name||e})`:'')});
 $('voice').onchange=e=>{S.voice[S.lang]=e.target.value;save();speak(t().vsay)};
 $('level').onchange=e=>{S.level=+e.target.value;save()};
 $('sound').onclick=()=>{S.sound=!S.sound;save();show('adult')};
