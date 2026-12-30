@@ -7,7 +7,6 @@
 
 ## Ideas to decide on
 
-- Turn on sync between devices: the code is ready and waits for a Firebase project. See `sync-rules/SETUP.md`.
 - Connect the app to an AI model (Gemini was suggested) so tips respond to how she thinks, it can look at the writing paper, and a parent can ask about her results. Needs a small private server, because a key placed in a public web page can be copied and run up charges. Also needs a check of the provider's terms on children's data, a parent's consent step, and a spending limit.
 - Make the short address (`/test/`) open the game instead of the old test page.
 - An optional timed round, off by default.
@@ -21,6 +20,7 @@
 
 ## Done
 
+- The same player and progress on every device, with a username and secret code.
 - Players with a username and separate progress on one device.
 - Version 2, Learning Meadow: reading and writing for grades 1 to 4, math for grades 2 to 4, celebrations, spoken tips by kind of mistake, practice that follows weak points.
 - Natural recorded voice for English in all four grades, the same on every device.
