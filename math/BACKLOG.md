@@ -7,7 +7,7 @@
 
 ## Ideas to decide on
 
-- The same username and progress on more than one device. Needs a small private server and a way to keep other people out, such as a PIN.
+- Turn on sync between devices: the code is ready and waits for a Firebase project. See `sync-rules/SETUP.md`.
 - Connect the app to an AI model (Gemini was suggested) so tips respond to how she thinks, it can look at the writing paper, and a parent can ask about her results. Needs a small private server, because a key placed in a public web page can be copied and run up charges. Also needs a check of the provider's terms on children's data, a parent's consent step, and a spending limit.
 - Make the short address (`/test/`) open the game instead of the old test page.
 - An optional timed round, off by default.
