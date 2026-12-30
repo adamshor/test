@@ -20,8 +20,7 @@
 
 ## Done
 
-- The same player and progress on every device, with a username and secret code.
-- Players with a username and separate progress on one device.
+- Version 3, players: a first and last name make a username, each player has separate progress, and a secret code brings the same player to every device.
 - Version 2, Learning Meadow: reading and writing for grades 1 to 4, math for grades 2 to 4, celebrations, spoken tips by kind of mistake, practice that follows weak points.
 - Natural recorded voice for English in all four grades, the same on every device.
 - Writing paper beside the question for working things out by hand.
