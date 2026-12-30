@@ -34,6 +34,15 @@ h2{font-size:22px;font-weight:600}
 .cards [data-s=math]{background:#2667d8;box-shadow:0 5px 0 #184a9f}.cards [data-s=read]{background:var(--hot);box-shadow:0 5px 0 #a81c49}.cards [data-s=write]{background:#7a3fc0;box-shadow:0 5px 0 #562a8c}
 .grades{display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:600}
 .grades button{width:52px;min-height:52px;border-radius:50%;padding:0;font-size:22px;font-weight:600}.grades button[aria-pressed=true]{background:var(--sun);box-shadow:0 0 0 3px var(--ink)}
+#home header #me{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}#home header button{flex-shrink:0}#home header #me{flex-shrink:1}
+#who2{background:linear-gradient(#5cc8ee,#c9f1fb 60%);text-align:center;padding-block:28px}#who2 .in{max-width:460px;display:grid;gap:18px;margin-block:auto}
+#form,#hi,#pick{display:grid;gap:16px;justify-items:center}#form label{display:grid;gap:4px;width:100%;text-align:start;font-weight:600}
+#form input{font:inherit;font-size:24px;color:inherit;width:100%;min-height:60px;border:3px solid var(--ink);border-radius:18px;padding:8px 14px;background:#fff}#form input:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+#fe{background:#fff;border-radius:14px;padding:6px 14px;color:#a81c49}.small{font-size:16px}.face svg{display:block;width:min(40vw,150px)}
+.user{direction:ltr;unicode-bidi:isolate;font-size:34px;font-weight:600;background:#fff;border-radius:18px;padding:4px 22px;overflow-wrap:anywhere}
+.plist{display:grid;gap:12px;width:100%}.plist button{display:flex;align-items:center;gap:14px;text-align:start;padding:8px 16px;font-size:24px;font-weight:600;box-shadow:0 5px 0 #9ccfe2;overflow-wrap:anywhere}.plist button[aria-current]{outline:4px solid var(--ink)}
+.plist svg{width:58px;height:58px;flex:none}.plist small{display:block;font-size:16px;font-weight:500}
+#wback{justify-self:center}
 .friends button{background:none;padding:0;min-height:0;border-radius:20px}
 @media(min-width:700px){.cards{grid-template-columns:repeat(3,1fr)}.cards button{flex-direction:column;text-align:center;padding-block:14px}#home .in{max-width:760px}#home .friends{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .hills{display:block;width:100%;height:90px;margin-top:-10px}
@@ -153,11 +162,20 @@ textarea{font:inherit;color:inherit;width:100%;min-height:150px;border:3px solid
 </head>
 <body>
 <main id="home" class="view">
-  <header class="in"><button id="lang" type="button"></button><button id="grown" type="button"></button></header>
+  <header class="in"><button id="lang" type="button"></button><button id="me" type="button"></button><button id="grown" type="button"></button></header>
   <div class="in hero"><h1 id="title">Learning Meadow</h1><div class="grades" id="grades"></div><div class="cards" id="cards"></div></div>
   <svg class="hills" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q90 0 200 48T400 30V90H0Z" fill="#a5dd7a"/><path d="M0 78Q130 26 260 66T400 60V91H0Z" fill="#5cbf4a"/></svg>
   <div class="field"><div class="in"><p id="count"></p><div id="friends" class="friends"></div></div></div>
 </main>
+<main id="who2" class="view" hidden><div class="in">
+  <form id="form" autocomplete="off"><h1 id="ft1"></h1>
+    <label><span id="fl1"></span><input id="first" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next"></label>
+    <label><span id="fl2"></span><input id="last" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"></label>
+    <p id="fe" role="alert" hidden></p><button id="fgo" class="big" type="submit"></button><p id="fn" class="small"></p></form>
+  <div id="hi" hidden><h1 id="hi1"></h1><div id="hia" class="face"></div><p id="hi2"></p><p id="hiu" class="user"></p><button id="higo" class="big" type="button"></button></div>
+  <div id="pick" hidden><h1 id="pk"></h1><div id="plist" class="plist"></div><button id="padd" type="button"></button></div>
+  <button id="wback" type="button"></button>
+</div></main>
 <main id="play" class="view" hidden>
  <div class="game" id="game">
   <div class="in top"><button id="quit" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="trail" class="trail"></div>
@@ -172,6 +190,7 @@ textarea{font:inherit;color:inherit;width:100%;min-height:150px;border:3px solid
 <main id="win" class="view" hidden><h1 id="wt"></h1><div id="who" class="who"></div><p id="wp"></p><button id="more" class="big" type="button"></button><button id="stop" type="button"></button></main>
 <main id="adult" class="view" hidden><div class="in">
   <header><h2 id="at"></h2><button id="back" type="button"></button></header>
+  <section><h2 id="pn"></h2><p id="pu"></p><div class="acts"><button id="prem" type="button"></button></div></section>
   <section><h2 id="gt"></h2><ul id="good" class="list"></ul><h2 id="ht" style="margin-top:14px"></h2><ul id="hard" class="list"></ul></section>
   <section><h2 id="lt"></h2><p id="lp"></p><select id="topic"></select><select id="level"></select></section>
   <section><h2 id="pt"></h2><p id="pp"></p><div id="bars"></div></section>
@@ -200,6 +219,7 @@ en:{other:'עברית',grown:'Grown-ups',title:'Learning Meadow',count:n=>n===1?
  close:'Stop',say:'Read aloud',help:'Show me a picture',next:'Next',check:'Check',less:'Hop back',more1:'Hop forward',erase:'Erase',
  pen:'Writing paper',colors:['Dark pen','Pink pen','Blue pen'],rub:'Eraser',undo:'Undo',clear:'Clean page',swap:'Move paper to the other side',hide:'Put paper away',
  yes:['Yes!','You got it!','That works!','Nice thinking!'],retry:'Not yet. Look at the picture and try again.',
+ who:'Who is playing?',first:'First name',last:'Last name',letsgo:"Let's go!",priv:'Names stay on this device.',need:'Please write a first name and a last name.',hi:n=>`Hi, ${n}!`,uname:'This is your username:',addp:'Add a player',player:'Player',remove:'Remove this player',removeSure:'Tap again to erase this player and all progress',
  subj:{math:'Math',read:'Reading',write:'Writing'},grade:'Grade',step:(a,b)=>`Level ${a} of ${b}`,
  word:'Hear the word',yesno:['Yes','No'],match:'Which picture matches?',which:'Which word is it?',isit:'Is this true?',orderq:'Put the words in order.',traceq:'Trace the word with your finger.',freeq:'Now write it by yourself.',aloudq:'Read this to a grown-up.',readit:'I read it!',wrote:'I wrote it!',redo:'Clean',look:'Does yours look like the grey one?',space:'space',shift:'Capital letter',startover:'Start over',
  row:n=>`${n} in a row!`,stuck:'You kept trying. That is how we learn!',top:g=>`You finished the last level of this grade. Grade ${g} is ready when you are!`,
@@ -223,6 +243,7 @@ he:{other:'English',grown:'להורים',title:'אחו הלמידה',count:n=>n=
  close:'יציאה',say:'הקראה',help:'ציור שעוזר',next:'הלאה',check:'בדיקה',less:'קפיצה אחורה',more1:'קפיצה קדימה',erase:'מחיקה',
  pen:'דף טיוטה',colors:['עט כהה','עט ורוד','עט כחול'],rub:'מחק',undo:'ביטול',clear:'דף נקי',swap:'העברת הדף לצד השני',hide:'סגירת הדף',
  yes:['כן!','נכון!','איזה יופי!','חשיבה מצוינת!'],retry:'עוד לא. אפשר להסתכל בציור ולנסות שוב.',
+ who:'מי משחק?',first:'שם פרטי',last:'שם משפחה',letsgo:'מתחילים!',priv:'השמות נשמרים רק במכשיר הזה.',need:'צריך לכתוב שם פרטי ושם משפחה.',hi:n=>`שלום, ${n}!`,uname:'זה שם המשתמש שלך:',addp:'הוספת שחקן',player:'שחקן',remove:'הסרת השחקן הזה',removeSure:'לחיצה נוספת תמחק את השחקן ואת כל ההתקדמות',
  subj:{math:'חשבון',read:'קריאה באנגלית',write:'כתיבה באנגלית'},grade:'כיתה',step:(a,b)=>`רמה ${a} מתוך ${b}`,
  word:'שומעים את המילה',yesno:['Yes','No'],match:'איזה ציור מתאים?',which:'איזו מילה זאת?',isit:'זה נכון?',orderq:'מסדרים את המילים.',traceq:'עוברים על המילה עם האצבע.',freeq:'עכשיו כותבים לבד.',aloudq:'קוראים את זה בקול למבוגר.',readit:'קראתי!',wrote:'כתבתי!',redo:'ניקוי',look:'זה דומה למילה האפורה?',space:'רווח',shift:'אות גדולה',startover:'מהתחלה',
  row:n=>`${n} ברצף!`,stuck:'לא ויתרת. ככה לומדים!',top:g=>`סיימת את הרמה האחרונה בכיתה הזאת. כיתה ${g} מחכה!`,
@@ -276,8 +297,19 @@ const draws=m=>`<svg viewBox="0 0 100 100" aria-hidden="true">${m}</svg>`, art=i
 // ---------- saved progress ----------
 const fresh=()=>({lang:(navigator.language||'').startsWith('he')?'he':'en',level:0,friends:1,rounds:0,sound:true,paper:true,left:false,fun:true,subj:'math',grade:1,lv:{},rec:{},err:{},mix:{},again:{},seen:{},work:[],tales:[],voice:{},stats:{},miss:{},missAt:{}});
 let S=fresh(), R=null, view='home';
-try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+// Players: a name, a username made from it, and a save of their own under key. Progress from before there were players goes to the first one.
+const PKEY='learning-meadow-players';let P={now:'',list:[]};
+const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}, put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+{const p=read(PKEY);if(Array.isArray(p?.list))P=p}
+const me=()=>P.list.find(p=>p.user===P.now);
+const save=()=>put(me()?.key||KEY,S);
+S={...S,...read(me()?.key||KEY)};
+function username(first,last){                                                       // such as noal42: first name, first letter of the last name, two digits
+  const tidy=x=>x.normalize('NFD').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase(), base=([...tidy(first)].slice(0,12).join('')||'player')+([...tidy(last)][0]||'');
+  let u,n=0;do u=base+rnd(n<90?10:100,n++<90?99:9999);while(P.list.some(p=>p.user===u));return u;
+}
+function playAs(p){R=null;P.now=p.user;put(PKEY,P);S={...fresh(),...keep(),...read(p.key)};save()}
+const keep=()=>({lang:S.lang,sound:S.sound,paper:S.paper,left:S.left,voice:S.voice,fun:S.fun});     // how the device is set up, for a new player
 const t=()=>T[S.lang];
 
 // ---------- questions: a op b = c, hide 'c' or 'b' ----------
@@ -800,14 +832,22 @@ function voiceBox(){
 const heard=()=>{if(view==='play')$('say').hidden=isSum()?mute():!spoken(R.list[R.i]);if(view==='adult')voiceBox()};
 TTS?.addEventListener?.('voiceschanged',heard);
 const levelNames=(b,g)=>b==='math'?(g===1?t().lv:t().lvn[g]):(window.LESSONS?.[g]?.levels||[]).map(l=>S.lang==='he'?l.nameHe:l.name);
-let topic='';
+let topic='', mode='form';
 function show(v){
   if(v!=='play')quiet()
   view=v;const h=t(),d=document.documentElement;d.lang=S.lang;d.dir=S.lang==='he'?'rtl':'ltr';
-  for(const x of ['home','play','win','adult'])$(x).hidden=x!==v;
+  for(const x of ['home','play','win','adult','who2'])$(x).hidden=x!==v;
   $('title').textContent=h.title;$('lang').textContent=h.other;$('grown').textContent=h.grown;
   $('quit').ariaLabel=h.close;$('say').ariaLabel=h.say;$('help').ariaLabel=h.help;
+  if(v==='who2'){
+    const m=me();$('form').hidden=mode!=='form';$('hi').hidden=mode!=='hi';$('pick').hidden=mode!=='pick';
+    for(const [i,k] of Object.entries({ft1:'who',fl1:'first',fl2:'last',fgo:'letsgo',fn:'priv',fe:'need',hi2:'uname',higo:'letsgo',pk:'who',padd:'addp',wback:'back'}))$(i).textContent=h[k];
+    $('wback').hidden=mode==='hi'||!m;$('fe').hidden=true;
+    if(mode==='hi'){$('hi1').textContent=h.hi(m.first);$('hiu').textContent=m.user;$('hia').innerHTML=art(m.face%ART.length)}
+    if(mode==='pick')$('plist').replaceChildren(...P.list.map(p=>{const b=document.createElement('button'),x=document.createElement('span'),y=document.createElement('small');b.type='button';b.innerHTML=art(p.face%ART.length);x.textContent=`${p.first} ${p.last}`;y.textContent=p.user;y.dir='ltr';x.append(y);b.append(x);if(p===m)b.setAttribute('aria-current','true');b.onclick=()=>{if(p!==me()){playAs(p);preload()}show('home')};return b}));
+  }
   if(v==='home'){
+    $('me').textContent=me()?.first||h.player;$('me').ariaLabel=`${h.player}: ${me()?.first||''}`;
     $('grades').innerHTML=`<span>${h.grade}</span>`+[1,2,3,4].map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===S.grade}">${g}</button>`).join('');
     $('cards').innerHTML=[['math',PIC.rocket],['read',PIC.rabbit],['write',PIC.fox]].map(([k,m])=>`<button type="button" data-s="${k}">${draws(m)}<span>${h.subj[k]}<small>${h.step(levelOf(k+S.grade)+1,levelsIn(k+S.grade))}</small></span></button>`).join('');
 $('count').textContent=h.count(S.friends);$('friends').innerHTML=ART.slice(0,S.friends>13?ART.length:16).map((_,i)=>i<S.friends?`<button type="button" data-f="${i}" aria-label="${h.count(1).split('.')[0]}">${art(i)}</button>`:`<div class="off">${art(i)}</div>`).join('')}
@@ -816,6 +856,7 @@ $('count').textContent=h.count(S.friends);$('friends').innerHTML=ART.slice(0,S.f
   if(v==='win'){const n=R?.fresh;$('wt').textContent=n?h.winT:h.allT;$('wp').textContent=R?.top?h.top(R.grade+1):n?h.winP:h.allP;$('who').innerHTML=art(n?S.friends-1:S.rounds%ART.length);$('more').textContent=h.again;$('stop').textContent=h.stop}
   if(v==='adult'){
     for(const k of ['at','back','lt','lp','pt','pp','ft','gt','ht','wkt','wkp','tlt'])$(k).textContent=h[k];
+    const m0=me();$('pn').textContent=m0?`${m0.first} ${m0.last}`:h.player;$('pu').textContent=m0?.user||'';$('prem').textContent=h.remove;delete $('prem').dataset.sure;
     const k=topic||S.subj+S.grade,g=+k.slice(-1),b=k.slice(0,-1),names=levelNames(b,g),all=['math','read','write'].flatMap(x=>[1,2,3,4].map(y=>x+y));
     $('topic').innerHTML=all.map(x=>`<option value="${x}" ${x===k?'selected':''}>${h.subj[x.slice(0,-1)]}, ${h.grade} ${x.slice(-1)}</option>`).join('');$('topic').ariaLabel=h.topic;
     $('level').innerHTML=names.map((n,i)=>`<option value="${i}" ${i===levelOf(k)?'selected':''}>${i+1}. ${n}</option>`).join('');$('level').ariaLabel=h.lt;
@@ -838,6 +879,22 @@ $('grades').onclick=e=>{const b=e.target.closest('[data-g]');if(b){S.grade=+b.da
 $('friends').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const n=+b.dataset.f;beep(392+n*22,523+n*22);b.animate?.([{transform:'none'},{transform:'translateY(-26px) rotate(-14deg)'},{transform:'translateY(0) rotate(12deg)'},{transform:n%2?'rotate(360deg)':'scale(1.25)'},{transform:'none'}],{duration:700,easing:'ease-in-out'})};
 $('more').onclick=()=>{if(!held())start()};
 $('quit').onclick=$('stop').onclick=$('back').onclick=()=>show('home');
+const who=m=>{mode=m;show('who2')};
+$('me').onclick=()=>who('pick');$('padd').onclick=()=>{$('first').value=$('last').value='';who('form');$('first').focus()};
+$('wback').onclick=()=>mode==='form'?who('pick'):show('home');$('higo').onclick=()=>show('home');
+$('form').onsubmit=e=>{
+  e.preventDefault();const tidy=x=>x.trim().replace(/\s+/g,' '),first=tidy($('first').value),last=tidy($('last').value);
+  if(first&&!last&&document.activeElement===$('first'))return $('last').focus();                       // Enter in the first box
+  if(!first||!last){$('fe').hidden=false;$(first?'last':'first').focus();return}
+  document.activeElement?.blur();const same=P.list.find(p=>p.first.toLowerCase()===first.toLowerCase()&&p.last.toLowerCase()===last.toLowerCase());
+  const user=same?.user||username(first,last),p=same||{first,last,user,key:P.list.length?`${KEY}:${user}`:KEY,face:P.list.reduce((n,x)=>Math.max(n,x.face+1),0)};
+  if(!same)P.list.push(p);playAs(p);preload();beep(523,659,784);if(same)show('home');else who('hi');
+};
+$('prem').onclick=e=>{
+  if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent=t().removeSure;return}
+  const p=me();if(!p)return;try{localStorage.removeItem(p.key)}catch{}P.list=P.list.filter(x=>x!==p);R=null;
+  if(P.list.length){P.now='';put(PKEY,P);playAs(P.list[0]);who('pick')}else{P.now='';put(PKEY,P);S={...fresh(),...keep()};$('first').value=$('last').value='';who('form')}
+};
 $('grown').onclick=()=>{topic='';show('adult')};
 $('topic').onchange=e=>{topic=e.target.value;show('adult')};
 $('funb').onclick=()=>{S.fun=!S.fun;save();show('adult')};
@@ -848,7 +905,7 @@ $('vtry').onclick=()=>speak(t().vsay,(k,e)=>{$('vs').textContent=t().vst[k]+(e?`
 $('voice').onchange=e=>{S.voice[S.lang]=e.target.value;save();speak(t().vsay)};
 $('level').onchange=e=>{setLevel($('topic').value,+e.target.value);save()};
 $('sound').onclick=()=>{S.sound=!S.sound;save();show('adult')};
-$('reset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent=t().sure;return}S={...fresh(),lang:S.lang,sound:S.sound,paper:S.paper,left:S.left,voice:S.voice,fun:S.fun,grade:S.grade};R=null;save();show('adult')};
+$('reset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent=t().sure;return}S={...fresh(),...keep(),grade:S.grade};R=null;save();show('adult')};
 $('pad').onclick=e=>{
   const b=e.target.closest('[data-k]');if(!b||b.disabled)return;
   if(held())return;
@@ -872,7 +929,7 @@ addEventListener('keydown',e=>{
   if(q.input!=='type'&&!(q.t==='num'&&!q.opts))return;
   const k=/^\d$/.test(e.key)?`[data-k=num][data-v="${e.key}"]`:e.key==='Backspace'?'[data-k=del]':e.key==='Enter'?'[data-k=check]':'';if(k){e.preventDefault();$('pad').querySelector(k)?.click()}
 });
-const hot=window.claude?.hot, boot=d=>{if(d?.R?.subj){R=d.R;show(d.view||'home')}else show('home')};
+const hot=window.claude?.hot, boot=d=>{if(!me())return who(P.list.length?'pick':'form');if(d?.R?.subj){R=d.R;show(d.view==='who2'?'home':d.view||'home')}else show('home')};
 hot?.snapshot?.(()=>({R,view}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 preload();

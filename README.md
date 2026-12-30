@@ -6,6 +6,7 @@ A one-page app for checking the Git integration. Open `index.html` in a browser;
 
 `math/index.html` is a learning game for phones and tablets: math, English reading and English writing for grades 1 to 4, with menus in English and Hebrew. There is nothing to install or build. Progress is saved in the browser on the device.
 
+- Each player types a first and last name once and gets a username, such as noal42. Players share a device but keep their own progress, and typing the same name again signs back in. Names and progress are stored only in the browser on that device.
 - A child picks a grade and a subject. A round is 10 questions. There is no timer, and each finished round adds a friend to the meadow, whatever the score.
 - Reading and writing mix hearing, matching pictures, completing words and sentences, tracing, building, typing, dictation, short passages and stories. Tapping a word with a dotted line says it.
 - Grade 1 math mixes picking, typing, a number line and animal stories up to 20. Grades 2 to 4 go on to 100, times tables, division, 1,000 and fractions. Math has squared writing paper.
