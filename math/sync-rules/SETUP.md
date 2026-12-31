@@ -19,7 +19,8 @@ A player's full name and progress are encrypted on the device before they are se
 
 1. In the Firebase console, open Authentication, then Sign-in method, and enable Email/Password.
 2. On the Users tab, add one user with your email and a strong password that you use nowhere else.
-3. Sign in on the creator page. It shows the rules with your account's id filled in. Copy them, publish them on the Rules tab of Firestore Database, and press Try again.
+3. If the web key is limited to certain APIs (Google Cloud console, Credentials), allow Identity Toolkit API and Token Service API as well as Cloud Firestore API. Otherwise sign-in is refused.
+4. Sign in on the creator page. It shows the rules with your account's id filled in. Copy them, publish them on the Rules tab of Firestore Database, and press Try again.
 
 Do not commit the rules with the id filled in. When the rules change, open the creator page's copy again or fill in the id by hand, or the page stops working.
 

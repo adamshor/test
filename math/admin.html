@@ -71,8 +71,8 @@ async function renew(){
   const r=await fetch(`https://securetoken.googleapis.com/v1/token?${key}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'refresh_token',refresh_token:who.refresh})});
   if(!r.ok)throw 401;const d=await r.json();keep({id:d.id_token,refresh:d.refresh_token,uid:d.user_id});
 }
-const WHY=[[/INVALID|NOT_FOUND$|MISSING/,'The email or password is not right.'],[/DISABLED|NOT_ALLOWED|CONFIGURATION/,'Sign-in is not set up yet in the Firebase console.'],[/TOO_MANY/,'Too many tries. Wait a few minutes and try again.']];
-const why=m=>/CONFIGURATION/.test(m)?WHY[1][1]:WHY.find(x=>x[0].test(m))?.[1]||'Could not sign in. Check the internet and try again.';
+const WHY=[[/ermission denied|blocked/,'Google does not allow this key to be used for sign-in yet. See sync-rules/SETUP.md.'],[/INVALID|NOT_FOUND$|MISSING/,'The email or password is not right.'],[/DISABLED|NOT_ALLOWED|CONFIGURATION/,'Sign-in is not set up yet in the Firebase console.'],[/TOO_MANY/,'Too many tries. Wait a few minutes and try again.']];
+const why=m=>/CONFIGURATION/.test(m)?WHY[2][1]:WHY.find(x=>x[0].test(m))?.[1]||'Could not sign in. Check the internet and try again.';
 
 // ---------- loading ----------
 async function list(path,mask){
