@@ -25,3 +25,5 @@ A player's full name and progress are encrypted on the device before they are se
 Do not commit the rules with the id filled in. When the rules change, open the creator page's copy again or fill in the id by hand, or the page stops working.
 
 What is kept for each player, unencrypted but readable only by the creator's account: username, last seen, and the number of log-ins and rounds by day and by subject. A username contains a first name. Full names, answers and progress stay encrypted.
+
+Sync, counting and sign-in work only on the live site: `../sync-config.js` turns them off in test browsers and on any other address. If the site moves, change the address there. To test sync, serve another `sync-config.js` that points to a Firestore emulator.

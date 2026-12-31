@@ -6,7 +6,7 @@
 - Hebrew handwriting letters (ktav). The Hebrew lessons teach print letters.
 
 - Before publishing the game for children, ask a parent to agree to the usage counts (usernames, log-in days, rounds). They contain a first name.
-- Creator page: turn on sign-in and publish the new database rules (`sync-rules/SETUP.md`).
+- Delete the test players from the online database, once the real players have been seen on the creator page.
 
 ## Ideas to decide on
 

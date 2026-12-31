@@ -35,6 +35,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--soft);
 .subj{display:grid;grid-template-columns:minmax(90px,150px) 1fr 44px;gap:10px;align-items:center;font-size:14px;margin-top:10px}.subj i{display:block;height:14px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
 .log .wrap{max-height:330px;overflow:auto}.log th{position:sticky;top:0;background:var(--card)}
 @media(max-width:600px){h1{flex-basis:100%}.tiles>:first-child{grid-column:1/-1}table{font-size:13px}th,td{padding-right:7px;white-space:normal}th:last-child,td:last-child{padding-right:0}}
+.left{display:grid;gap:8px;justify-items:start;margin:12px 0}
 </style>
 </head>
 <body>
@@ -86,9 +87,18 @@ async function list(path,mask){
 const plain=v=>'mapValue' in v?Object.fromEntries(Object.entries(v.mapValue.fields||{}).map(([k,x])=>[k,plain(x)])):'integerValue' in v?+v.integerValue:Object.values(v)[0];
 async function load(){                                                                 // one entry a player: {name,made,seen,v,r,d,k}
   const players=await list('players','&mask.fieldPaths=__name__'), usage=await list('usage',''), by={}, id=x=>x.name.split('/').pop();
-  for(const x of players)by[id(x)]={name:'',made:new Date(x.createTime),seen:null,v:0,r:0,d:{},k:{}};
+  for(const x of players)by[id(x)]={doc:x.name,name:'',made:new Date(x.createTime),seen:null,v:0,r:0,d:{},k:{}};
   for(const x of usage){const f=plain({mapValue:x}),p=by[id(x)]=by[id(x)]||{made:new Date(x.createTime)};Object.assign(p,{name:f.u,seen:new Date(f.t),v:f.v||0,r:f.r||0,d:f.d||{},k:f.k||{}})}
   return Object.values(by);
+}
+const old=()=>data.filter(p=>!p.name&&p.doc&&Date.now()-p.made>10*60000);                // never seen; a new player gets ten minutes for its counts to arrive
+async function clear(){                                                                // a real player deleted by mistake is saved again when that device next opens the game
+  data=await load();const all=old();
+  for(let i=0;i<all.length;i+=200){
+    const send=()=>fetch(`${docs}:commit`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${who.id}`},body:JSON.stringify({writes:all.slice(i,i+200).map(p=>({delete:p.doc}))})});
+    let r=await send();if(r.status===401){await renew();r=await send()}if(!r.ok)throw r.status;
+  }
+  return all.length;
 }
 const dkey=d=>`d${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`, ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
 function sample(){
@@ -102,7 +112,7 @@ const el=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.classN
 const svg=(tag,a,...kids)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in a)e.setAttribute(k,a[k]);e.append(...kids);return e};
 const say=(d,o={day:'numeric',month:'short',year:d.getFullYear()===new Date().getFullYear()?undefined:'numeric'})=>d.toLocaleDateString('en-GB',o), time=d=>d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 const when=d=>{if(!d)return '–';const k=dkey(d);return k===dkey(new Date())?`Today ${time(d)}`:k===dkey(ago(1))?`Yesterday ${time(d)}`:`${say(d)} ${time(d)}`};
-const named=p=>p.name?el('bdi','',p.name):el('span','soft','Not seen yet');
+const named=p=>el('bdi','',p.name);
 const SUBJ={math:'Math',read:'Reading',write:'Writing',abc:'Letters'};
 const subject=k=>{const m=k.match(/^(math|read|write|abc)(he)?(\d?)$/);return m?`${m[2]?'Hebrew '+SUBJ[m[1]].toLowerCase():SUBJ[m[1]]}${m[3]?', grade '+m[3]:''}`:k};
 function table(head,rows){                                                             // a heading that starts with # is a number column
@@ -123,8 +133,17 @@ function columns(title,sub,days,vals,unit){
   });
   return el('section','card',el('h2','',title),el('p','soft',sub),s,el('details','',el('summary','','Show as a table'),table(['Day','#Number'],days.map((d,i)=>[say(d),vals[i]]).reverse())));
 }
+function left(n){                                                                      // players nobody has seen, with a button that asks twice
+  const b=el('button','','Delete them'),p=el('p','soft',`Not counted above: ${n.toLocaleString('en')} saved ${n===1?'player':'players'} not seen since counting began. Many come from testing.`);
+  b.onclick=async()=>{
+    if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`Yes, delete ${old().length.toLocaleString('en')} for good`;p.textContent='Before you delete them, open the game once on every device your players use. Then their names show up here and they are kept. A device that still has a player saves it again the next time the game opens there, but a player whose device is lost cannot be brought back.';return}
+    b.disabled=true;b.textContent='Deleting…';let x;
+    try{x=await clear();await open();note(`Deleted ${x.toLocaleString('en')}. ${$('note').textContent}`)}catch(e){b.textContent='Delete them';delete b.dataset.sure;b.disabled=false;note(e===403?'The database does not allow deleting yet. Publish the new rules first.':'Could not delete them all. Press Refresh and try again.')}
+  };
+  return el('div','left',p,...(demo||!old().length?[]:[b]));
+}
 function draw(){
-  const n=+$('range').value,days=[...Array(n)].map((_,i)=>ago(n-1-i)),keys=days.map(dkey),inside=new Set(keys),ps=data;
+  const n=+$('range').value,days=[...Array(n)].map((_,i)=>ago(n-1-i)),keys=days.map(dkey),inside=new Set(keys),ps=data.filter(p=>p.name),unseen=data.length-ps.length;
   const sum=(p,f)=>keys.reduce((a,k)=>a+(p.d[k]?.[f]||0),0),playing=ps.filter(p=>sum(p,'v')||sum(p,'r')),fresh=ps.filter(p=>inside.has(dkey(p.made)));
   const total=f=>ps.reduce((a,p)=>a+sum(p,f),0),tile=(label,x,sub)=>el('div','card',el('span','soft',label),el('b','',x.toLocaleString('en')),el('span','soft',sub));
   const span=`in the last ${n} days`,log=[];
@@ -133,12 +152,13 @@ function draw(){
   const subs={};for(const p of ps)for(const k in p.k)subs[k]=(subs[k]||0)+p.k[k];const top=Object.entries(subs).sort((a,b)=>b[1]-a[1]).slice(0,10);
   const empty=x=>el('p','soft',x),day=k=>new Date(+k.slice(1,5),k.slice(5,7)-1,+k.slice(7),12);
   $('board').replaceChildren(
-    el('div','tiles',tile('Players',ps.length,'created so far'),tile('New players',fresh.length,span),tile('Active players',playing.length,span),tile('Log-ins',total('v'),span),tile('Rounds finished',total('r'),span)),
-    el('div','two',columns('Active players each day','Players who opened the game',days,keys.map(k=>ps.filter(p=>p.d[k]).length),'active'),columns('New players each day','Players created',days,keys.map(k=>ps.filter(p=>dkey(p.made)===k).length),'new')),
+    el('div','tiles',tile('Players',ps.length,'seen so far'),tile('New players',fresh.length,span),tile('Active players',playing.length,span),tile('Log-ins',total('v'),span),tile('Rounds finished',total('r'),span)),
+    el('div','two',columns('Active players each day','Players who opened the game',days,keys.map(k=>ps.filter(p=>p.d[k]).length),'active'),columns('New players each day','Players created, of those seen so far',days,keys.map(k=>ps.filter(p=>dkey(p.made)===k).length),'new')),
     el('div','two',
       el('section','card log',el('h2','','Who logged in'),el('p','soft','Newest first. Opening the game, or coming back after 30 minutes, counts as one log-in.'),log.length?table(['Day','Username','#Log-ins','#Rounds'],log.slice(0,200).map(([k,p])=>[say(day(k)),named(p),p.d[k].v||0,p.d[k].r||0])):empty('Nobody in this time range.')),
-      el('section','card',el('h2','','What they play'),el('p','soft','Rounds finished since counting began'),...(top.length?top.map(([k,v])=>{const i=el('i');i.style.width=100*v/top[0][1]+'%';return el('div','subj',el('span','',subject(k)),el('div','',i),el('span','n',String(v)))}):[empty('No finished rounds yet.')]))),
-    el('section','card',el('h2','','All players'),el('p','soft','Log-ins and rounds are totals since counting began. “Not seen yet” is a player made before counting began who has not opened the game since.'),ps.length?table(['Username','Created','Last seen','#Log-ins','#Rounds'],[...ps].sort((a,b)=>(b.seen||0)-(a.seen||0)||b.made-a.made).map(p=>[named(p),say(p.made),when(p.seen),p.v,p.r])):empty('No players yet.')));
+      el('section','card log',el('h2','','Newest players'),el('p','soft','Who was created, and when. Newest first.'),fresh.length?table(['Username','Created','#Rounds'],[...fresh].sort((a,b)=>b.made-a.made).slice(0,200).map(p=>[named(p),when(p.made),p.r])):empty('Nobody new in this time range.'))),
+    el('section','card',el('h2','','What they play'),el('p','soft','Rounds finished since counting began'),...(top.length?top.map(([k,v])=>{const i=el('i');i.style.width=100*v/top[0][1]+'%';return el('div','subj',el('span','',subject(k)),el('div','',i),el('span','n',String(v)))}):[empty('No finished rounds yet.')])),
+    el('section','card',el('h2','','All players'),el('p','soft','Log-ins and rounds are totals since counting began. '),...(unseen?[left(unseen)]:[]),ps.length?table(['Username','Created','Last seen','#Log-ins','#Rounds'],[...ps].sort((a,b)=>(b.seen||0)-(a.seen||0)||b.made-a.made).map(p=>[named(p),say(p.made),when(p.seen),p.v,p.r])):empty('No players yet.')));
 }
 const view=v=>{for(const x of ['login','setup','board'])$(x).hidden=x!==v;$('range').hidden=$('again').hidden=v!=='board';$('out').hidden=demo||v==='login'};
 const note=x=>{$('note').textContent=x;$('note').hidden=!x};
