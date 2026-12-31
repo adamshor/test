@@ -2,11 +2,13 @@
 
 ## To do
 
-- Before Hebrew levels 11 to 20 go live: record their lines in the same voice (`voice-src/hebrew.js more`), add them with `voice-src/build_he.py`, and listen to them. Until then the device's own voice reads those lines.
 - Hebrew for grades 2 to 4, after first grade has been tried with a child.
-- Ask a first-grade teacher in Israel to read through Hebrew levels 11 to 20.
+- Ask a first-grade teacher in Israel to read through Hebrew levels 11 to 20, and to say whether everyday sounds in the recordings are fine where they differ from the marks (*bakhatser* for בֶּחָצֵר, *haʼale* for הֶעָלֶה, *makhboʼim* for מַחֲבוֹאִים).
 - Check Google's terms on under-18s again before publishing the game for children: the Hebrew voice is made with Gemini.
 - Hebrew handwriting letters (ktav). The Hebrew lessons teach print letters.
+
+- Before publishing the game for children, ask a parent to agree to the usage counts (usernames, log-in days, rounds). They contain a first name.
+- Creator page: turn on sign-in and publish the new database rules (`sync-rules/SETUP.md`).
 
 ## Ideas to decide on
 
@@ -24,7 +26,8 @@
 
 ## Done
 
-- Hebrew through first grade: ten more levels (11 to 20), from small words in front of a word to stories of 55 to 65 words, with dictation, word families and writing on paper. Not live yet.
+- Hebrew through first grade: ten more levels (11 to 20), from small words in front of a word to stories of 55 to 65 words, with dictation, word families and writing on paper, all in the recorded voice. Not live yet.
+- Creator page (`admin.html`): how many players, who logs in, when, and how much they play.
 - Natural recorded voice for the Hebrew lessons, the same on every device.
 - Hebrew version: a switch on the main screen between English and Hebrew. Letters, reading and writing in 10 steps, every word with its vowel marks, instructions written and spoken in Hebrew.
 - Version 3, players: a first and last name make a username, each player has separate progress, and a secret code brings the same player to every device.

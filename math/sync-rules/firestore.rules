@@ -1,14 +1,29 @@
 rules_version = '2';
 // A player's document has a 256-bit id made from the username and the secret code, so only someone with both can find it.
-// Its content is encrypted on the device. Nobody can list the players.
+// Its content is encrypted on the device. Only the creator's account can list the players or read the usage counts.
+// Before publishing, CREATOR_UID is replaced by the id of that account: admin.html does it. Never commit the real id.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function creator() { return request.auth != null && request.auth.uid == 'CREATOR_UID'; }
     match /players/{id} {
       allow get: if id.matches('^[0-9a-f]{64}$');
+      allow list: if creator();
       allow create, update: if id.matches('^[0-9a-f]{64}$')
         && request.resource.data.keys().hasOnly(['v'])
         && request.resource.data.v is string
         && request.resource.data.v.size() < 700000;
+    }
+    // One document of counts for each player (usage.js): username, last seen, log-ins, rounds, both by day, rounds by subject.
+    match /usage/{id} {
+      allow read: if creator();
+      allow create, update: if id.matches('^[0-9a-f]{64}$')
+        && request.resource.data.keys().hasOnly(['u', 't', 'v', 'r', 'd', 'k'])
+        && request.resource.data.u is string && request.resource.data.u.size() > 0 && request.resource.data.u.size() <= 40
+        && (resource == null || request.resource.data.u == resource.data.u)
+        && request.resource.data.t == request.time
+        && request.resource.data.v is int && request.resource.data.r is int
+        && request.resource.data.get('d', {}) is map && request.resource.data.get('d', {}).size() <= 4000
+        && request.resource.data.get('k', {}) is map && request.resource.data.get('k', {}).size() <= 60;
     }
   }
 }

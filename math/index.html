@@ -214,6 +214,7 @@ textarea{font:inherit;color:inherit;width:100%;min-height:150px;border:3px solid
 </div></main>
 <script src="sync-config.js"></script>
 <script src="sync.js"></script>
+<script src="usage.js"></script>
 <script src="speech.js"></script>
 <script src="fun.js"></script>
 <script src="lessons/pics.js"></script>
@@ -236,7 +237,7 @@ en:{grown:'Grown-ups',title:'Learning Meadow',count:n=>n===1?'1 friend lives her
  close:'Stop',say:'Read aloud',help:'Show me a picture',next:'Next',check:'Check',less:'Hop back',more1:'Hop forward',erase:'Erase',
  pen:'Writing paper',colors:['Dark pen','Pink pen','Blue pen'],rub:'Eraser',undo:'Undo',clear:'Clean page',swap:'Move paper to the other side',hide:'Put paper away',
  yes:['Yes!','You got it!','That works!','Nice thinking!'],retry:'Not yet. Look at the picture and try again.',
- who:'Who is playing?',first:'First name',last:'Last name',letsgo:"Let's go!",priv:'Names stay on this device.',need:'Please write a first name and a last name.',hi:n=>`Hi, ${n}!`,uname:'This is your username:',addp:'Add a player',privOn:'Saved online in scrambled form, so it can follow to your other devices.',ucode:'and this is your secret code:',keepit:'Type both on another phone or tablet to play there too. Grown-ups can find them any time on the Grown-ups page.',have:'I already have a username',join:'Welcome back!',user:'Username',code:'Secret code',joinNote:'Both are on the Grown-ups page of the device that already works.',looking:'Looking…',nobody:'No player has this username and code. Check every letter.',offline:'Could not reach the internet. Try again in a moment.',mixT:'This device already has progress',mixP:n=>`Add it to what ${n} has done on other devices?`,yes2:'Yes, add it',no2:'No, leave it out',sync:{ok:'Synced. On another device, choose “I already have a username” and type the username and this code. Keep the code private.',busy:'Syncing…',wait:'Waiting for the internet. Progress is safe on this device and will sync later.',bad:'Sync is not working right now. Progress is safe on this device.'},removeBack:'Tap again to remove from this device. The username and code bring it back.',player:'Player',remove:'Remove this player',removeSure:'Tap again to erase this player and all progress',
+ who:'Who is playing?',first:'First name',last:'Last name',letsgo:"Let's go!",priv:'Names stay on this device.',need:'Please write a first name and a last name.',hi:n=>`Hi, ${n}!`,uname:'This is your username:',addp:'Add a player',privOn:'Saved online in scrambled form, so it can follow to your other devices. The maker of the game can see usernames, when each one plays and how many rounds, but not full names or answers.',ucode:'and this is your secret code:',keepit:'Type both on another phone or tablet to play there too. Grown-ups can find them any time on the Grown-ups page.',have:'I already have a username',join:'Welcome back!',user:'Username',code:'Secret code',joinNote:'Both are on the Grown-ups page of the device that already works.',looking:'Looking…',nobody:'No player has this username and code. Check every letter.',offline:'Could not reach the internet. Try again in a moment.',mixT:'This device already has progress',mixP:n=>`Add it to what ${n} has done on other devices?`,yes2:'Yes, add it',no2:'No, leave it out',sync:{ok:'Synced. On another device, choose “I already have a username” and type the username and this code. Keep the code private.',busy:'Syncing…',wait:'Waiting for the internet. Progress is safe on this device and will sync later.',bad:'Sync is not working right now. Progress is safe on this device.'},removeBack:'Tap again to remove from this device. The username and code bring it back.',player:'Player',remove:'Remove this player',removeSure:'Tap again to erase this player and all progress',
  learn:'Learn',subj:{math:'Math',read:'Reading',write:'Writing',abc:'Letters'},newl:'A new letter',newm:'A new mark',tracel:'Trace the letter with your finger.',which1:'Which one do you hear?',firstq:'Which letter does it start with?',missq:'Which part is missing?',newr:'Something new',lastq:'Which letter does it end with?',famq:'Which letter is missing?',dictq:'Write the sentence.',penq:'Write on paper, and show a grown-up.',pairq:{many:'What do we say when there are many?',one:'What do we say when there is only one?',she:'How do we say it about a girl?',he:'How do we say it about a boy?',me:'How do I say it about myself?',we:'How do we say it about us?',past:'How do we say it about yesterday?',kin:'Which word is in the same family?',opp:'What is the opposite?',join:'Which one word says the same thing?'},gotit:'Got it',grade:'Grade',step:(a,b)=>`Level ${a} of ${b}`,
  word:'Hear the word',yesno:['Yes','No'],match:'Which picture matches?',which:'Which word is it?',isit:'Is this true?',orderq:'Put the words in order.',traceq:'Trace the word with your finger.',freeq:'Now write it by yourself.',aloudq:'Read this to a grown-up.',readit:'I read it!',wrote:'I wrote it!',redo:'Clean',look:'Does yours look like the grey one?',space:'space',shift:'Capital letter',startover:'Start over',
  row:n=>`${n} in a row!`,stuck:'You kept trying. That is how we learn!',top:g=>`You finished the last level of this grade. Grade ${g} is ready when you are!`,
@@ -301,7 +302,7 @@ function username(first,last){                                                  
   const tidy=x=>x.normalize('NFD').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase(), base=([...tidy(first)].slice(0,12).join('')||'player')+([...tidy(last)][0]||'');
   let u,n=0;do u=base+rnd(n<90?10:100,n++<90?99:9999);while(P.list.some(p=>p.user===u));return u;
 }
-function playAs(p){R=null;P.now=p.user;put(PKEY,P);S={...fresh(),...keep(),...read(p.key)};put(p.key,S);sync()}
+function playAs(p){const other=P.now!==p.user;R=null;P.now=p.user;put(PKEY,P);S={...fresh(),...keep(),...read(p.key)};put(p.key,S);sync();if(other)window.USAGE?.switched(p)}
 const keep=()=>({sound:S.sound,paper:S.paper,left:S.left,voice:S.voice,fun:S.fun});     // how the device is set up, for a new player
 // Inside the Hebrew lessons the text is Hebrew, with vowel marks, and the speaker button reads it out. Without a Hebrew voice it stays English.
 const HTXT={...T.en,yes:['כֵּן!','נָכוֹן!','אֵיזֶה יֹפִי!','חֲשִׁיבָה מְצֻיֶּנֶת!'],row:n=>({2:'שְׁתַּיִם',3:'שָׁלוֹשׁ',4:'אַרְבַּע',5:'חָמֵשׁ',6:'שֵׁשׁ',7:'שֶׁבַע',8:'שְׁמוֹנֶה',9:'תֵּשַׁע',10:'עֶשֶׂר'}[n]||n)+' בְּרֶצֶף!',stuck:'לֹא מְוַתְּרִים. כָּכָה לוֹמְדִים!',
@@ -345,8 +346,8 @@ async function sync(){
   finally{syncing=false;if(again||me()!==p)later(500)}
 }
 addEventListener('online',()=>sync());
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'||syncT)sync()});
-setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-synced>40000)sync()},10000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'||syncT)sync();if(document.visibilityState==='visible')window.USAGE?.here(me())});
+setInterval(()=>{if(document.visibilityState==='visible')window.USAGE?.here(me());if(document.visibilityState==='visible'&&Date.now()-synced>40000)sync()},10000);
 
 // ---------- questions: a op b = c, hide 'c' or 'b' ----------
 const Q=(a,op,b,hide='c')=>({a,op,b,hide}), ans=q=>q.hide==='b'?q.b:q.op==='+'?q.a+q.b:q.a-q.b, total=q=>q.op==='+'?q.a+q.b:q.a, id=q=>q.a+q.op+q.b+q.hide;
@@ -569,6 +570,7 @@ function start(subj=S.subj){
   R={subj,grade:S.course==='he'?'he':S.grade,i:0,first:0,scored:0,streak:0,repeat:[],list:[]};
   R.list=isSum()?buildSums():buildItems();hold();show('play');auto();
   if(subj!=='math'&&R.grade!=='he')for(const f of [`w1-${R.grade}${subj}.json`,`w1-${R.grade}words.json`,`w1-${R.grade}${subj}-${'abcdef'[levelOf(subj+R.grade)]}.mp3`,`w1-${R.grade}words-a.mp3`])load(f,f.endsWith('json')?'json':'arrayBuffer').catch(()=>{});
+  if(R.grade==='he'&&S.sound){const l=R.list;load('he.json','json').then(v=>new Set(l.flatMap(q=>SAY.all(q)).filter(Boolean).flatMap(parts).map(k=>v[k]?.[0]).filter(Boolean)).forEach(x=>load(`he-${x}.mp3`,'arrayBuffer').catch(()=>{}))).catch(()=>{})}   // what this round will say
 }
 function auto(){if(!S.sound)return;const q=R.list[R.i];if(!isSum())return speak(opening(q));if(q.mode==='story')speak(readQ(q))}
 const hold=()=>{R.lock=Date.now()+450};                                             // a second quick tap must not count for what just appeared
@@ -583,7 +585,7 @@ function next(){
   for(const e in S.err)if((S.err[e]*=.85)<.3)delete S.err[e];
   for(const e in S.mix)if((S.mix[e]*=.85)<.3)delete S.mix[e];
   S.rounds++;R.fresh=S.friends<ART.length;if(R.fresh)S.friends++;
-  save();beep(523,659,784,1047);show('win');cheer({big:true});if(S.sound&&R.grade==='he')speak((R.fresh?HTXT.winT+' '+HTXT.winP:HTXT.allT+' '+HTXT.allP)+' '+HTXT.again+'?');
+  window.USAGE?.round(me(),k);save();beep(523,659,784,1047);show('win');cheer({big:true});if(S.sound&&R.grade==='he')speak((R.fresh?HTXT.winT+' '+HTXT.winP:HTXT.allT+' '+HTXT.allP)+' '+HTXT.again+'?');
 }
 
 // ---------- what she is good at, and what she needs ----------
@@ -987,7 +989,7 @@ $('form').onsubmit=e=>{
 };
 $('prem').onclick=e=>{
   if(!e.target.dataset.sure){e.target.dataset.sure=1;const p=me(),b=p&&read(p.key+':base');e.target.textContent=SYNC.on&&b?.S&&!b.sent&&SYNC.eq(b.S,shared(S))?t().removeBack:t().removeSure;return}
-  const p=me();if(!p)return;try{localStorage.removeItem(p.key);localStorage.removeItem(p.key+':base')}catch{}P.list=P.list.filter(x=>x!==p);R=null;
+  const p=me();if(!p)return;window.USAGE?.forget(p);try{localStorage.removeItem(p.key);localStorage.removeItem(p.key+':base')}catch{}P.list=P.list.filter(x=>x!==p);R=null;
   if(P.list.length){P.now='';put(PKEY,P);playAs(P.list[0]);who('pick')}else{P.now='';put(PKEY,P);S={...fresh(),...keep()};$('first').value=$('last').value='';who('form')}
 };
 $('grown').onclick=()=>{topic='';show('adult')};
@@ -1027,7 +1029,7 @@ addEventListener('keydown',e=>{
 const hot=window.claude?.hot, boot=d=>{if(!me())return who(P.list.length?'pick':'form');if(d?.R?.subj){R=d.R;show(d.view==='who2'?'home':d.view||'home')}else show('home')};
 hot?.snapshot?.(()=>({R,view}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
-sync();
+sync();window.USAGE?.here(me());
 preload();
 }
 </script>

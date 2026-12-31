@@ -14,3 +14,4 @@ A one-page app for checking the Git integration. Open `index.html` in a browser;
 - The level moves up after about 8 of 10 right on the first try and down after 4 or fewer. Review leans on weak levels and on letters that get mixed up. The Grown-ups page shows strengths, weak points, paper work from wrong answers, and stories.
 - Lessons are in `math/lessons/`. The format and a checker are in `math/lesson-src/`: run `node lesson-src/check.js 1` from `math/`.
 - English is read aloud with recorded speech in `math/voice/`, made with the Kokoro voice (Apache-2.0). After changing any English line, record it again with the scripts in `math/voice-src/`. Hebrew is recorded too, with Google's Gemini voice Leda: see `math/voice-src/hebrew.js` and `build_he.py`.
+- `math/admin.html` is a private page for the creator: number of players, log-ins and rounds, counted by `math/usage.js`. Setup is in `math/sync-rules/SETUP.md`.
