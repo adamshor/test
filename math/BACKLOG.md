@@ -4,6 +4,8 @@
 
 - Hebrew for grades 2 to 4, after first grade has been tried with a child.
 - Ask a first-grade teacher in Israel to read through Hebrew levels 11 to 20, and to say whether everyday sounds in the recordings are fine where they differ from the marks (*bakhatser* for בֶּחָצֵר, *haʼale* for הֶעָלֶה, *makhboʼim* for מַחֲבוֹאִים).
+- Hebrew grades 2 to 4 hold levels 6 to 20 of the first-grade course for now. Write real lessons for those grades, and move the 20 levels back into grade 1 when they are ready.
+- Record the Hebrew line at the end of a grade ("now you can choose grade 2"). It is only written for now; the voice says the usual praise.
 - Check Google's terms on under-18s again before publishing the game for children: the Hebrew voice is made with Gemini.
 - Hebrew handwriting letters (ktav). The Hebrew lessons teach print letters.
 
@@ -26,6 +28,7 @@
 
 ## Done
 
+- Grade buttons in Hebrew too: the 20 levels are shared out over grades 1 to 4, five in each, and each grade keeps its own place.
 - Hebrew through first grade: ten more levels (11 to 20), from small words in front of a word to stories of 55 to 65 words, with dictation, word families and writing on paper, all in the recorded voice.
 - Creator page (`admin.html`): how many players, who logs in, when, and how much they play.
 - Natural recorded voice for the Hebrew lessons, the same on every device.

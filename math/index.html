@@ -58,7 +58,7 @@ h2{font-size:22px;font-weight:600}
 #paper{display:none;flex-direction:column;background:#fff}
 .tools{display:flex;gap:6px;padding:8px;background:#ffe08a}
 .tools button{width:48px;min-height:48px;padding:0;display:grid;place-items:center;border-radius:14px;flex:0 1 48px}
-.tools button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}.grades button:disabled{background:#ffffff80;color:#2d1b45b8;line-height:1}.grades small{display:block;font-size:12px;font-weight:600}
+.tools button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
 .tools svg{width:26px;height:26px}.tools .end{margin-inline-start:auto}
 .tools i{width:24px;height:24px;border-radius:50%}
 #sheet{flex:1;min-height:0;position:relative;background:#fff linear-gradient(#d5e6f7 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(#d5e6f7 1px,transparent 1px),linear-gradient(90deg,#d5e6f7 1px,transparent 1px)}
@@ -238,7 +238,7 @@ en:{grown:'Grown-ups',title:'Learning Meadow',count:n=>n===1?'1 friend lives her
  pen:'Writing paper',colors:['Dark pen','Pink pen','Blue pen'],rub:'Eraser',undo:'Undo',clear:'Clean page',swap:'Move paper to the other side',hide:'Put paper away',
  yes:['Yes!','You got it!','That works!','Nice thinking!'],retry:'Not yet. Look at the picture and try again.',
  who:'Who is playing?',first:'First name',last:'Last name',letsgo:"Let's go!",priv:'Names stay on this device.',need:'Please write a first name and a last name.',hi:n=>`Hi, ${n}!`,uname:'This is your username:',addp:'Add a player',privOn:'Saved online in scrambled form, so it can follow to your other devices. The maker of the game can see usernames, when each one plays and how many rounds, but not full names or answers.',ucode:'and this is your secret code:',keepit:'Type both on another phone or tablet to play there too. Grown-ups can find them any time on the Grown-ups page.',have:'I already have a username',join:'Welcome back!',user:'Username',code:'Secret code',joinNote:'Both are on the Grown-ups page of the device that already works.',looking:'Looking…',nobody:'No player has this username and code. Check every letter.',offline:'Could not reach the internet. Try again in a moment.',mixT:'This device already has progress',mixP:n=>`Add it to what ${n} has done on other devices?`,yes2:'Yes, add it',no2:'No, leave it out',sync:{ok:'Synced. On another device, choose “I already have a username” and type the username and this code. Keep the code private.',busy:'Syncing…',wait:'Waiting for the internet. Progress is safe on this device and will sync later.',bad:'Sync is not working right now. Progress is safe on this device.'},removeBack:'Tap again to remove from this device. The username and code bring it back.',player:'Player',remove:'Remove this player',removeSure:'Tap again to erase this player and all progress',
- learn:'Learn',subj:{math:'Math',read:'Reading',write:'Writing',abc:'Letters'},newl:'A new letter',newm:'A new mark',tracel:'Trace the letter with your finger.',which1:'Which one do you hear?',firstq:'Which letter does it start with?',missq:'Which part is missing?',newr:'Something new',lastq:'Which letter does it end with?',famq:'Which letter is missing?',dictq:'Write the sentence.',penq:'Write on paper, and show a grown-up.',pairq:{many:'What do we say when there are many?',one:'What do we say when there is only one?',she:'How do we say it about a girl?',he:'How do we say it about a boy?',me:'How do I say it about myself?',we:'How do we say it about us?',past:'How do we say it about yesterday?',kin:'Which word is in the same family?',opp:'What is the opposite?',join:'Which one word says the same thing?'},gotit:'Got it',grade:'Grade',soon:'soon',step:(a,b)=>`Level ${a} of ${b}`,
+ learn:'Learn',subj:{math:'Math',read:'Reading',write:'Writing',abc:'Letters'},newl:'A new letter',newm:'A new mark',tracel:'Trace the letter with your finger.',which1:'Which one do you hear?',firstq:'Which letter does it start with?',missq:'Which part is missing?',newr:'Something new',lastq:'Which letter does it end with?',famq:'Which letter is missing?',dictq:'Write the sentence.',penq:'Write on paper, and show a grown-up.',pairq:{many:'What do we say when there are many?',one:'What do we say when there is only one?',she:'How do we say it about a girl?',he:'How do we say it about a boy?',me:'How do I say it about myself?',we:'How do we say it about us?',past:'How do we say it about yesterday?',kin:'Which word is in the same family?',opp:'What is the opposite?',join:'Which one word says the same thing?'},gotit:'Got it',grade:'Grade',step:(a,b)=>`Level ${a} of ${b}`,
  word:'Hear the word',yesno:['Yes','No'],match:'Which picture matches?',which:'Which word is it?',isit:'Is this true?',orderq:'Put the words in order.',traceq:'Trace the word with your finger.',freeq:'Now write it by yourself.',aloudq:'Read this to a grown-up.',readit:'I read it!',wrote:'I wrote it!',redo:'Clean',look:'Does yours look like the grey one?',space:'space',shift:'Capital letter',startover:'Start over',
  row:n=>`${n} in a row!`,stuck:'You kept trying. That is how we learn!',top:g=>`You finished the last level of this grade. Grade ${g} is ready when you are!`,
  topic:'Subject and grade',gt:'Going well',ht:'Needs more practice',nogood:'Play a few rounds and this fills in.',nohard:'Nothing stands out right now.',
@@ -310,14 +310,14 @@ const HTXT={...T.en,yes:['כֵּן!','נָכוֹן!','אֵיזֶה יֹפִי!',
  pairq:{many:'אֵיךְ אוֹמְרִים כְּשֶׁיֵּשׁ הַרְבֵּה?',one:'אֵיךְ אוֹמְרִים כְּשֶׁיֵּשׁ רַק אֶחָד?',she:'אֵיךְ אוֹמְרִים עַל בַּת?',he:'אֵיךְ אוֹמְרִים עַל בֵּן?',me:'אֵיזוֹ מִלָּה מַתְאִימָה לַמִּלָּה אֲנִי?',we:'אֵיזוֹ מִלָּה מַתְאִימָה לַמִּלָּה אֲנַחְנוּ?',past:'אֵיךְ אוֹמְרִים אֶת זֶה עַל אֶתְמוֹל?',kin:'אֵיזוֹ מִלָּה הִיא מֵאוֹתָהּ מִשְׁפָּחָה?',opp:'מָה הַהֵפֶךְ?',join:'אֵיזוֹ מִלָּה אַחַת אוֹמֶרֶת אוֹתוֹ דָּבָר?'},
 tileq:'בּוֹנִים אֶת הַמִּלָּה.',spellq:'כּוֹתְבִים אֶת הַמִּלָּה.',quizq:'קוֹרְאִים אֶת הַסִּפּוּר וְעוֹנִים.',
  isit:'זֶה נָכוֹן?',match:'אֵיזוֹ תְּמוּנָה מַתְאִימָה?',which:'אֵיזוֹ מִלָּה מַתְאִימָה?',orderq:'מְסַדְּרִים אֶת הַמִּלִּים.',aloudq:'קוֹרְאִים בְּקוֹל לְמִישֶׁהוּ גָּדוֹל.',traceq:'עוֹבְרִים עַל הַמִּלָּה עִם הָאֶצְבַּע.',tracel:'עוֹבְרִים עַל הָאוֹת עִם הָאֶצְבַּע.',
- gotit:'הֵבַנְתִּי',next:'הָלְאָה',check:'בְּדִיקָה',undo:'בִּטּוּל',redo:'נִקּוּי',readit:'קָרָאתִי!',yesno:['כֵּן','לֹא'],top:()=>'',
+ gotit:'הֵבַנְתִּי',next:'הָלְאָה',check:'בְּדִיקָה',undo:'בִּטּוּל',redo:'נִקּוּי',readit:'קָרָאתִי!',yesno:['כֵּן','לֹא'],top:g=>`סִיַּמְנוּ אֶת הַשָּׁלָב הָאַחֲרוֹן! עַכְשָׁו אֶפְשָׁר לִבְחֹר כִּתָּה ${g}.`,
  winT:'חָבֵר חָדָשׁ!',winP:'סִיַּמְנוּ עֶשֶׂר שְׁאֵלוֹת, וְחָבֵר חָדָשׁ הִגִּיעַ!',allT:'כָּל הַכָּבוֹד!',allP:'סִיַּמְנוּ עוֹד עֶשֶׂר שְׁאֵלוֹת. כָּל הַחֲבֵרִים כָּאן!',again:'עוֹד פַּעַם',stop:'סִיַּמְנוּ לְהַיּוֹם',test:'שָׁלוֹם! לוֹמְדִים עִבְרִית.'};
 const t=()=>(view==='play'||view==='win')&&tongue()==='he'&&!mute()?HTXT:T.en;
 
 // ---------- the same player on every device (sync.js) ----------
 // p.key+':base' keeps what this device and the online copy last agreed on, so that progress made on two devices adds up.
 const OWN=['lang','sound','paper','left','voice','fun'];                              // how this device is set up stays here
-const shared=x=>{const o=JSON.parse(JSON.stringify(x));for(const k of OWN)delete o[k];return o}, blank=()=>{const o=shared(fresh());delete o.grade;delete o.subj;delete o.course;return o};
+const shared=x=>{const o=JSON.parse(JSON.stringify(x));for(const k of OWN)delete o[k];return o}, blank=()=>{const o=shared(fresh());delete o.grade;delete o.hg;delete o.subj;delete o.course;return o};
 let syncing=false, again=false, syncT=0, synced=0, state='busy';
 const later=(ms=3000)=>{if(window.SYNC?.on&&!syncT)syncT=setTimeout(()=>{syncT=0;sync()},ms)};
 const tell=x=>{state=x;const e=$('ps');if(view==='adult'&&SYNC.on)e.textContent=t().sync[state]};
@@ -566,8 +566,8 @@ function answer(v){
 }
 function start(subj=S.subj){
   if(S.course==='he'&&subj==='math')subj='abc';if(S.course!=='he'&&subj==='abc')subj='read';   // the switch may have been moved on another device
-  wake();up=false;S.subj=subj;save();window.FUN?.stop();
-  R={subj,grade:S.course==='he'?'he':S.grade,i:0,first:0,scored:0,streak:0,repeat:[],list:[]};
+  wake();up=false;if(S.course==='he')S.hg=heG();S.subj=subj;save();window.FUN?.stop();
+  R={subj,grade:S.course==='he'?'he':S.grade,hg:S.course==='he'?heG():0,i:0,first:0,scored:0,streak:0,repeat:[],list:[]};
   R.list=isSum()?buildSums():buildItems();hold();show('play');auto();
   if(subj!=='math'&&R.grade!=='he')for(const f of [`w1-${R.grade}${subj}.json`,`w1-${R.grade}words.json`,`w1-${R.grade}${subj}-${'abcdef'[levelOf(subj+R.grade)]}.mp3`,`w1-${R.grade}words-a.mp3`])load(f,f.endsWith('json')?'json':'arrayBuffer').catch(()=>{});
   if(R.grade==='he'&&S.sound){const l=R.list;load('he.json','json').then(v=>new Set(l.flatMap(q=>SAY.all(q)).filter(Boolean).flatMap(parts).map(k=>v[k]?.[0]).filter(Boolean)).forEach(x=>load(`he-${x}.mp3`,'arrayBuffer').catch(()=>{}))).catch(()=>{})}   // what this round will say
@@ -579,19 +579,24 @@ function next(){
   quiet();hold();
   window.FUN?.stop();R.ink=[];stroke=null;up=false;if(tool===3)tool=0;                                                       // a clean page for each question
   if(++R.i<R.list.length){draw();paper();auto();return}
-  const k=R.subj+R.grade,of=isSum()?LEN:R.scored||1,share=isSum()||R.scored?R.first/of:.6,l=levelOf(k),n=levelsIn(k);
-  R.top=share>=.8&&l===n-1&&R.grade<4;const all=R.grade!=='he'||LESSONS.he.levels[l].meet.every(x=>S.met[x]);              // every letter of a step comes before the next step
-  setLevel(k,share>=.8?Math.min(n-1,l+(all?1:0)):share+(R.scored||isSum()?(R.helped||0)/of:0)<=.4?Math.max(0,l-1):l);
+  const k=R.subj+R.grade,of=isSum()?LEN:R.scored||1,share=isSum()||R.scored?R.first/of:.6,l=levelOf(k),low=R.hg?(R.hg-1)*HEN:0,n=low+levelsIn(k);
+  const all=R.grade!=='he'||LESSONS.he.levels[l].meet.every(x=>S.met[x]);              // every letter of a step comes before the next step
+  R.top=share>=.8&&l===n-1&&(R.hg||R.grade)<4&&all;setLevel(k,share>=.8?Math.min(n-1,l+(all?1:0)):share+(R.scored||isSum()?(R.helped||0)/of:0)<=.4?Math.max(low,l-1):l);
   for(const e in S.err)if((S.err[e]*=.85)<.3)delete S.err[e];
   for(const e in S.mix)if((S.mix[e]*=.85)<.3)delete S.mix[e];
   S.rounds++;R.fresh=S.friends<ART.length;if(R.fresh)S.friends++;
-  window.USAGE?.round(me(),k);save();beep(523,659,784,1047);show('win');cheer({big:true});if(S.sound&&R.grade==='he')speak((R.fresh?HTXT.winT+' '+HTXT.winP:HTXT.allT+' '+HTXT.allP)+' '+HTXT.again+'?');
+  window.USAGE?.round(me(),k+(R.hg||''));save();beep(523,659,784,1047);show('win');cheer({big:true});if(S.sound&&R.grade==='he')speak((R.fresh?HTXT.winT+' '+HTXT.winP:HTXT.allT+' '+HTXT.allP)+' '+HTXT.again+'?');
 }
 
 // ---------- what she is good at, and what she needs ----------
 // S.rec['read1-2'] holds the last 12 results of a level, S.err counts kinds of mistakes, S.mix counts mixed-up letters. All of it stays on this device.
-const isSum=()=>R.subj==='math'&&R.grade===1, levelsIn=k=>k==='math1'?GEN.length:k.endsWith('he')?LESSONS.he.levels.length:6, levelOf=k=>k==='math1'?S.level:S.lv[k]||0;
-const setLevel=(k,l)=>{if(k==='math1')S.level=l;else S.lv[k]=l};
+const isSum=()=>R.subj==='math'&&R.grade===1, levelsIn=k=>k==='math1'?GEN.length:k.endsWith('he')?HEN:6, levelOf=k=>k==='math1'?S.level:k.endsWith('he')?(heG()-1)*HEN+heAt(k,heG()):S.lv[k]||0;
+const setLevel=(k,l)=>{if(k==='math1')S.level=l;else if(k.endsWith('he'))S.lv[k+heG()]=l%HEN;else S.lv[k]=l};
+// The 20 Hebrew levels are shared out over grades 1 to 4, five in each. levelOf counts them 0 to 19; S.lv.readhe2 is the place inside grade 2.
+// S.lv.readhe is from before there were grades (0 to 19): it fills in the place in each grade until a round is played there.
+const HEN=LESSONS.he.levels.length/4, heKey=()=>(['read','write'].includes(S.subj)?S.subj:'abc')+'he';
+const heG=()=>(view==='play'&&R?.hg)||S.hg||Math.floor((S.lv[heKey()]||0)/HEN)+1;
+const heAt=(k,g)=>Math.min(HEN-1,Math.max(0,S.lv[k+g]??(S.lv[k]||0)-(g-1)*HEN));
 const learn=(k,l,ok)=>{const a=S.rec[`${k}-${l??levelOf(k)}`]=S.rec[`${k}-${l??levelOf(k)}`]||[];a.push(ok?1:0);if(a.length>12)a.shift()};
 const share=(k,l)=>{const a=S.rec[`${k}-${l}`];return a?.length?a.reduce((x,y)=>x+y,0)/a.length:null};
 function weakLevel(k,below){                                                          // an earlier level, the harder for her the likelier
@@ -905,7 +910,7 @@ function voiceBox(){
 const heard=()=>{if(view==='play'){const q=R.list[R.i],he=R.grade==='he';if(he&&mute()&&!R.i&&!q.tries&&!q.done&&!q.ink.length){R.list=buildItems();draw()}else if(he&&q.t!=='trace')draw();$('say').hidden=isSum()?mute():!spoken(R.list[R.i])||(he&&mute())}if(view==='adult')voiceBox();if(view==='home')$('novoice').hidden=!(S.course==='he'&&mute())};
 TTS?.addEventListener?.('voiceschanged',heard);
 const levelNames=(b,g)=>b==='math'?(g===1?t().lv:t().lvn[g]):(window.LESSONS?.[g]?.levels||[]).map(l=>l.name);
-const cut=k=>k.endsWith('he')?[k.slice(0,-2),'he']:[k.slice(0,-1),+k.slice(-1)], keyName=k=>{const [b,g]=cut(k);return g==='he'?`Hebrew ${t().subj[b].toLowerCase()}`:`${t().subj[b]}, ${t().grade} ${g}`};
+const cut=k=>{const [,b,he,d]=k.match(/^(\D+?)(he)?(\d?)$/);return [b,he||+d,he?+d:0]}, keyName=k=>{const [b,g,hg]=cut(k);return hg?`Hebrew ${t().subj[b].toLowerCase()}, ${t().grade} ${hg}`:`${t().subj[b]}, ${t().grade} ${g}`};
 const plain=x=>String(x).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 let topic='', mode='form';
 function show(v){
@@ -924,21 +929,21 @@ function show(v){
   if(v==='home'){
     $('me').textContent=me()?.first||h.player;$('me').ariaLabel=`${h.player}: ${me()?.first||''}`;
     const he=S.course==='he',g0=he?'he':S.grade;$('course').ariaLabel=h.learn;$('course').innerHTML=[['en','English'],['he','עִבְרִית']].map(([k,n])=>`<button type="button" lang="${k}" data-c="${k}" aria-pressed="${k===S.course}">${n}</button>`).join('');$('novoice').textContent=h.vhe;$('novoice').hidden=!(he&&mute());
-    $('grades').innerHTML=`<span>${h.grade}</span>`+[1,2,3,4].map(g=>he&&g>1?`<button type="button" disabled aria-label="${h.grade} ${g}: ${h.soon}">${g}<small>${h.soon}</small></button>`:`<button type="button" data-g="${g}" aria-pressed="${he||g===S.grade}">${g}</button>`).join('');   // Hebrew has grade 1 so far, and its button leaves the English grade alone
-    $('cards').innerHTML=[he?['abc',PIC.lion]:['math',PIC.rocket],['read',PIC.rabbit],['write',PIC.fox]].map(([k,m])=>`<button type="button" data-s="${k}">${draws(m)}<span>${h.subj[k]}<small>${h.step(levelOf(k+g0)+1,levelsIn(k+g0))}</small></span></button>`).join('');
+    $('grades').innerHTML=`<span>${h.grade}</span>`+[1,2,3,4].map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===(he?heG():S.grade)}">${g}</button>`).join('');
+    $('cards').innerHTML=[he?['abc',PIC.lion]:['math',PIC.rocket],['read',PIC.rabbit],['write',PIC.fox]].map(([k,m])=>`<button type="button" data-s="${k}">${draws(m)}<span>${h.subj[k]}<small>${h.step(levelOf(k+g0)%(he?HEN:99)+1,levelsIn(k+g0))}</small></span></button>`).join('');
 $('count').textContent=h.count(S.friends);$('friends').innerHTML=ART.slice(0,S.friends>13?ART.length:16).map((_,i)=>i<S.friends?`<button type="button" data-f="${i}" aria-label="${h.count(1).split('.')[0]}">${art(i)}</button>`:`<div class="off">${art(i)}</div>`).join('')}
   $('game').classList.toggle('heb',R?.grade==='he');$('win').dir=$('q').dir=h===HTXT?'rtl':'ltr';if(v!=='play'&&v!=='win')window.FUN?.stop();
   if(v==='play'){draw();paper()}
-  if(v==='win'){const n=R?.fresh;$('wt').textContent=n?h.winT:h.allT;$('wp').textContent=R?.top?h.top(R.grade+1):n?h.winP:h.allP;$('who').innerHTML=art(n?S.friends-1:S.rounds%ART.length);$('more').textContent=h.again;$('stop').textContent=h.stop}
+  if(v==='win'){const n=R?.fresh;$('wt').textContent=n?h.winT:h.allT;$('wp').textContent=R?.top?h.top((R.hg||R.grade)+1):n?h.winP:h.allP;$('who').innerHTML=art(n?S.friends-1:S.rounds%ART.length);$('more').textContent=h.again;$('stop').textContent=h.stop}
   if(v==='adult'){
     for(const k of ['at','back','lt','lp','pt','pp','ft','gt','ht','wkt','wkp','tlt'])$(k).textContent=h[k];
     const m0=me();$('pn').textContent=m0?`${m0.first} ${m0.last}`:h.player;$('pu').textContent=m0?.user||'';$('pc').hidden=!SYNC.on||!m0?.code;$('pc').textContent=nice(m0?.code);$('ps').textContent=SYNC.on?h.sync[state]:'';if(SYNC.on)sync();$('prem').textContent=h.remove;delete $('prem').dataset.sure;
-    const heb=S.course==='he',k=topic||(heb?(S.subj==='math'?'abc':S.subj)+'he':(S.subj==='abc'?'read':S.subj)+S.grade),[b,g]=cut(k),names=levelNames(b,g),en=['math','read','write'].flatMap(x=>[1,2,3,4].map(y=>x+y)),hk=['abche','readhe','writehe'],all=heb?[...hk,...en]:[...en,...hk];
+    const heb=S.course==='he',k=topic||(heb?heKey()+heG():(S.subj==='abc'?'read':S.subj)+S.grade),[b,g,hg]=cut(k),low=hg?(hg-1)*HEN:0,names=hg?levelNames(b,g).slice(low,low+HEN):levelNames(b,g),en=['math','read','write'].flatMap(x=>[1,2,3,4].map(y=>x+y)),hk=['abc','read','write'].flatMap(x=>[1,2,3,4].map(y=>x+'he'+y)),all=heb?[...hk,...en]:[...en,...hk];
     $('topic').innerHTML=all.map(x=>`<option value="${x}" ${x===k?'selected':''}>${keyName(x)}</option>`).join('');$('topic').ariaLabel=h.topic;
-    $('level').innerHTML=names.map((n,i)=>`<option value="${i}" ${i===levelOf(k)?'selected':''}>${i+1}. ${n}</option>`).join('');$('level').ariaLabel=h.lt;
-    $('bars').innerHTML=names.map((n,i)=>{const s=k==='math1'&&S.stats[i],x=s?s[0]/s[1]:share(k,i),p=x===null?0:Math.round(100*x);return `<div class="row"><div><span>${n}</span><span>${x===null?h.new:p+'%'}</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('');
+    $('level').innerHTML=names.map((n,i)=>`<option value="${i}" ${i===(hg?heAt(b+'he',hg):levelOf(k))?'selected':''}>${i+1}. ${n}</option>`).join('');$('level').ariaLabel=h.lt;
+    $('bars').innerHTML=names.map((n,i)=>{const s=k==='math1'&&S.stats[i],x=s?s[0]/s[1]:share(hg?b+'he':k,low+i),p=x===null?0:Math.round(100*x);return `<div class="row"><div><span>${n}</span><span>${x===null?h.new:p+'%'}</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('');
     const m=Object.keys(S.miss).map(unid);$('facts').innerHTML=m.length?m.map(q=>`<span>${q.a} ${q.op==='+'?'+':'−'} ${q.hide==='b'?'? = '+total(q):q.b}</span>`).join(''):`<p>${h.none}</p>`;
-    const rec=Object.keys(S.rec).filter(x=>S.rec[x].length>3).map(x=>{const [a,l]=x.split('-');return [share(a,l),`${keyName(a)}: ${levelNames(...cut(a))[l]}`]}).sort((a,b)=>b[0]-a[0]),li=(a,no)=>(a.length?a:[no]).map(x=>`<li>${x}</li>`).join('');
+    const rec=Object.keys(S.rec).filter(x=>S.rec[x].length>3).map(x=>{const [a,l]=x.split('-');return [share(a,l),`${keyName(a.endsWith('he')?a+(Math.floor(l/HEN)+1):a)}: ${levelNames(...cut(a))[l]}`]}).sort((a,b)=>b[0]-a[0]),li=(a,no)=>(a.length?a:[no]).map(x=>`<li>${x}</li>`).join('');
     $('good').innerHTML=li(rec.filter(x=>x[0]>=.8).slice(0,4).map(x=>x[1]),h.nogood);
     const mix=Object.entries(S.mix).filter(x=>x[1]>=1.5&&!/^\||\|$/.test(x[0])).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>`${h.mixl} <bdi>${plain(x[0].replace('|',' / '))}</bdi>`);
     $('hard').innerHTML=li([...rec.filter(x=>x[0]<.65).reverse().slice(0,3).map(x=>x[1]),...Object.entries(S.err).filter(x=>x[1]>=1.5).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>TIPS[x[0]]?.[2]).filter(Boolean),...mix],h.nohard);
@@ -951,7 +956,7 @@ $('count').textContent=h.count(S.friends);$('friends').innerHTML=ART.slice(0,S.f
   scrollTo(0,0);
 }
 $('cards').onclick=e=>{const b=e.target.closest('[data-s]');if(b)start(b.dataset.s)};
-$('grades').onclick=e=>{const b=e.target.closest('[data-g]');if(b&&S.course!=='he'){S.grade=+b.dataset.g;save();show('home')}};
+$('grades').onclick=e=>{const b=e.target.closest('[data-g]');if(b){S[S.course==='he'?'hg':'grade']=+b.dataset.g;save();show('home')}};
 $('friends').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const n=+b.dataset.f;beep(392+n*22,523+n*22);b.animate?.([{transform:'none'},{transform:'translateY(-26px) rotate(-14deg)'},{transform:'translateY(0) rotate(12deg)'},{transform:n%2?'rotate(360deg)':'scale(1.25)'},{transform:'none'}],{duration:700,easing:'ease-in-out'})};
 $('more').onclick=()=>{if(!held())start()};
 $('quit').onclick=$('stop').onclick=$('back').onclick=()=>show('home');
@@ -1000,9 +1005,9 @@ $('say').onclick=()=>isSum()?speak(readQ(R.list[R.i])):ACT.say(R.list[R.i]);
 $('help').onclick=()=>{const q=R.list[R.i];q.help=true;draw();if(!S.sound)return;if(isSum())speak(words(hintText(q)));else if(q.t!=='num')speak(aided(q)+'\n'+SAY.aid(q))};
 $('vtry').onclick=()=>speak(testLine(),(k,e)=>{$('vs').textContent=t().vst[k]+(e?` (${e?.name||e})`:'')});
 $('voice').onchange=e=>{S.voice[tongue()]=e.target.value;save();speak(testLine())};
-$('level').onchange=e=>{setLevel($('topic').value,+e.target.value);save()};
+$('level').onchange=e=>{const k=$('topic').value;if(cut(k)[2])S.lv[k]=+e.target.value;else setLevel(k,+e.target.value);save()};
 $('sound').onclick=()=>{S.sound=!S.sound;save();show('adult')};
-$('reset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent=t().sure;return}S={...fresh(),...keep(),grade:S.grade,course:S.course};R=null;save();show('adult')};
+$('reset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent=t().sure;return}S={...fresh(),...keep(),grade:S.grade,course:S.course,...(S.hg?{hg:S.hg}:{})};R=null;save();show('adult')};
 $('pad').onclick=e=>{
   const b=e.target.closest('[data-k]');if(!b||b.disabled)return;
   if(held())return;
