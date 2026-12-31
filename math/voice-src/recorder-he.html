@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Record the Hebrew voice</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://generativelanguage.googleapis.com; media-src blob:">
+<style>
+body{margin:0;background:#fff3c4;color:#2d1b46;font:18px/1.5 system-ui,Arial,sans-serif}main{max-width:680px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;margin:26px 0 4px}p{margin:8px 0}label{font-weight:600;display:block;margin:18px 0 6px}
+input{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:2px solid #2d1b46;border-radius:12px;background:#fff}
+button,.get{display:inline-block;font:inherit;font-weight:600;background:#c2255c;color:#fff;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;min-height:48px;box-sizing:border-box;text-decoration:none;margin:6px 8px 6px 0}
+button.alt{background:#fff;color:#2d1b46;box-shadow:inset 0 0 0 2px #2d1b46}button:disabled{background:#8d8798;color:#fff;box-shadow:none;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2667d8;outline-offset:2px}
+progress{width:100%;height:18px;accent-color:#c2255c;margin-top:14px}audio{width:100%;margin-top:6px}
+.he{direction:rtl;background:#fff;border-radius:14px;padding:12px 16px;font-size:22px;line-height:1.7;max-height:180px;overflow:auto}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Record the Hebrew voice</h1>
+<p>Voice: Leda. Keep this page open and in front while it records. If it stops, open the same file again and it carries on from there.</p>
+<label for="key">Gemini API key</label><input id="key" type="password" autocomplete="off" spellcheck="false">
+<p>The key goes only from this page to Google. It is not saved.</p>
+<button type="button" id="go">Start recording</button><button type="button" id="stop" class="alt" hidden>Pause</button>
+<progress id="bar" value="0" max="1" aria-label="Recorded so far"></progress>
+<p id="state" role="status"></p>
+<section id="first" hidden><h2>Listen to the short sounds</h2><p>These matter most for learning letters. You can listen while the rest records.</p><audio id="play" controls></audio><div class="he" lang="he" id="list"></div></section>
+<section id="done" hidden><h2 id="dt"></h2><p id="dp"></p><button type="button" id="save">Download the recordings</button></section>
+</main><script>
+const JOBS=/*JOBS*/[], VOICE='Leda', MODEL='gemini-3.8-flash-tts', RATE=24000;
+const STYLE={sound:'Read this Hebrew aloud, warmly, slowly and clearly, like a kind first grade teacher. Each line is one short syllable. Say it once, exactly as its vowel mark shows, then stay silent for one full second before the next line. The letters bet, kaf and pe with no dot inside are always v, kh and f, also at the start of a line. Never join two lines, and never spell out a letter name:\n\n',
+ letter:'Read this Hebrew aloud, warmly, slowly and clearly, like a kind first grade teacher. Each line is the name of one letter of the Hebrew alphabet, such as alef, dalet, lamed, vet, khaf, fe. Say the name once, exactly as its marks show: a bet, kaf or pe with no dot inside is said v, kh or f. Then stay silent for one full second before the next line. Never join two lines:\n\n',
+ twice:'Read this Hebrew aloud, warmly, slowly and clearly, like a kind first grade teacher. Some lines differ only in their vowel marks, so follow every mark exactly and do not replace a word with a more common one. A letter bet, kaf or pe with no dot inside is said v, kh or f. Say each line once. Then stay silent for one full second before the next line. Never join two lines:\n\n',
+ word:'Read this Hebrew aloud, warmly, slowly and clearly, like a kind first grade teacher. Each line is one separate word. Say it once, exactly as its vowel marks show, then stay silent for one full second before the next line. The letters bet, kaf and pe with no dot inside are always v, kh and f, also at the start of a line. Never join two lines:\n\n',
+ line:'Read this Hebrew aloud, warmly, slowly and clearly, like a kind first grade teacher. Each line is a separate sentence. Say it once, exactly as its vowel marks show, then stay silent for one full second before the next line. The letters bet, kaf and pe with no dot inside are always v, kh and f, also at the start of a line. Never join two lines:\n\n'};
+const $=i=>document.getElementById(i), nap=ms=>new Promise(r=>setTimeout(r,ms)), hash=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+const ID=JOBS.map(j=>hash(MODEL+VOICE+JSON.stringify(j)));                               // a changed list is recorded anew
+let have=new Map(), running=false, halt=null, db=null;
+
+// what is recorded stays in this browser until the page is opened again
+const open=()=>new Promise((ok,no)=>{const r=indexedDB.open('hebrew-voice-2',1);r.onupgradeneeded=()=>r.result.createObjectStore('takes');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const box=(mode,f)=>new Promise((ok,no)=>{const t=db.transaction('takes',mode),r=f(t.objectStore('takes'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)});
+const loose=new Set(), missed=new Set();                                                   // recorded but not stored; parts Google would not record
+async function keep(i,take){
+  have.set(i,[...have.get(i)||[],take].sort((a,b)=>b.sure-a.sure||b.got-a.got));loose.add(i);missed.delete(i);
+  for(const k of [...loose])try{db||=await open();await box('readwrite',s=>s.put(have.get(k),ID[k]));loose.delete(k)}catch{}
+}
+async function load(){try{db||=await open();for(let i=0;i<JOBS.length;i++){const t=await box('readonly',s=>s.get(ID[i]));if(Array.isArray(t)&&t.length>=(have.get(i)?.length||0))have.set(i,t)}return true}catch{return false}}
+const doubt=i=>have.has(i)&&!have.get(i).some(t=>t.sure);
+
+// how many separate pieces of speech there are, to notice a take that skipped or joined lines
+function pieces(pcm,gap){
+  const n=RATE/50,x=new Int16Array(pcm.buffer,pcm.byteOffset,pcm.byteLength>>1);let c=0,still=99,top=0;const e=[];
+  for(let i=0;i+n<=x.length;i+=n){let s=0;for(let k=i;k<i+n;k++)s+=x[k]*x[k];e.push(Math.sqrt(s/n));top=Math.max(top,e[e.length-1])}
+  for(const v of e){if(v>top*.04){if(still>=gap)c++;still=0}else still++}
+  return c;
+}
+const pcmOf=(b,type)=>{if(!/wav/i.test(type))return b;const v=new DataView(b.buffer,b.byteOffset);let o=12;while(o+8<=b.length){const id=String.fromCharCode(...b.subarray(o,o+4)),l=v.getUint32(o+4,true);if(id==='data')return b.slice(o+8,Math.min(b.length,o+8+l));o+=8+l+l%2}return b};
+class Stop extends Error{}
+async function ask([group,lines],key,signal){
+  let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,{method:'POST',signal,headers:{'content-type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:STYLE[group]+lines.map(l=>l[1]).join('\n\n')}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOICE}}}}})})}
+  catch(e){if(signal.aborted)throw new Stop('Paused.');return {wait:15,why:'Could not reach Google. Trying again soon.'}}
+  const d=await r.json().catch(()=>({})),m=d.error?.message||'';
+  if(r.ok){
+    const c=d.candidates?.[0],p=(c?.content?.parts||[]).filter(x=>x.inlineData);if(!p.length)return {wait:5,miss:true,why:'Google sent no sound. Trying again.'};
+    const type=p[0].inlineData.mimeType||'',raw=p.map(x=>Uint8Array.from(atob(x.inlineData.data),c=>c.charCodeAt(0))),all=new Uint8Array(await new Blob(raw).arrayBuffer()),rate=+(type.match(/rate=(\d+)/)||[])[1]||RATE;
+    if(rate!==RATE)throw new Stop('Google sent a kind of sound this page does not know ('+type+').');
+    const pcm=pcmOf(all,type);if(pcm.length<RATE||!pieces(pcm,13))return {wait:5,miss:true,why:'Google sent no sound. Trying again.'};
+    return {pcm,end:c.finishReason||''};
+  }
+  if(/API key/i.test(m)||r.status===401)throw new Stop('Google did not accept this key. Copy it again and check that nothing is missing.');
+  if(r.status===400&&/generate text|only be used for TTS/i.test(m))return {wait:5,miss:true,why:'Google sent no sound. Trying again.'};
+  if(r.status===429){
+    const det=d.error?.details||[],all=m+JSON.stringify(det),wait=parseFloat(det.find(x=>x.retryDelay)?.retryDelay)||60;
+    if(/limit: 0\b/.test(m))throw new Stop('This key has no free use of this voice, so waiting will not help. Send this message to Claude in the chat.');
+    if(/per ?day/i.test(all)||wait>600)throw new Stop('Today\'s free limit is used up. '+saved()+' Open this file again tomorrow and press the button to carry on.');
+    return {wait:wait+2,why:'Google asked for a short break.',free:true};
+  }
+  if(r.status>=500)return {wait:20,why:'Google is busy. Trying again soon.'};
+  throw new Stop(m||'Google answered with error '+r.status+'.');
+}
+const saved=()=>loose.size?'This browser could not keep the recordings: press Download before you close this page.':'Everything so far is saved.';
+let breaks=0,pausing=false;                                                                // breaks: 429 answers in a row
+async function record(i,key,signal){                                                       // one take of part i, stored at once; false when Google will not record it
+  const [group,lines]=JOBS[i],need=lines.length;let trouble=0,miss=0;
+  for(;;){
+    const a=await ask(JOBS[i],key,signal);if(!a.free)breaks=0;
+    if(a.pcm){
+      const got=pieces(a.pcm,group==='line'?20:13);
+      await keep(i,{pcm:a.pcm,got,end:a.end,sure:a.end==='STOP'&&got>=need&&(group==='line'||got<=need*1.1)});return true;
+    }
+    if(a.miss&&++miss>=2){missed.add(i);return false}
+    if(a.free&&++breaks>4)throw new Stop('Google keeps saying the free limit is reached. '+saved()+' Try again in an hour, or tomorrow.');
+    if(!a.free&&!a.miss&&++trouble>5)throw new Stop(a.why.replace(/ Trying.*/,'')+' Wait a few minutes, then press the button again.');
+    for(const end=Date.now()+a.wait*1000;Date.now()<end;){if(pausing)throw new Stop('Paused.');show(a.why+' '+Math.ceil((end-Date.now())/1000)+' s');await nap(Math.min(1000,end-Date.now()))}
+  }
+}
+async function run(key,signal){
+  let bad=0;const one=async i=>{show('Recording part '+(i+1)+'. This can take a few minutes.');if(await record(i,key,signal))bad=0;else if(++bad>=3)throw new Stop('Google sent no sound for 3 parts in a row. Wait a few minutes, then press the button again.');if(pausing)throw new Stop('Paused.');await nap(1500)};
+  for(let i=0;i<JOBS.length;i++)if(!have.has(i)&&!missed.has(i))await one(i);              // first every part once
+  bad=-99;for(const i of [...missed])await one(i);                                         // then the ones Google would not record
+  for(let i=0;i<JOBS.length;i++)if(doubt(i)&&have.get(i).length<2)await one(i);            // then a second take where lines may be missing
+}
+function show(msg){
+  const n=have.size,all=JOBS.length;$('bar').value=n/all;$('state').textContent=(msg?msg+' ':'')+`${n} of ${all} parts recorded.`;
+  const again=JOBS.some((_,i)=>doubt(i)&&have.get(i).length<2),left=JOBS.filter((_,i)=>doubt(i)).length;$('go').hidden=running||n===all&&!again;$('go').textContent=n?'Carry on recording':'Start recording';$('stop').hidden=!running;
+  if(have.has(0)&&$('first').hidden){$('first').hidden=false;$('play').src=URL.createObjectURL(wav(have.get(0)[0].pcm));$('list').textContent=JOBS[0][1].map(l=>l[1].replace('.','')).join('   ')}
+  $('done').hidden=!n||running;$('dt').textContent=n===all&&!again?'All done':'Recorded so far';
+  $('dp').textContent=(n===all&&!again?(left?`${left} parts may still have missing lines; Claude will check them. `:'')+'Download the file and send it in the chat with Claude.':n===all?`Every part is recorded, but ${left} may have missing lines. Press the button above to record those once more, or download the file now.`:n+missed.size===all?`Google would not record ${missed.size} of the parts. Download the file and send it anyway.`:loose.size?saved():'You can carry on later, or download what is ready.');
+}
+$('go').onclick=async()=>{
+  const key=$('key').value.trim();if(!key){show('Paste your key first.');$('key').focus();return}
+  if(!/^[\x21-\x7e]+$/.test(key)){show('This key has a character that does not belong. Copy it again.');return}
+  if(running)return;running=true;pausing=false;breaks=0;halt=new AbortController();let msg='';show('Recording…');
+  await navigator.locks.request('hebrew-voice',{ifAvailable:true},async lock=>{
+    if(!lock){msg='This page is already recording in another tab.';return}
+    await load();                                                                          // another tab may have recorded more since this one was opened
+    try{await run(key,halt.signal)}catch(e){msg=e instanceof Stop?e.message:'Something went wrong: '+e.message}
+  });
+  running=false;$('stop').textContent='Pause';show(msg);
+};
+$('stop').onclick=()=>{if(pausing)halt?.abort();pausing=true;$('stop').textContent='Stop now';$('state').textContent='Pausing after this part, so that it is not lost.'};
+onbeforeunload=e=>{if(running||loose.size)e.preventDefault()};
+function wav(pcm){const h=new DataView(new ArrayBuffer(44)),w=(o,s)=>[...s].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');h.setUint32(4,36+pcm.length,true);w(8,'WAVEfmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,RATE,true);h.setUint32(28,RATE*2,true);h.setUint16(32,2,true);h.setUint16(34,16,true);w(36,'data');h.setUint32(40,pcm.length,true);return new Blob([h,pcm],{type:'audio/wav'})}
+
+// the download: a zip with one sound file per part and the list of what each part says
+async function squeeze(pcm){                                                             // Opus packets, each with its length in front; null where the browser cannot
+  const cfg={codec:'opus',sampleRate:RATE,numberOfChannels:1,bitrate:64000};
+  try{if(!(await AudioEncoder.isConfigSupported(cfg)).supported)return null}catch{return null}
+  const out=[];let bad=null;const enc=new AudioEncoder({output:c=>{const b=new Uint8Array(4+c.byteLength);new DataView(b.buffer).setUint32(0,c.byteLength,true);c.copyTo(b.subarray(4));out.push(b)},error:e=>bad=e});
+  enc.configure(cfg);const x=new Int16Array(pcm.slice(0,pcm.length&~1).buffer);
+  for(let i=0;i<x.length;i+=RATE){const d=x.slice(i,i+RATE);enc.encode(new AudioData({format:'s16',sampleRate:RATE,numberOfFrames:d.length,numberOfChannels:1,timestamp:Math.round(i/RATE*1e6),data:d}));if(enc.encodeQueueSize>8)await nap(5)}
+  await enc.flush();enc.close();return bad?null:new Uint8Array(await new Blob(out).arrayBuffer());
+}
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?n>>>1^0xedb88320:n>>>1;return n>>>0}),crc=b=>{let c=~0;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^c>>>8;return ~c>>>0};
+function zip(files){
+  const out=[],dir=[];let at=0;
+  for(const [name,b] of files){
+    const n=new TextEncoder().encode(name),c=crc(b),head=(sig,extra)=>{const h=new DataView(new ArrayBuffer(extra?46:30));let o=0;const u4=v=>{h.setUint32(o,v,true);o+=4},u2=v=>{h.setUint16(o,v,true);o+=2};u4(sig);if(extra)u2(20);u2(20);u2(0);u2(0);u2(0);u2(33);u4(c);u4(b.length);u4(b.length);u2(n.length);u2(0);if(extra){u2(0);u2(0);u2(0);u4(0);u4(at)}return h};
+    dir.push(head(0x02014b50,true),n);out.push(head(0x04034b50,false),n,b);at+=30+n.length+b.length;
+  }
+  const size=dir.reduce((s,x)=>s+x.byteLength,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,at,true);
+  return new Blob([...out,...dir,e],{type:'application/zip'});
+}
+$('save').onclick=async()=>{
+  const b=$('save');b.disabled=true;b.textContent='Preparing…';
+  try{
+    const files=[],list=[];
+    for(const [i,ts] of [...have].sort((a,b)=>a[0]-b[0]))for(const [k,t] of ts.entries()){const o=await squeeze(t.pcm),name=`part-${String(i).padStart(2,'0')}${k?'b':''}.${o?'opus':'pcm'}`;files.push([name,o||t.pcm]);list.push({file:name,group:JOBS[i][0],lines:JOBS[i][1],pieces:t.got,end:t.end,seconds:+(t.pcm.length/2/RATE).toFixed(2)})}
+    files.push(['list.json',new TextEncoder().encode(JSON.stringify({voice:VOICE,model:MODEL,rate:RATE,parts:list}))]);
+    const a=document.createElement('a');a.href=URL.createObjectURL(zip(files));a.download=have.size===JOBS.length?'hebrew-voice.zip':'hebrew-voice-so-far.zip';a.click();
+  }catch(e){$('dp').textContent='The download did not work: '+e.message}
+  b.disabled=false;b.textContent='Download the recordings';
+};
+(async()=>{
+  const kept=await load();
+  show(have.size&&have.size<JOBS.length?'Welcome back.':kept?'':'This browser cannot keep recordings between visits. Download them before you close this page.');
+})();
+</script></body></html>
+
