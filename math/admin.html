@@ -136,7 +136,7 @@ function columns(title,sub,days,vals,unit){
 function left(n){                                                                      // players nobody has seen, with a button that asks twice
   const b=el('button','','Delete them'),p=el('p','soft',`Not counted above: ${n.toLocaleString('en')} saved ${n===1?'player':'players'} not seen since counting began. Many come from testing.`);
   b.onclick=async()=>{
-    if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`Yes, delete ${old().length.toLocaleString('en')} for good`;p.textContent='Before you delete them, open the game once on every device your players use. Then their names show up here and they are kept. A device that still has a player saves it again the next time the game opens there, but a player whose device is lost cannot be brought back.';return}
+    if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`Yes, delete ${old().length.toLocaleString('en')} for good`;p.textContent='These can include real players, such as friends you shared the link with, who have not opened the game since counting began. Ask them to open it once first. Then their names show up here and they are kept. If you delete a real player, their device saves it again the next time the game opens there. If that device is lost or cleared, their progress is gone.';return}
     b.disabled=true;b.textContent='Deleting…';let x;
     try{x=await clear();await open();note(`Deleted ${x.toLocaleString('en')}. ${$('note').textContent}`)}catch(e){b.textContent='Delete them';delete b.dataset.sure;b.disabled=false;note(e===403?'The database does not allow deleting yet. Publish the new rules first.':'Could not delete them all. Press Refresh and try again.')}
   };
