@@ -2,7 +2,7 @@
 
 ## To do
 
-- Natural recorded voice for the Hebrew lessons. They still use the device's own voice.
+- Put the recorded Hebrew voice live. It is on the working branch. Check Google's terms on under-18s again before publishing the game for children.
 - Hebrew handwriting letters (ktav). The Hebrew lessons teach print letters.
 
 ## Ideas to decide on
@@ -13,7 +13,7 @@
 
 ## To check on a real device
 
-- Is the device's Hebrew voice clear, and does it say single letters and syllables correctly?
+- Is the recorded Hebrew voice clear, and are single letters and syllables right?
 - Is the recorded English voice loud and clear on the tablet?
 - Are close words such as pen, pan and pin easy to tell apart?
 - Is tracing with a finger comfortable, and is it marked fairly?

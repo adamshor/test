@@ -389,8 +389,8 @@ const wake=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)(
   try{navigator.audioSession.type='playback'}catch{}
   if(!tape.src){tape.src=HUSH;tape.play().catch(()=>{})}};                             // iPhones let a player start later only if a tap has started it once
 const beep=(...ns)=>{if(!S.sound)return;try{wake();ns.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+.25);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+.26)});quietAt=Date.now()+ns.length*110+180}catch{}};
-// Recorded voice: voice/<set>.json maps each sentence to [pack, start, length] in voice/<set>-<pack>.mp3. Made by voice-src/build.py.
-const REC={en:['en2','w1-core']}, got={};                                             // no he yet: until it is recorded, the device speaks Hebrew
+// Recorded voice: voice/<set>.json maps each sentence to [pack, start, length] in voice/<set>-<pack>.mp3. Made by voice-src/build.py, and build_he.py for Hebrew.
+const REC={en:['en2','w1-core'],he:['he']}, got={};
 const tongue=()=>(R&&view==='play'?R.grade:S.course)==='he'?'he':'en';
 const sets=lang=>lang==='he'?REC.he:[...REC.en,...(R&&R.subj!=='math'&&R.grade!=='he'?[`w1-${R.grade}${R.subj}`,`w1-${R.grade}words`]:[])];
 const load=(f,as)=>got[f]=got[f]||fetch('voice/'+f,f.endsWith('json')&&AbortSignal.timeout?{signal:AbortSignal.timeout(6000)}:{}).then(r=>{if(!r.ok)throw r.status;return r[as]()}).catch(e=>{delete got[f];throw e});
@@ -417,7 +417,7 @@ async function clips(s,me,lang){
   for(const b of wavs){const x=AC.createBufferSource();x.buffer=b;x.connect(AC.destination);x.start(when);playing.push(x);when+=b.duration+.2}
   return 'mixer';
 }
-const preload=async()=>{if(S.sound&&S.course==='en')for(const f of ['en2.json','w1-core.json','w1-core-a.mp3','en2-story.mp3','en2-ask.mp3','en2-tell.mp3'].slice(0,S.grade===1?6:4))try{await load(f,f.endsWith('json')?'json':'arrayBuffer')}catch{}};
+const preload=async()=>{if(S.sound)for(const f of S.course==='he'?['he.json','he-a.mp3','he-d.mp3','he-b.mp3','he-c.mp3']:['en2.json','w1-core.json','w1-core-a.mp3','en2-story.mp3','en2-ask.mp3','en2-tell.mp3'].slice(0,S.grade===1?6:4))try{await load(f,f.endsWith('json')?'json':'arrayBuffer')}catch{}};
 // Otherwise the device supplies the voice. Speech waits for the chime to end, because some devices turn one down while the other plays.
 const TTS=window.speechSynthesis;
 const allVoices=()=>{try{return TTS.getVoices()}catch{return []}};
