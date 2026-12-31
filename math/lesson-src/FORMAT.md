@@ -35,4 +35,10 @@ Picture list: see `PICS` in `check.js`.
 
 ## Hebrew lessons
 
-`lessons/he.js` is generated. Edit the words and sentences in `lesson-src/he-data.js`, then run `node lesson-src/build-he.js`. It writes every question, and stops if a word uses a letter or vowel mark before the step that teaches it, or if a wrong answer sounds the same as the right one. All Hebrew text carries vowel marks, except what the child types. The instructions are in `HTXT` in `index.html`, and the same line is shown and spoken. Extra pictures are in `lessons/pics-he.js`.
+`lessons/he.js` is generated. Edit the words and sentences in `lesson-src/he-data.js` (steps 1 to 10) or `lesson-src/he-data-2.js` (steps 11 to 20), then run `node lesson-src/build-he.js`. It writes every question, and stops if a word uses a letter or vowel mark before the step that teaches it, or if a wrong answer sounds the same as the right one. All Hebrew text carries vowel marks, except what the child types. The instructions are in `HTXT` in `index.html`, and the same line is shown and spoken. Extra pictures are in `lessons/pics-he.js`.
+
+Steps 11 to 20 lead to what Israeli schools expect at the end of first grade: accurate reading with vowel marks, a story of about 70 words, short dictation, and spelling that may still mix up letters that sound the same. They add small words in front (the, and, in, to, from), plurals, he and she, past tense, long words in parts, word families, and joining words. New kinds of question: `last` (the letter at the end), `pair` (change a word, or find its family or opposite), `fam` (choose between letters that sound the same, using a word from the same family), `dict` (a sentence to type without vowel marks) and `pen` (writing on paper, not scored). A step's `rules` are cards shown once before it. Add new steps at the end, because saved progress keeps the step's number.
+
+After changing Hebrew lines, `node voice-src/hebrew.js more` makes a page that records only what is missing.
+
+Sources: the first-grade reading tests of the Ministry of Education (RAMA, "Yesodot" and the earlier reading and writing test, with its teacher guide), the ministry's teaching plan for grades 1 and 2, and Schiff, Rosenstock and Ravid (2020) on Hebrew spelling and word structure.

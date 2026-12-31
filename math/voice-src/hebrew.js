@@ -1,6 +1,7 @@
 // Lists every Hebrew sentence, word and sound the lessons can say. Usage:
 //   node hebrew.js > hebrew.json          {say:{key:id}, record:[[id, group, words to record]]}
 //   node hebrew.js page > recorder.html   the page that records them with a Gemini key (from recorder-he.html)
+//   node hebrew.js more > recorder.html   the same page, only for what ../voice/he.json does not have yet
 // key: what the game looks up (the sentence without its full stop). Keys that sound the same share one recording.
 const fs=require('fs'),path=require('path'),vm=require('vm'),dir=path.join(__dirname,'..');
 global.window=global;for(const f of ['speech.js','lessons/he.js'])vm.runInThisContext(fs.readFileSync(path.join(dir,f),'utf8'));
@@ -12,11 +13,11 @@ const taps=s=>{if(heb(s))for(const x of s.split(' '))if(heb(x)&&!x.includes('___
 const items=[...Object.values(H.meet),...H.levels.flatMap(l=>Object.values(l).filter(Array.isArray).flat().filter(q=>q&&q.t))];
 for(const q of items){
   SAY.all(q).forEach(add);add(q.hh);
-  if(['gap','scene','yn','quiz','aloud','order'].includes(q.t))for(const s of [q.s,q.p,q.q,q.a,SAY.done(q),...(q.alt||[])].flat())if(typeof s==='string')taps(s);
+  if(['gap','scene','yn','quiz','aloud','order','pair','fam','pen'].includes(q.t)||q.rule)for(const s of [q.s,q.p,q.q,q.t==='fam'?'':q.a,q.t==='pair'&&q.w,q.fam,q.ex,q.rule?'':SAY.done(q),...(q.alt||[])].flat())if(typeof s==='string')taps(s);
 }
 Object.values(H.hints).forEach(h=>add(h[1]));for(const m of html.matchAll(/\[q\.h,q\.hh\]=\['[^']*','([^']*)'\]/g))add(m[1]);
-for(const k of ['newl','newm','which1','firstq','missq','tileq','spellq','quizq','isit','match','which','orderq','aloudq','traceq','tracel','stuck','winT','winP','allT','allP','test'])add(HTXT[k]);
-add(HTXT.again+'?');add(HTXT.yesno[1]+'.');HTXT.yes.forEach(add);for(let n=2;n<=10;n++)add(HTXT.row(n));
+for(const k of ['newl','newm','which1','firstq','missq','tileq','spellq','quizq','newr','lastq','famq','dictq','penq','isit','match','which','orderq','aloudq','traceq','tracel','stuck','winT','winP','allT','allP','test'])add(HTXT[k]);
+Object.values(HTXT.pairq).forEach(add);add(HTXT.again+'?');add(HTXT.yesno[1]+'.');HTXT.yes.forEach(add);for(let n=2;n<=10;n++)add(HTXT.row(n));
 Object.values(TIPS).forEach(t=>marked(t[1])&&add(t[1]));add(TRACE[1]);add(TRACE[3]);
 
 // One syllable: letters that sound the same share a recording, written the way a voice reads best (דָּה for דָ and דַ).
@@ -39,10 +40,11 @@ for(const k in lines){const y=syllable(k),group=y?'sound':LETTER.has(nfd(k))?'le
 for(const [g,x] of [['sound','פָֿה.'],['sound','פִֿי.'],['sound','פֶֿה.'],['sound','פֿוּ.'],['sound','ווֹה.'],['letter','פֵֿא.'],['letter','פֵֿא סוֹפִית.']])rec.set(x,[rec.size,g,x]);
 const TWICE=['יָשַׁן','יָשֵׁן','אוֹפָה','אוֹפֶה','שָׁם','שָׁר','שָׁרָה','שָׁטָה','גָּרָה','עוֹשָׂה','רוֹצָה','נוֹהֵג','שֶׁלְּךָ','הָיֹה','הָיָה','בֵית','כָף','פֵא','פֵא סוֹפִית','הַפִּיל יָשַׁן עַל הַמִּטָּה'];
 const record=[...rec.values()],ids=new Map(Object.entries(say).map(([k,i])=>[nfd(k),i]));
-if(process.argv[2]!=='page')console.log(JSON.stringify({say,record,short}));
+const mode=process.argv[2],had=mode==='more'?JSON.parse(fs.readFileSync(path.join(dir,'voice/he.json'),'utf8')):{},old=new Set(Object.keys(say).filter(k=>had[k]).map(k=>say[k]));   // old: already recorded
+if(!mode)console.log(JSON.stringify({say,record,short}));
 else{
   const size={sound:48,letter:45,word:60,line:24},jobs=[];
-  for(const g of ['sound','letter','word','line']){const l=record.filter(r=>r[1]===g),n=Math.ceil(l.length/size[g]);for(let i=0;i<n;i++)jobs.push([g,l.slice(Math.floor(i*l.length/n),Math.floor((i+1)*l.length/n)).map(r=>[r[0],r[2]])])}
-  jobs.push(['twice',TWICE.map(k=>{const i=ids.get(nfd(k));if(i===undefined)throw Error('not in the list: '+k);return [i,record[i][2]]})]);
-  console.log(fs.readFileSync(path.join(__dirname,'recorder-he.html'),'utf8').replace('/*JOBS*/[]',()=>JSON.stringify(jobs)));
+  for(const g of ['sound','letter','word','line']){const l=record.filter(r=>r[1]===g&&!old.has(r[0])&&(mode==='page'||ids.has(nfd(r[2]).replace(/\.$/,''))||Object.values(say).includes(r[0]))),n=Math.ceil(l.length/size[g]);for(let i=0;i<n;i++)jobs.push([g,l.slice(Math.floor(i*l.length/n),Math.floor((i+1)*l.length/n)).map(r=>[r[0],r[2]])])}
+  if(mode==='page')jobs.push(['twice',TWICE.map(k=>{const i=ids.get(nfd(k));if(i===undefined)throw Error('not in the list: '+k);return [i,record[i][2]]})]);
+  console.log(fs.readFileSync(path.join(__dirname,'recorder-he.html'),'utf8').replace('/*JOBS*/[]',()=>JSON.stringify(jobs)).replace(/hebrew-voice(-so-far)?\.zip/g,x=>mode==='more'?x.replace('voice','voice-2'):x));
 }
