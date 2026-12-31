@@ -4,7 +4,7 @@ A one-page app for checking the Git integration. Open `index.html` in a browser;
 
 ## Learning Meadow
 
-`math/index.html` is a learning game for phones and tablets: math, English reading and English writing for grades 1 to 4, with menus in English and Hebrew. There is nothing to install or build. Progress is saved in the browser on the device.
+`math/index.html` is a learning game for phones and tablets: math, English reading and English writing for grades 1 to 4, and a Hebrew version that teaches letters, reading and writing with vowel marks. There is nothing to install or build. Progress is saved in the browser on the device.
 
 - Each player types a first and last name once and gets a username, such as noal42. Players share a device but keep their own progress, and typing the same name again signs back in. Names and progress are stored in the browser. With sync turned on (`math/sync-rules/SETUP.md`), the username and a secret code bring the same player to other devices, and an encrypted copy is kept online.
 - A child picks a grade and a subject. A round is 10 questions. There is no timer, and each finished round adds a friend to the meadow, whatever the score.

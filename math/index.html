@@ -31,7 +31,7 @@ h2{font-size:22px;font-weight:600}
 .cards button{display:flex;align-items:center;gap:14px;min-height:74px;border-radius:24px;color:#fff;font-size:26px;font-weight:600;padding:8px 18px;text-align:start}
 .cards button:active{transform:translateY(3px)}
 .cards svg{width:58px;height:58px;flex:none}.cards small{display:block;font-size:15px;font-weight:500;line-height:1.25}
-.cards [data-s=math]{background:#2667d8;box-shadow:0 5px 0 #184a9f}.cards [data-s=read]{background:var(--hot);box-shadow:0 5px 0 #a81c49}.cards [data-s=write]{background:#7a3fc0;box-shadow:0 5px 0 #562a8c}
+.cards [data-s=math]{background:#2667d8;box-shadow:0 5px 0 #184a9f}.cards [data-s=abc]{background:#1b7f79;box-shadow:0 5px 0 #125c58}.cards [data-s=read]{background:var(--hot);box-shadow:0 5px 0 #a81c49}.cards [data-s=write]{background:#7a3fc0;box-shadow:0 5px 0 #562a8c}
 .grades{display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:600}
 .grades button{width:52px;min-height:52px;border-radius:50%;padding:0;font-size:22px;font-weight:600}.grades button[aria-pressed=true]{background:var(--sun);box-shadow:0 0 0 3px var(--ink)}
 #home header #me{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}#home header button{flex-shrink:0}#home header #me{flex-shrink:1}
@@ -43,6 +43,7 @@ h2{font-size:22px;font-weight:600}
 .plist{display:grid;gap:12px;width:100%}.plist button{display:flex;align-items:center;gap:14px;text-align:start;padding:8px 16px;font-size:24px;font-weight:600;box-shadow:0 5px 0 #9ccfe2;overflow-wrap:anywhere}.plist button[aria-current]{outline:4px solid var(--ink)}
 .plist svg{width:58px;height:58px;flex:none}.plist small{display:block;font-size:16px;font-weight:500}
 #wback{justify-self:center}#adult .user{font-size:24px;font-weight:600;background:#f4eefb;width:max-content;max-width:100%;margin:6px 0;user-select:all}
+.novoice{background:#fff;border-radius:18px;padding:10px 14px;font-size:16px;max-width:520px;margin:0}.course{display:flex;background:#ffffffb8;border-radius:28px;padding:4px;gap:4px}.course button{min-width:128px;background:none;font-size:21px;font-weight:600;border-radius:24px}.course button[aria-pressed=true]{background:var(--ink);color:#fff}
 .friends button{background:none;padding:0;min-height:0;border-radius:20px}
 @media(min-width:700px){.cards{grid-template-columns:repeat(3,1fr)}.cards button{flex-direction:column;text-align:center;padding-block:14px}#home .in{max-width:760px}#home .friends{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .hills{display:block;width:100%;height:90px;margin-top:-10px}
@@ -150,6 +151,12 @@ select{font:inherit;color:inherit;font-size:17px;min-height:48px;width:100%;bord
 .duo{display:grid;grid-template-columns:1fr 2fr;gap:10px}.duo button:first-child{font-weight:500}
 textarea{font:inherit;color:inherit;width:100%;min-height:150px;border:3px solid var(--ink);border-radius:18px;padding:12px;font-size:20px;direction:ltr;background:#fff}
 .chk{display:grid;gap:6px;text-align:start;direction:ltr;font-size:18px}.chk label{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:26px;height:26px;flex:none;accent-color:var(--deep)}
+.heb .sent,.heb .said,.heb .tray,.heb .bank,.heb .typed,.heb .pass,.heb .kb,.heb .eq,.heb .ask.t{direction:rtl}
+.heb .pad button{unicode-bidi:plaintext}.heb .sent{font-size:clamp(29px,8vw,40px);line-height:1.6}.heb .pass{font-size:clamp(25px,6.6vw,31px);line-height:1.65;font-weight:500}.heb .ask.t{font-size:28px}.heb .said{font-size:clamp(46px,13vw,64px);line-height:1.35}
+.heb .words button{font-size:36px;font-weight:500;line-height:1.45;padding-block:4px 8px}.heb .words.long button{font-size:28px;text-align:center}.heb .words.glyphs{grid-template-columns:repeat(3,1fr)}.heb .words.glyphs button{font-size:50px;min-height:92px}
+.heb .tray button,.heb .bank button{font-size:34px;font-weight:500;line-height:1.4;min-width:60px;padding-bottom:8px}.heb .typed{font-size:40px}.heb .kb button{font-size:27px}.heb .eq{line-height:1.5}.heb .eq .box{height:1.4em}
+.glyph{font-size:clamp(100px,32vw,150px);line-height:1.35;font-weight:500;direction:rtl}.meet{display:flex;align-items:center;justify-content:center;gap:18px}.meet svg{width:84px;display:block}
+.cues{display:flex;gap:18px;justify-content:center;direction:rtl}.cues div{display:flex;align-items:center;gap:6px;font-size:34px;font-weight:500;line-height:1.3}.cues svg{width:46px;display:block}
 .streak{background:var(--sun);border-radius:20px;padding:4px 16px;font-size:20px;font-weight:600;margin-inline:auto}
 .dots{direction:ltr;display:grid;gap:5px;justify-content:center}.dots div{display:flex;gap:5px}.dots i{width:13px;height:13px;border-radius:50%;background:var(--blue)}
 .eq.long{font-size:clamp(30px,9.500vw,54px)}
@@ -162,8 +169,8 @@ textarea{font:inherit;color:inherit;width:100%;min-height:150px;border:3px solid
 </head>
 <body>
 <main id="home" class="view">
-  <header class="in"><button id="lang" type="button"></button><button id="me" type="button"></button><button id="grown" type="button"></button></header>
-  <div class="in hero"><h1 id="title">Learning Meadow</h1><div class="grades" id="grades"></div><div class="cards" id="cards"></div></div>
+  <header class="in"><button id="me" type="button"></button><button id="grown" type="button"></button></header>
+  <div class="in hero"><h1 id="title">Learning Meadow</h1><div class="course" id="course" role="group"></div><div class="grades" id="grades"></div><p class="novoice" id="novoice" hidden></p><div class="cards" id="cards"></div></div>
   <svg class="hills" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q90 0 200 48T400 30V90H0Z" fill="#a5dd7a"/><path d="M0 78Q130 26 260 66T400 60V91H0Z" fill="#5cbf4a"/></svg>
   <div class="field"><div class="in"><p id="count"></p><div id="friends" class="friends"></div></div></div>
 </main>
@@ -210,24 +217,27 @@ textarea{font:inherit;color:inherit;width:100%;min-height:150px;border:3px solid
 <script src="speech.js"></script>
 <script src="fun.js"></script>
 <script src="lessons/pics.js"></script>
+<script src="lessons/pics-he.js"></script>
 <script src="lessons/g1.js"></script>
 <script src="lessons/g2.js"></script>
 <script src="lessons/g3.js"></script>
 <script src="lessons/g4.js"></script>
+<script src="lessons/he.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[rnd(0,a.length-1)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const HE=/[א-ת]/, bare=w=>w.replace(/[\u05b0-\u05c7]/g,'');                                     // bare: a Hebrew word without its vowel marks
 const KEY='math-meadow-1', LEN=10;
 
 // ---------- words ----------
 const T={
-en:{other:'עברית',grown:'Grown-ups',title:'Learning Meadow',count:n=>n===1?'1 friend lives here. Play to meet more!':`${n} friends live here`,
+en:{grown:'Grown-ups',title:'Learning Meadow',count:n=>n===1?'1 friend lives here. Play to meet more!':`${n} friends live here`,
  close:'Stop',say:'Read aloud',help:'Show me a picture',next:'Next',check:'Check',less:'Hop back',more1:'Hop forward',erase:'Erase',
  pen:'Writing paper',colors:['Dark pen','Pink pen','Blue pen'],rub:'Eraser',undo:'Undo',clear:'Clean page',swap:'Move paper to the other side',hide:'Put paper away',
  yes:['Yes!','You got it!','That works!','Nice thinking!'],retry:'Not yet. Look at the picture and try again.',
  who:'Who is playing?',first:'First name',last:'Last name',letsgo:"Let's go!",priv:'Names stay on this device.',need:'Please write a first name and a last name.',hi:n=>`Hi, ${n}!`,uname:'This is your username:',addp:'Add a player',privOn:'Saved online in scrambled form, so it can follow to your other devices.',ucode:'and this is your secret code:',keepit:'Type both on another phone or tablet to play there too. Grown-ups can find them any time on the Grown-ups page.',have:'I already have a username',join:'Welcome back!',user:'Username',code:'Secret code',joinNote:'Both are on the Grown-ups page of the device that already works.',looking:'Looking…',nobody:'No player has this username and code. Check every letter.',offline:'Could not reach the internet. Try again in a moment.',mixT:'This device already has progress',mixP:n=>`Add it to what ${n} has done on other devices?`,yes2:'Yes, add it',no2:'No, leave it out',sync:{ok:'Synced. On another device, choose “I already have a username” and type the username and this code. Keep the code private.',busy:'Syncing…',wait:'Waiting for the internet. Progress is safe on this device and will sync later.',bad:'Sync is not working right now. Progress is safe on this device.'},removeBack:'Tap again to remove from this device. The username and code bring it back.',player:'Player',remove:'Remove this player',removeSure:'Tap again to erase this player and all progress',
- subj:{math:'Math',read:'Reading',write:'Writing'},grade:'Grade',step:(a,b)=>`Level ${a} of ${b}`,
+ learn:'Learn',subj:{math:'Math',read:'Reading',write:'Writing',abc:'Letters'},newl:'A new letter',newm:'A new mark',tracel:'Trace the letter with your finger.',which1:'Which one do you hear?',firstq:'Which letter does it start with?',missq:'Which part is missing?',gotit:'Got it',grade:'Grade',step:(a,b)=>`Level ${a} of ${b}`,
  word:'Hear the word',yesno:['Yes','No'],match:'Which picture matches?',which:'Which word is it?',isit:'Is this true?',orderq:'Put the words in order.',traceq:'Trace the word with your finger.',freeq:'Now write it by yourself.',aloudq:'Read this to a grown-up.',readit:'I read it!',wrote:'I wrote it!',redo:'Clean',look:'Does yours look like the grey one?',space:'space',shift:'Capital letter',startover:'Start over',
  row:n=>`${n} in a row!`,stuck:'You kept trying. That is how we learn!',top:g=>`You finished the last level of this grade. Grade ${g} is ready when you are!`,
  topic:'Subject and grade',gt:'Going well',ht:'Needs more practice',nogood:'Play a few rounds and this fills in.',nohard:'Nothing stands out right now.',
@@ -238,38 +248,14 @@ en:{other:'עברית',grown:'Grown-ups',title:'Learning Meadow',count:n=>n===1?
  winT:'A new friend!',winP:'You worked through 10 questions, so a new friend came to the meadow.',allT:'Great work!',allP:'You worked through 10 more questions. All your friends are here!',again:'Play again',stop:'Done for today',
  at:'For grown-ups',back:'Back',lt:'Level',lp:'It moves up after 8 of 10 right on the first try, and down after 4 or fewer. Set it yourself if it feels too easy or too hard.',
  pt:'Right on the first try',pp:'One round a day is plenty. Hints count as practice, not as mistakes.',ft:'Facts to practice more',none:'None right now.',new:'Not played yet',
- vt:'Voice',vp:'A recorded voice, the same on every device. If it is too quiet, turn up the media volume while it is speaking.',vno:'This device has no English voice. Add one in its text-to-speech settings, then reopen the app.',vtry:'Test the voice',vst:{wait:'Loading the voice…',player:'Playing the recorded voice.',mixer:'Playing the recorded voice (backup way).',device:'Using this device\'s own voice.',none:'No voice could play here.'},vsay:'8 plus 5 equals 13. Nice thinking!',
+ vt:'Voice',vp:'A recorded voice, the same on every device. If it is too quiet, turn up the media volume while it is speaking.',vpd:'The Hebrew voice comes from this device. If it is too quiet, turn up the media volume while it is speaking, or try another voice.',vhe:'For grown-ups: this device has no Hebrew voice, so listening questions are left out. Add Hebrew in its text-to-speech settings, then reopen the app.',vno:'This device has no voice for this language. Add one in its text-to-speech settings, then reopen the app.',vtry:'Test the voice',vst:{wait:'Loading the voice…',player:'Playing the recorded voice.',mixer:'Playing the recorded voice (backup way).',device:'Using this device\'s own voice.',none:'No voice could play here.'},vsay:'8 plus 5 equals 13. Nice thinking!',
  on:'Sound is on',off:'Sound is off',reset:'Erase all progress',sure:'Tap again to erase',
  lv:['Up to 5','Up to 10','Friends of 10','Ten and some more','Doubles and near doubles','Adding past 10','Taking away past 10','Everything up to 20'],
  sa:[(a,b)=>`${a} frogs sit by the pond. ${b} more hop over. How many frogs now?`,(a,b)=>`You see ${a} rabbits. Then you see ${b} more. How many rabbits is that?`,(a,b)=>`${a} cats are napping. ${b} more lie down. How many cats are napping?`],
  ss:[(a,b)=>`There are ${a} frogs. ${b} hop away. How many are left?`,(a,b)=>`There are ${a} rabbits. ${b} go home. How many stay?`,(a,b)=>`There are ${a} cats. ${b} run off to play. How many are left?`],
  hMiss:(a)=>`${a} places are full. How many are empty?`,hAdd:(a,b)=>`Start at ${a}. Count ${b} more.`,hSub:(a,b)=>`Start with ${a}. Cross out ${b}. How many are left?`,
  hUp:(a,c)=>`Count up from ${a} to ${c}. How many steps?`,
- hTen:(a,x,y)=>`First fill the ten: ${a} + ${x} = 10. Then add ${y} more.`,hBack:(a,x,y)=>`First go down to ten: ${a} − ${x} = 10. Then take away ${y} more.`},
-he:{other:'English',grown:'להורים',title:'אחו הלמידה',count:n=>n===1?'חבר אחד גר כאן. משחקים ופוגשים עוד!':`${n} חברים גרים כאן`,
- close:'יציאה',say:'הקראה',help:'ציור שעוזר',next:'הלאה',check:'בדיקה',less:'קפיצה אחורה',more1:'קפיצה קדימה',erase:'מחיקה',
- pen:'דף טיוטה',colors:['עט כהה','עט ורוד','עט כחול'],rub:'מחק',undo:'ביטול',clear:'דף נקי',swap:'העברת הדף לצד השני',hide:'סגירת הדף',
- yes:['כן!','נכון!','איזה יופי!','חשיבה מצוינת!'],retry:'עוד לא. אפשר להסתכל בציור ולנסות שוב.',
- who:'מי משחק?',first:'שם פרטי',last:'שם משפחה',letsgo:'מתחילים!',priv:'השמות נשמרים רק במכשיר הזה.',need:'צריך לכתוב שם פרטי ושם משפחה.',hi:n=>`שלום, ${n}!`,uname:'זה שם המשתמש שלך:',addp:'הוספת שחקן',privOn:'נשמר ברשת בצורה מוצפנת, כדי לעבור גם למכשירים אחרים.',ucode:'וזה הקוד הסודי שלך:',keepit:'מקלידים את שניהם בטלפון או בטאבלט אחר וממשיכים לשחק שם. הם מופיעים תמיד בעמוד להורים.',have:'כבר יש לי שם משתמש',join:'ברוכים השבים!',user:'שם משתמש',code:'קוד סודי',joinNote:'שניהם מופיעים בעמוד להורים במכשיר שכבר עובד.',looking:'מחפשים…',nobody:'אין שחקן עם השם והקוד האלה. בודקים כל אות.',offline:'אין חיבור לאינטרנט. מנסים שוב עוד רגע.',mixT:'במכשיר הזה כבר יש התקדמות',mixP:n=>`לצרף אותה למה ש-${n} כבר עשה או עשתה במכשירים אחרים?`,yes2:'כן, לצרף',no2:'לא, בלי זה',sync:{ok:'מסונכרן. במכשיר אחר בוחרים "כבר יש לי שם משתמש" ומקלידים את שם המשתמש ואת הקוד הזה. שומרים את הקוד בסוד.',busy:'מסנכרנים…',wait:'מחכים לאינטרנט. ההתקדמות שמורה במכשיר ותסונכרן אחר כך.',bad:'הסנכרון לא עובד כרגע. ההתקדמות שמורה במכשיר.'},removeBack:'לחיצה נוספת תסיר מהמכשיר הזה. שם המשתמש והקוד יחזירו את השחקן.',player:'שחקן',remove:'הסרת השחקן הזה',removeSure:'לחיצה נוספת תמחק את השחקן ואת כל ההתקדמות',
- subj:{math:'חשבון',read:'קריאה באנגלית',write:'כתיבה באנגלית'},grade:'כיתה',step:(a,b)=>`רמה ${a} מתוך ${b}`,
- word:'שומעים את המילה',yesno:['Yes','No'],match:'איזה ציור מתאים?',which:'איזו מילה זאת?',isit:'זה נכון?',orderq:'מסדרים את המילים.',traceq:'עוברים על המילה עם האצבע.',freeq:'עכשיו כותבים לבד.',aloudq:'קוראים את זה בקול למבוגר.',readit:'קראתי!',wrote:'כתבתי!',redo:'ניקוי',look:'זה דומה למילה האפורה?',space:'רווח',shift:'אות גדולה',startover:'מהתחלה',
- row:n=>`${n} ברצף!`,stuck:'לא ויתרת. ככה לומדים!',top:g=>`סיימת את הרמה האחרונה בכיתה הזאת. כיתה ${g} מחכה!`,
- topic:'מקצוע וכיתה',gt:'הולך טוב',ht:'כדאי לתרגל עוד',nogood:'אחרי כמה סיבובים יופיע כאן סיכום.',nohard:'אין כרגע משהו שבולט.',
- mixl:'בלבול בין',wkt:'דף הטיוטה',wkp:'מה היה כתוב בדף כשהתשובה לא הייתה נכונה. נשמר רק במכשיר הזה.',tlt:'הסיפורים',funOn:'חגיגות פועלות',funOff:'חגיגות רגועות',
- lvn:{2:['עשרות ויחידות','חיבור בלי עשרת חדשה','חיבור עם עשרת חדשה','חיסור בלי פריטה','חיסור עם פריטה','עד 100, מעורב'],3:['כפל ב-2, 5 ו-10','כפל ב-3 ו-4','כפל ב-6 עד 9','חילוק','חיבור וחיסור עד 1,000','כיתה ג, מעורב'],4:['כפל במספר חד-ספרתי','כפל דו-ספרתי','חילוק ארוך','חילוק עם שארית','שברים','כיתה ד, מעורב']},
- mh:{add:(a,b)=>`קודם עשרות: \u2066${a-a%10} + ${b-b%10} = ${a-a%10+b-b%10}\u2069. עכשיו יחידות: \u2066${a%10} + ${b%10}\u2069. ומחברים.`,sub:(a,b)=>`קודם מורידים עשרות: \u2066${a} − ${b-b%10} = ${a-b+b%10}\u2069. אחר כך מורידים עוד ${b%10}.`,up:(a,c)=>`מתחילים ב-${a} וסופרים עד ${c}. קופצים בעשרות ואז ביחידות.`,times:(a,b)=>`נעזרים בתרגיל מוכר: \u2066${a} × ${b-1} = ${a*(b-1)}\u2069. ומוסיפים עוד ${a}.`,div:(a,b)=>`חושבים על כפל: \u2066${b} × ? = ${a}\u2069`,left:(a,b)=>`סופרים בקפיצות של ${b}. עוצרים לפני שעוברים את ${a}. כמה נשאר?`,big:(a,b)=>`מפרקים: \u2066${a-a%10} × ${b} = ${(a-a%10)*b}\u2069. אחר כך \u2066${a%10} × ${b}\u2069. ומחברים.`,frac:()=>'המספר למטה אומר לכמה חלקים שווים מחלקים שלם.',hund:(a,b)=>`צעד אחר צעד: המאות, העשרות ואז היחידות של ${b}.`,place:()=>'אומרים לאט: כמה עשרות וכמה יחידות?'},
- plus:'ועוד',minus:'פחות',eq:'שווה',what:'כמה',
- winT:'חבר חדש!',winP:'פתרת 10 שאלות, וחבר חדש הגיע לאחו.',allT:'כל הכבוד!',allP:'פתרת עוד 10 שאלות. כל החברים כבר כאן!',again:'עוד סיבוב',stop:'מספיק להיום',
- at:'להורים',back:'חזרה',lt:'רמה',lp:'הרמה עולה אחרי 8 תשובות נכונות מתוך 10 בניסיון ראשון, ויורדת אחרי 4 או פחות. אפשר לשנות אותה כאן אם קל או קשה מדי.',
- pt:'נכון בניסיון ראשון',pp:'סיבוב אחד ביום מספיק בהחלט. רמז נחשב תרגול, לא טעות.',ft:'תרגילים שכדאי לחזור עליהם',none:'אין כרגע.',new:'עוד לא שיחקו',
- vt:'קול',vp:'הקול מגיע מהמכשיר. אם הוא חלש, כדאי להגביר את עוצמת המדיה בזמן ההקראה, או לנסות קול אחר.',vno:'במכשיר הזה אין קול בעברית. אפשר להוסיף אותו בהגדרות המרת טקסט לדיבור של המכשיר ולפתוח שוב את האפליקציה.',vtry:'בדיקת הקול',vst:{wait:'הקול נטען…',player:'מתנגן הקול המוקלט.',mixer:'מתנגן הקול המוקלט (דרך חלופית).',device:'מתנגן הקול של המכשיר.',none:'אין כאן קול שאפשר להשמיע.'},vsay:'8 ועוד 5 שווה 13. חשיבה מצוינת!',
- on:'הצליל פועל',off:'הצליל כבוי',reset:'מחיקת כל ההתקדמות',sure:'לחיצה נוספת תמחק',
- lv:['עד 5','עד 10','משלימים ל-10','עשר ועוד קצת','כפולים וכמעט כפולים','חיבור מעבר ל-10','חיסור מעבר ל-10','הכול עד 20'],
- sa:[(a,b)=>`ליד הבריכה יש צפרדעים: ${a}. קפצו לשם עוד ${b}. כמה צפרדעים יש עכשיו?`,(a,b)=>`בשדה יש ארנבים: ${a}. הגיעו עוד ${b}. כמה ארנבים יש עכשיו?`,(a,b)=>`על השטיח יש חתולים: ${a}. הגיעו עוד ${b}. כמה חתולים יש עכשיו?`],
- ss:[(a,b)=>`ליד הבריכה היו צפרדעים: ${a}. קפצו משם ${b}. כמה נשארו?`,(a,b)=>`בשדה היו ארנבים: ${a}. הלכו הביתה ${b}. כמה נשארו?`,(a,b)=>`על השטיח היו חתולים: ${a}. הלכו לשחק ${b}. כמה נשארו?`],
- hMiss:(a)=>`מקומות מלאים: ${a}. כמה מקומות ריקים?`,hAdd:(a,b)=>`מתחילים ב-${a} וסופרים עוד ${b}.`,hSub:(a,b)=>`מתחילים עם ${a}. מורידים ${b}. כמה נשארו?`,
- hUp:(a,c)=>`סופרים מ-${a} עד ${c}. כמה צעדים?`,
- hTen:(a,x,y)=>`קודם משלימים לעשר: \u2066${a} + ${x} = 10\u2069. אחר כך מוסיפים עוד ${y}.`,hBack:(a,x,y)=>`קודם יורדים לעשר: \u2066${a} − ${x} = 10\u2069. אחר כך מורידים עוד ${y}.`}};
+ hTen:(a,x,y)=>`First fill the ten: ${a} + ${x} = 10. Then add ${y} more.`,hBack:(a,x,y)=>`First go down to ten: ${a} − ${x} = 10. Then take away ${y} more.`}};
 
 // ---------- friends, drawn on a 100 x 100 square ----------
 const D='#2d1b46', ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`, el=(x,y,a,b,f,t='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${t}/>`, pa=(d,f,t='')=>`<path d="${d}" fill="${f}" ${t}/>`;
@@ -297,12 +283,12 @@ const ART=[
  face('#cdb7f0','round','#f7b8d8',{nose:4}),
  ['#e8386d','#ff9f1c','#ffe14d','#5cbf4a','#2667d8'].map((c,i)=>`<path d="M${10+i*7} 72A${40-i*7} ${40-i*7} 0 0 1 ${90-i*7} 72" fill="none" stroke="${c}" stroke-width="7.500"/>`).join('')+two(()=>ci(16,74,12,'#fff')+ci(30,76,11,'#fff'))
 ];
-const PIC={...(window.PICS||{})};'frog rabbit cat bear star pig panda lion chick rocket koala fox dog . mouse rainbow'.split(' ').forEach((n,i)=>{PIC[n]=ART[i]});
+const PIC={...(window.PICS||{})};'frog rabbit cat bear star pig panda lion chick rocket koala fox dog icecream mouse rainbow'.split(' ').forEach((n,i)=>{PIC[n]=ART[i]});
 ART.push(...(window.MORE_FRIENDS||[]));
 const draws=m=>`<svg viewBox="0 0 100 100" aria-hidden="true">${m}</svg>`, art=i=>draws(ART[i]), HERD=[0,1,2];
 
 // ---------- saved progress ----------
-const fresh=()=>({lang:(navigator.language||'').startsWith('he')?'he':'en',level:0,friends:1,rounds:0,sound:true,paper:true,left:false,fun:true,subj:'math',grade:1,lv:{},rec:{},err:{},mix:{},again:{},seen:{},work:[],tales:[],voice:{},stats:{},miss:{},missAt:{}});
+const fresh=()=>({course:'en',met:{},level:0,friends:1,rounds:0,sound:true,paper:true,left:false,fun:true,subj:'math',grade:1,lv:{},rec:{},err:{},mix:{},again:{},seen:{},work:[],tales:[],voice:{},stats:{},miss:{},missAt:{}});
 let S=fresh(), R=null, view='home';
 // Players: a name, a username made from it, and a save of their own under key. Progress from before there were players goes to the first one.
 const PKEY='learning-meadow-players';let P={now:'',list:[]};
@@ -316,13 +302,19 @@ function username(first,last){                                                  
   let u,n=0;do u=base+rnd(n<90?10:100,n++<90?99:9999);while(P.list.some(p=>p.user===u));return u;
 }
 function playAs(p){R=null;P.now=p.user;put(PKEY,P);S={...fresh(),...keep(),...read(p.key)};put(p.key,S);sync()}
-const keep=()=>({lang:S.lang,sound:S.sound,paper:S.paper,left:S.left,voice:S.voice,fun:S.fun});     // how the device is set up, for a new player
-const t=()=>T[S.lang];
+const keep=()=>({sound:S.sound,paper:S.paper,left:S.left,voice:S.voice,fun:S.fun});     // how the device is set up, for a new player
+// Inside the Hebrew lessons the text is Hebrew, with vowel marks, and the speaker button reads it out. Without a Hebrew voice it stays English.
+const HTXT={...T.en,yes:['כֵּן!','נָכוֹן!','אֵיזֶה יֹפִי!','חֲשִׁיבָה מְצֻיֶּנֶת!'],row:n=>({2:'שְׁתַּיִם',3:'שָׁלוֹשׁ',4:'אַרְבַּע',5:'חָמֵשׁ',6:'שֵׁשׁ',7:'שֶׁבַע',8:'שְׁמוֹנֶה',9:'תֵּשַׁע',10:'עֶשֶׂר'}[n]||n)+' בְּרֶצֶף!',stuck:'לֹא מְוַתְּרִים. כָּכָה לוֹמְדִים!',
+ newl:'אוֹת חֲדָשָׁה.',newm:'נִקּוּד חָדָשׁ.',which1:'מָה שׁוֹמְעִים?',firstq:'בְּאֵיזוֹ אוֹת מַתְחִילָה הַמִּלָּה?',missq:'מָה חָסֵר בַּמִּלָּה?',tileq:'בּוֹנִים אֶת הַמִּלָּה.',spellq:'כּוֹתְבִים אֶת הַמִּלָּה.',quizq:'קוֹרְאִים אֶת הַסִּפּוּר וְעוֹנִים.',
+ isit:'זֶה נָכוֹן?',match:'אֵיזוֹ תְּמוּנָה מַתְאִימָה?',which:'אֵיזוֹ מִלָּה מַתְאִימָה?',orderq:'מְסַדְּרִים אֶת הַמִּלִּים.',aloudq:'קוֹרְאִים בְּקוֹל לְמִישֶׁהוּ גָּדוֹל.',traceq:'עוֹבְרִים עַל הַמִּלָּה עִם הָאֶצְבַּע.',tracel:'עוֹבְרִים עַל הָאוֹת עִם הָאֶצְבַּע.',
+ gotit:'הֵבַנְתִּי',next:'הָלְאָה',check:'בְּדִיקָה',undo:'בִּטּוּל',redo:'נִקּוּי',readit:'קָרָאתִי!',yesno:['כֵּן','לֹא'],top:()=>'',
+ winT:'חָבֵר חָדָשׁ!',winP:'סִיַּמְנוּ עֶשֶׂר שְׁאֵלוֹת, וְחָבֵר חָדָשׁ הִגִּיעַ!',allT:'כָּל הַכָּבוֹד!',allP:'סִיַּמְנוּ עוֹד עֶשֶׂר שְׁאֵלוֹת. כָּל הַחֲבֵרִים כָּאן!',again:'עוֹד פַּעַם',stop:'סִיַּמְנוּ לְהַיּוֹם',test:'שָׁלוֹם! לוֹמְדִים עִבְרִית.'};
+const t=()=>(view==='play'||view==='win')&&tongue()==='he'&&!mute()?HTXT:T.en;
 
 // ---------- the same player on every device (sync.js) ----------
 // p.key+':base' keeps what this device and the online copy last agreed on, so that progress made on two devices adds up.
 const OWN=['lang','sound','paper','left','voice','fun'];                              // how this device is set up stays here
-const shared=x=>{const o=JSON.parse(JSON.stringify(x));for(const k of OWN)delete o[k];return o}, blank=()=>{const o=shared(fresh());delete o.grade;delete o.subj;return o};
+const shared=x=>{const o=JSON.parse(JSON.stringify(x));for(const k of OWN)delete o[k];return o}, blank=()=>{const o=shared(fresh());delete o.grade;delete o.subj;delete o.course;return o};
 let syncing=false, again=false, syncT=0, synced=0, state='busy';
 const later=(ms=3000)=>{if(window.SYNC?.on&&!syncT)syncT=setTimeout(()=>{syncT=0;sync()},ms)};
 const tell=x=>{state=x;const e=$('ps');if(view==='adult'&&SYNC.on)e.textContent=t().sync[state]};
@@ -398,14 +390,15 @@ const wake=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)(
   if(!tape.src){tape.src=HUSH;tape.play().catch(()=>{})}};                             // iPhones let a player start later only if a tap has started it once
 const beep=(...ns)=>{if(!S.sound)return;try{wake();ns.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+.25);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+.26)});quietAt=Date.now()+ns.length*110+180}catch{}};
 // Recorded voice: voice/<set>.json maps each sentence to [pack, start, length] in voice/<set>-<pack>.mp3. Made by voice-src/build.py.
-const REC={en:['en2','w1-core']}, got={};
-const sets=()=>[...REC.en,...(R&&R.subj!=='math'?[`w1-${R.grade}${R.subj}`,`w1-${R.grade}words`]:[])];
+const REC={en:['en2','w1-core']}, got={};                                             // no he yet: until it is recorded, the device speaks Hebrew
+const tongue=()=>(R&&view==='play'?R.grade:S.course)==='he'?'he':'en';
+const sets=lang=>lang==='he'?REC.he:[...REC.en,...(R&&R.subj!=='math'&&R.grade!=='he'?[`w1-${R.grade}${R.subj}`,`w1-${R.grade}words`]:[])];
 const load=(f,as)=>got[f]=got[f]||fetch('voice/'+f,f.endsWith('json')&&AbortSignal.timeout?{signal:AbortSignal.timeout(6000)}:{}).then(r=>{if(!r.ok)throw r.status;return r[as]()}).catch(e=>{delete got[f];throw e});
 const parts=s=>SAY.split(s).map(SAY.key);
 let playing=[], turn=0, tapeUrl='';
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
-async function clips(s,me){
-  const names=sets(),coming=names.map(n=>load(n+'.json','json').catch(()=>({}))),all=[],want=parts(s);
+async function clips(s,me,lang){
+  const names=sets(lang),coming=names.map(n=>load(n+'.json','json').catch(()=>({}))),all=[],want=parts(s);
   const find=k=>{const i=all.findIndex(x=>x[k]);return i<0?undefined:[`${names[i]}-${all[i][k][0]}.mp3`,all[i][k][1],all[i][k][2]]};
   for(const c of coming){all.push(await c);if(find('gap')&&want.every(find))break}                // no waiting for lists it does not need
   const at=want.map(find);
@@ -424,24 +417,24 @@ async function clips(s,me){
   for(const b of wavs){const x=AC.createBufferSource();x.buffer=b;x.connect(AC.destination);x.start(when);playing.push(x);when+=b.duration+.2}
   return 'mixer';
 }
-const preload=async()=>{if(S.sound&&(S.lang==='en'||R))for(const f of ['en2.json','w1-core.json','w1-core-a.mp3','en2-story.mp3','en2-ask.mp3','en2-tell.mp3'].slice(0,S.grade===1&&S.lang==='en'?6:4))try{await load(f,f.endsWith('json')?'json':'arrayBuffer')}catch{}};
+const preload=async()=>{if(S.sound&&S.course==='en')for(const f of ['en2.json','w1-core.json','w1-core-a.mp3','en2-story.mp3','en2-ask.mp3','en2-tell.mp3'].slice(0,S.grade===1?6:4))try{await load(f,f.endsWith('json')?'json':'arrayBuffer')}catch{}};
 // Otherwise the device supplies the voice. Speech waits for the chime to end, because some devices turn one down while the other plays.
 const TTS=window.speechSynthesis;
 const allVoices=()=>{try{return TTS.getVoices()}catch{return []}};
 const good=v=>(/natural|neural|enhanced|premium|siri/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/en[-_]US|he|iw/i.test(v.lang)?1:0)-(/compact|espeak|eloquence/i.test(v.name+v.voiceURI)?4:0);
-const voices=(l=S.lang)=>allVoices().filter(v=>(l==='he'?/^(he|iw)\b|^(he|iw)_/i:/^en\b|^en_/i).test(v.lang)).sort((a,b)=>good(b)-good(a));
-const voice=(g=S.lang)=>{const l=voices(g);return l.find(v=>v.voiceURI===S.voice[g])||l[0]};
-const mute=()=>!REC[S.lang]&&(!TTS||(allVoices().length>0&&!voice()));                                // no voice for this language on the device
+const voices=(l=tongue())=>allVoices().filter(v=>(l==='he'?/^(he|iw)\b|^(he|iw)_/i:/^en\b|^en_/i).test(v.lang)).sort((a,b)=>good(b)-good(a));
+const voice=(g=tongue())=>{const l=voices(g);return l.find(v=>v.voiceURI===S.voice[g])||l[0]};
+const mute=()=>!REC[tongue()]&&(!TTS||(allVoices().length>0&&!voice()));                                // no voice for this language on the device
 let said=null, sayT=0;                                                               // said: some browsers stop mid-sentence unless it is kept
 const quiet=()=>{turn++;if(tapeUrl)tape.pause();for(const x of playing)try{x.stop()}catch{}playing=[];clearTimeout(sayT);try{TTS.cancel()}catch{}};
-const speak=(s,note=()=>{},lang=S.lang)=>{                                                        // note: tells the voice test what happened
+const speak=(s,note=()=>{},lang=tongue())=>{                                                        // note: tells the voice test what happened
   if(!s||(!REC[lang]&&mute()))return quiet();
   wake();if(!REC[lang]){device(s,lang);return note('device')}
   quiet();const me=turn;note('wait');
   const slow=setTimeout(()=>{if(me===turn&&TTS&&voice(lang)){device(s,lang);note('device','slow')}},6000);   // a weak connection: the device's voice steps in
-  clips(s,me).finally(()=>clearTimeout(slow)).then(how=>how&&note(how),e=>{if(me===turn){device(s,lang);note(TTS?'device':'none',e)}});
+  clips(s,me,lang).finally(()=>clearTimeout(slow)).then(how=>how&&note(how),e=>{if(me===turn){device(s,lang);note(TTS?'device':'none',e)}});
 };
-const device=(s,lang=S.lang)=>{
+const device=(s,lang=tongue())=>{
   if(!TTS)return;
   const busy=TTS.speaking||TTS.pending;quiet();
   const u=said=new SpeechSynthesisUtterance(s),v=voice(lang);
@@ -570,11 +563,11 @@ function answer(v){
 }
 function start(subj=S.subj){
   wake();up=false;S.subj=subj;save();window.FUN?.stop();
-  R={subj,grade:S.grade,i:0,first:0,scored:0,streak:0,repeat:[],list:[]};
+  R={subj,grade:S.course==='he'?'he':S.grade,i:0,first:0,scored:0,streak:0,repeat:[],list:[]};
   R.list=isSum()?buildSums():buildItems();hold();show('play');auto();
-  if(subj!=='math')for(const f of [`w1-${R.grade}${subj}.json`,`w1-${R.grade}words.json`,`w1-${R.grade}${subj}-${'abcdef'[levelOf(subj+R.grade)]}.mp3`,`w1-${R.grade}words-a.mp3`])load(f,f.endsWith('json')?'json':'arrayBuffer').catch(()=>{});
+  if(subj!=='math'&&R.grade!=='he')for(const f of [`w1-${R.grade}${subj}.json`,`w1-${R.grade}words.json`,`w1-${R.grade}${subj}-${'abcdef'[levelOf(subj+R.grade)]}.mp3`,`w1-${R.grade}words-a.mp3`])load(f,f.endsWith('json')?'json':'arrayBuffer').catch(()=>{});
 }
-function auto(){if(!S.sound)return;const q=R.list[R.i];if(!isSum())return speak(opening(q),undefined,'en');if(q.mode==='story')speak(readQ(q))}
+function auto(){if(!S.sound)return;const q=R.list[R.i];if(!isSum())return speak(opening(q));if(q.mode==='story')speak(readQ(q))}
 const hold=()=>{R.lock=Date.now()+450};                                             // a second quick tap must not count for what just appeared
 const held=()=>Date.now()<(R?.lock||0);
 function next(){
@@ -582,7 +575,8 @@ function next(){
   window.FUN?.stop();R.ink=[];stroke=null;up=false;if(tool===3)tool=0;                                                       // a clean page for each question
   if(++R.i<R.list.length){draw();paper();auto();return}
   const k=R.subj+R.grade,of=isSum()?LEN:R.scored||1,share=isSum()||R.scored?R.first/of:.6,l=levelOf(k),n=levelsIn(k);
-  R.top=share>=.8&&l===n-1&&R.grade<4;setLevel(k,share>=.8?Math.min(n-1,l+1):share+(R.scored||isSum()?(R.helped||0)/of:0)<=.4?Math.max(0,l-1):l);
+  R.top=share>=.8&&l===n-1&&R.grade<4;const all=R.grade!=='he'||LESSONS.he.levels[l].meet.every(x=>S.met[x]);              // every letter of a step comes before the next step
+  setLevel(k,share>=.8?Math.min(n-1,l+(all?1:0)):share+(R.scored||isSum()?(R.helped||0)/of:0)<=.4?Math.max(0,l-1):l);
   for(const e in S.err)if((S.err[e]*=.85)<.3)delete S.err[e];
   for(const e in S.mix)if((S.mix[e]*=.85)<.3)delete S.mix[e];
   S.rounds++;R.fresh=S.friends<ART.length;if(R.fresh)S.friends++;
@@ -591,7 +585,7 @@ function next(){
 
 // ---------- what she is good at, and what she needs ----------
 // S.rec['read1-2'] holds the last 12 results of a level, S.err counts kinds of mistakes, S.mix counts mixed-up letters. All of it stays on this device.
-const isSum=()=>R.subj==='math'&&R.grade===1, levelsIn=k=>k==='math1'?GEN.length:6, levelOf=k=>k==='math1'?S.level:S.lv[k]||0;
+const isSum=()=>R.subj==='math'&&R.grade===1, levelsIn=k=>k==='math1'?GEN.length:k.endsWith('he')?LESSONS.he.levels.length:6, levelOf=k=>k==='math1'?S.level:S.lv[k]||0;
 const setLevel=(k,l)=>{if(k==='math1')S.level=l;else S.lv[k]=l};
 const learn=(k,l,ok)=>{const a=S.rec[`${k}-${l??levelOf(k)}`]=S.rec[`${k}-${l??levelOf(k)}`]||[];a.push(ok?1:0);if(a.length>12)a.shift()};
 const share=(k,l)=>{const a=S.rec[`${k}-${l}`];return a?.length?a.reduce((x,y)=>x+y,0)/a.length:null};
@@ -599,33 +593,37 @@ function weakLevel(k,below){                                                    
   const w=Array.from({length:below},(_,l)=>{const p=share(k,l);return p===null?1:.4+5*(1-p)});let x=Math.random()*w.reduce((a,b)=>a+b,0);
   for(let l=0;l<below;l++)if((x-=w[l])<0)return l;return below-1;
 }
-// kind of mistake: [spoken tip, the tip in Hebrew, how the grown-ups page describes it, the same in Hebrew]
+// kind of mistake: [spoken tip, the tip spoken in the Hebrew lessons, how the grown-ups page describes it]
 const TIPS={
- one:['So close! You are just one away. Count again slowly.','ממש קרוב! טעות של אחד בלבד. סופרים שוב לאט.','Counting one too many or too few','טעות של אחד בספירה'],
- minus:['Look at the sign. It says minus, so take away.','מסתכלים על הסימן. זה מינוס, אז מורידים.','Adding when the sign is minus','חיבור במקום חיסור'],
- plus:['Look at the sign. It says plus, so put them together.','מסתכלים על הסימן. זה פלוס, אז מחברים.','Taking away when the sign is plus','חיסור במקום חיבור'],
- same:['That number is already in the question. What happens to it?','המספר הזה כבר נמצא בתרגיל. מה קורה לו?','Answering with a number from the question','תשובה שהיא מספר מהתרגיל'],
- ten:['The ones are right. Now check the tens.','היחידות נכונות. עכשיו בודקים את העשרות.','Losing a ten','איבוד של עשרת'],
- flip:['You have the right digits. Which one is the tens?','הספרות נכונות. איזו מהן היא ספרת העשרות?','Swapping tens and ones','החלפה בין עשרות ליחידות'],
- group:['You are one group away. Count the groups again.','חסרה או מיותרת קבוצה אחת. סופרים שוב את הקבוצות.','One group too many or too few in times tables','קבוצה אחת יותר מדי או פחות מדי בכפל'],
- times:['This sign means groups of. It is not a plus.','זה סימן כפל, לא פלוס. סופרים קבוצות שוות.','Adding instead of multiplying','חיבור במקום כפל'],
- far:['Not that one yet. Take it one step at a time.','עוד לא. לוקחים את זה צעד אחר צעד.','',''],
- start:['Listen to the very first sound.','מקשיבים לצליל הראשון.','The first sound of a word','הצליל הראשון במילה'],
- end:['Listen to the very end of the word.','מקשיבים לסוף המילה.','The last sound of a word','הצליל האחרון במילה'],
- middle:['Listen to the sound in the middle.','מקשיבים לצליל שבאמצע.','The vowel in the middle of a word','התנועה באמצע המילה'],
- missing:['Nearly! A letter is missing. Say the word slowly.','כמעט! חסרה אות. אומרים את המילה לאט.','Leaving a letter out','השמטת אות'],
- extra:['Nearly! There is one letter too many.','כמעט! יש אות אחת מיותרת.','Adding an extra letter','הוספת אות מיותרת'],
- mixed:['You have the right letters. Now fix their order.','האותיות נכונות. עכשיו מסדרים אותן.','Letters in the wrong order','סדר האותיות'],
- capital:['Start the sentence with a capital letter.','מתחילים את המשפט באות גדולה.','Forgetting the capital letter','שכחת האות הגדולה'],
- mark:['Look at the end. What mark does the sentence need?','מסתכלים על הסוף. איזה סימן חסר?','Forgetting the mark at the end','שכחת סימן הפיסוק בסוף'],
- build:['The first part is right. Keep going from there.','ההתחלה נכונה. ממשיכים משם.','',''],
- first:['Find the word with the capital letter. It goes first.','מחפשים את המילה עם האות הגדולה. היא הראשונה.','Which word starts a sentence','המילה שפותחת משפט'],
- sense:['Read the whole sentence with your word in it. Does it make sense?','קוראים את כל המשפט עם המילה שבחרת. זה הגיוני?','Choosing a word that fits the sentence','בחירת מילה שמתאימה למשפט'],
- back:['The answer is in the story. Look back and find it.','התשובה נמצאת בסיפור. חוזרים ומחפשים.','Finding the answer in a story','מציאת תשובה בתוך סיפור'],
- slow:['Read it again slowly, one word at a time.','קוראים שוב לאט, מילה אחר מילה.','Reading a whole sentence closely','קריאה מדויקת של משפט שלם'],
- parts:['Cover one part of the word and look at the rest.','מכסים חלק אחד של המילה ומסתכלים על השאר.','Beginnings and endings of words','תחיליות וסיומות'],
+ one:['So close! You are just one away. Count again slowly.','ממש קרוב! טעות של אחד בלבד. סופרים שוב לאט.','Counting one too many or too few'],
+ minus:['Look at the sign. It says minus, so take away.','מסתכלים על הסימן. זה מינוס, אז מורידים.','Adding when the sign is minus'],
+ plus:['Look at the sign. It says plus, so put them together.','מסתכלים על הסימן. זה פלוס, אז מחברים.','Taking away when the sign is plus'],
+ same:['That number is already in the question. What happens to it?','המספר הזה כבר נמצא בתרגיל. מה קורה לו?','Answering with a number from the question'],
+ ten:['The ones are right. Now check the tens.','היחידות נכונות. עכשיו בודקים את העשרות.','Losing a ten'],
+ flip:['You have the right digits. Which one is the tens?','הספרות נכונות. איזו מהן היא ספרת העשרות?','Swapping tens and ones'],
+ group:['You are one group away. Count the groups again.','חסרה או מיותרת קבוצה אחת. סופרים שוב את הקבוצות.','One group too many or too few in times tables'],
+ times:['This sign means groups of. It is not a plus.','זה סימן כפל, לא פלוס. סופרים קבוצות שוות.','Adding instead of multiplying'],
+ far:['Not that one yet. Take it one step at a time.','עוֹד לֹא. לוֹקְחִים אֶת זֶה צַעַד אַחַר צַעַד.',''],
+ start:['Listen to the very first sound.','מַקְשִׁיבִים לַצְּלִיל הָרִאשׁוֹן.','The first sound of a word'],
+ end:['Listen to the very end of the word.','מַקְשִׁיבִים לְסוֹף הַמִּלָּה.','The last sound of a word'],
+ middle:['Listen to the sound in the middle.','מַקְשִׁיבִים לַצְּלִיל שֶׁבָּאֶמְצַע.','The vowel in the middle of a word'],
+ missing:['Nearly! A letter is missing. Say the word slowly.','כִּמְעַט! חֲסֵרָה אוֹת. אוֹמְרִים אֶת הַמִּלָּה לְאַט.','Leaving a letter out'],
+ extra:['Nearly! There is one letter too many.','כִּמְעַט! יֵשׁ אוֹת אַחַת מְיֻתֶּרֶת.','Adding an extra letter'],
+ mixed:['You have the right letters. Now fix their order.','הָאוֹתִיּוֹת נְכוֹנוֹת. עַכְשָׁו מְסַדְּרִים אוֹתָן.','Letters in the wrong order'],
+ capital:['Start the sentence with a capital letter.','מתחילים את המשפט באות גדולה.','Forgetting the capital letter'],
+ mark:['Look at the end. What mark does the sentence need?','מסתכלים על הסוף. איזה סימן חסר?','Forgetting the mark at the end'],
+ build:['The first part is right. Keep going from there.','הַהַתְחָלָה נְכוֹנָה. מַמְשִׁיכִים מִשָּׁם.',''],
+ first:['Find the word with the capital letter. It goes first.','מחפשים את המילה עם האות הגדולה. היא הראשונה.','Which word starts a sentence'],
+ sense:['Read the whole sentence with your word in it. Does it make sense?','קוֹרְאִים אֶת כָּל הַמִּשְׁפָּט עִם הַמִּלָּה הַזֹּאת. זֶה הֶגְיוֹנִי?','Choosing a word that fits the sentence'],
+ back:['The answer is in the story. Look back and find it.','הַתְּשׁוּבָה נִמְצֵאת בַּסִּפּוּר. חוֹזְרִים וּמְחַפְּשִׂים.','Finding the answer in a story'],
+ slow:['Read it again slowly, one word at a time.','קוֹרְאִים שׁוּב לְאַט, מִלָּה אַחַר מִלָּה.','Reading a whole sentence closely'],
+ parts:['Cover one part of the word and look at the rest.','מכסים חלק אחד של המילה ומסתכלים על השאר.','Beginnings and endings of words'],
+ marks:['The letters are right. Now look at the little marks.','הָאוֹתִיּוֹת נְכוֹנוֹת. עַכְשָׁו מִסְתַּכְּלִים עַל הַנִּקּוּד.','The vowel marks in Hebrew'],
+ twin:['Two letters make that sound. Try the other one.','יֵשׁ שְׁתֵּי אוֹתִיּוֹת עִם הַצְּלִיל הַזֶּה. מְנַסִּים אֶת הַשְּׁנִיָּה.','Hebrew letters that sound the same'],
+ look:['Look closely. Some letters look almost the same.','מִסְתַּכְּלִים טוֹב. יֵשׁ אוֹתִיּוֹת שֶׁדּוֹמוֹת מְאוֹד.','Letters that look alike in Hebrew'],
+ head:['Look for the word that starts the sentence, on the right.','מְחַפְּשִׂים אֶת הַמִּלָּה שֶׁמַּתְחִילָה אֶת הַמִּשְׁפָּט, מִיָּמִין.','Which word starts a sentence'],
 };
-const tip=(k,l=S.lang)=>TIPS[k][l==='he'?1:0];
+const tip=k=>TIPS[k][t()===HTXT?1:0], tipSaid=k=>TIPS[k][tongue()==='he'?1:0];
 function sumTip(a,op,b,right,v){
   if(op==='-'&&b!==null&&v===a+b)return 'minus';if(op==='+'&&b!==null&&v===Math.abs(a-b)&&v!==right)return 'plus';
   if(op==='×'){if(v===a+b)return 'times';if(Math.abs(v-right)===a||Math.abs(v-right)===b)return 'group'}
@@ -634,8 +632,14 @@ function sumTip(a,op,b,right,v){
   if(Math.abs(v-right)===10&&right>=10&&v>=0)return 'ten';
   if(v===a||v===b)return 'same';return 'far';
 }
+const LIKE=['דרך','החת','בכ','וזן','םס','עצץ','גנ','טמ'], SOUND={ע:'א',ת:'ט',ק:'כ',ח:'כ',ו:'ב',ש:'ס'};
 function wordTip(want,got){
   if(!got)return 'far';
+  if(HE.test(want)){
+    const a=bare(want),b=bare(got);if(a===b)return 'marks';
+    if(a.length===b.length){const d=[...a].map((x,i)=>[x,b[i]]).filter(x=>x[0]!==x[1]);if(d.length===1){if((SOUND[d[0][0]]||d[0][0])===(SOUND[d[0][1]]||d[0][1])&&want===a)return 'twin';if(LIKE.some(g=>g.includes(d[0][0])&&g.includes(d[0][1])))return 'look'}}
+    want=a;got=b;
+  }
   if(want.length!==got.length&&[...want].sort().join('')!==[...got].sort().join('')&&Math.abs(want.length-got.length)===1&&!/^(ch|sh|th)/.test(want+got)){
     const [l,m]=want.length>got.length?[want,got]:[got,want];for(let i=0;i<l.length;i++)if(l.slice(0,i)+l.slice(i+1)===m)return want.length>got.length?'missing':'extra'}
   if(want!==got&&[...want].sort().join('')===[...got].sort().join(''))return 'mixed';
@@ -644,15 +648,15 @@ function wordTip(want,got){
   let a=want.length,b=got.length;while(a>i&&b>i&&want[a-1]===got[b-1]){a--;b--}
   return a===want.length?'end':'middle';
 }
-const mixUp=(x,y)=>{                                                                 // the letters that differ, such as "i|e"
+const mixUp=(x,y)=>{x=bare(x);y=bare(y);                                                                 // the letters that differ, such as "i|e"
   let i=0;while(i<x.length&&x[i]===y[i])i++;let a=x.length,b=y.length;while(a>i&&b>i&&x[a-1]===y[b-1]){a--;b--}
-  const u=x.slice(i,a),v=y.slice(i,b);return u.length<4&&v.length<4&&/^[a-z]*$/.test(u+v)?[u,v].sort().join('|'):'';
+  const u=x.slice(i,a),v=y.slice(i,b);return u.length<4&&v.length<4&&/^([a-z]*|[א-ת]*)$/.test(u+v)?[u,v].sort().join('|'):'';
 };
 const cheer=o=>S.fun&&window.FUN?FUN.play({friends:ART.slice(0,S.friends),rocket:PIC.rocket,...o})||[523,659,784]:[523,659,784];
 function won(q,text){
   hold();  q.done=true;const clean=!q.tries&&!q.help;R.streak=clean?(R.streak||0)+1:0;const big=clean&&[3,5,8,10].includes(R.streak);
   const n=q.t==='yn'?1:R.i%4;                      // "Yes!" would sound like the answer to a yes-or-no question
-  q.praise=big?t().row(R.streak):q.tries?t().stuck:t().yes[n];q.praiseEn=big?T.en.row(R.streak):q.tries?T.en.stuck:T.en.yes[n];
+  const f=v=>big?v.row(R.streak):q.tries?v.stuck:v.yes[n];q.cheer=q.praise=f(t());
   beep(...cheer({text,big}));
 }
 function lost(q,k){hold();q.tip=k;R.streak=0;if(TIPS[k][2])S.err[k]=(S.err[k]||0)+1}
@@ -684,36 +688,41 @@ const SUMS={
   ()=>SUMS[4][rnd(0,4)]()]};
 function times(a,b){return N(`${a} × ${b}`,a*b,['times',a,b])}
 
-// ---------- lessons: English reading and writing, from lessons/g1.js to g4.js ----------
+// ---------- lessons: reading and writing. English from lessons/g1.js to g4.js, Hebrew from lessons/he.js ----------
 const HEB={};for(const g in window.LESSONS||{})for(const w in LESSONS[g].he)HEB[w]=HEB[w]||LESSONS[g].he[w];
-const qid=q=>[q.t,q.w,q.s,q.q,q.t==='quiz'?q.p.slice(0,40):''].join('~'), FREE=['trace','aloud','story'], RANK={num:0,trace:0,hear:1,pic:1,miss:1,part:1,tiles:2,spell:3,yn:4,scene:4,gap:5,fix:5,order:6,quiz:7,dict:8,aloud:9,story:9}, CAP={trace:2,aloud:1,story:1,quiz:3,dict:3};
+const qid=q=>[q.t,q.w||(q.t==='name'?q.a:q.l),q.s,q.q,q.t==='quiz'?q.p.slice(0,40):''].join('~'), FREE=['trace','aloud','story','meet'], RANK={num:0,trace:0,name:0,first:1,hear:1,pic:1,miss:1,part:1,tiles:2,spell:3,yn:4,scene:4,gap:5,fix:5,order:6,quiz:7,dict:8,aloud:9,story:9}, CAP={trace:2,aloud:1,story:1,quiz:3,dict:3};
 function buildItems(){
-  const k=R.subj+R.grade,l=levelOf(k),list=[],ids=new Set(),n={},math=R.subj==='math',seen=S.seen[k]=S.seen[k]||[];
-  const add=(q,lv)=>{const x=qid(q);if(!q||ids.has(x)||(n[q.t]||0)>=(CAP[q.t]||99))return false;ids.add(x);n[q.t]=(n[q.t]||0)+1;list.push({...q,lv});return true};
-  const pool=lv=>math?Array.from({length:16},()=>SUMS[R.grade][lv]()):LESSONS[R.grade].levels[lv][R.subj];
-  const wish=q=>(seen.includes(qid(q))?0:3)+Math.random()*2+(q.w||typeof q.a==='string'?(q.o||[]).reduce((m,o)=>m+(typeof o==='string'?S.mix[mixUp(q.t==='miss'?answerOf(q):q.w||q.a,o)]||0:0),0):0);   // unseen first, then the letters she mixes up
+  const k=R.subj+R.grade,l=levelOf(k),list=[],ids=new Set(),n={},math=R.subj==='math',he=R.grade==='he',seen=S.seen[k]=S.seen[k]||[];
+  let cap=he&&l>1&&R.subj!=='abc'?{hear:2,pic:3,miss:3,tiles:3,spell:2,trace:1,quiz:2,aloud:1}:CAP;                    // leaves room for whole sentences
+  const add=(q,lv)=>{const x=qid(q);if(!q||ids.has(x)||(n[q.t]||0)>=(cap[q.t]||99))return false;ids.add(x);n[q.t]=(n[q.t]||0)+1;list.push({...q,lv});return true};
+  const meets=he?LESSONS.he.levels[l].meet.filter(x=>!S.met[x]).slice(0,l?3:4):[],size=LEN-meets.length,ears=q=>['hear','name'].includes(q.t)||(!q.pic&&['miss','tiles','spell'].includes(q.t)),deaf=he&&mute(),known=(q,lv)=>!(deaf&&ears(q))&&(lv!==l||!q.need||q.need.split(' ').every(x=>S.met[x]||meets.includes(x)));   // only letters she has met
+  let from=R.subj;
+  const pool=lv=>math?Array.from({length:16},()=>SUMS[R.grade][lv]()):LESSONS[R.grade].levels[lv][from].filter(q=>!he||known(q,lv));
+  const wish=q=>(seen.includes(qid(q))?0:3)+Math.random()*2+(q.w||typeof q.a==='string'?(q.o||[]).reduce((m,o)=>m+(typeof o==='string'?S.mix[mixUp(['miss','first'].includes(q.t)?answerOf(q):q.w||q.a,o)]||0:0),0):0);   // unseen first, then the letters she mixes up
   const take=(lv,c)=>{const p=pool(lv).map(q=>[wish(q),q]).sort((a,b)=>b[0]-a[0]);for(const [,q] of p){if(c<=0)break;if(add(q,lv))c--}};
-  for(const x of shuffle((S.again[k]||[]).filter(x=>x.lv<=l)).slice(0,2)){const q=math?x.q:LESSONS[R.grade].levels[x.lv]?.[R.subj].find(q=>qid(q)===x.id);if(q)add(q,x.lv)}   // missed before
+  for(const x of shuffle((S.again[k]||[]).filter(x=>x.lv<=l)).slice(0,2)){const q=math?x.q:LESSONS[R.grade].levels[x.lv]?.[R.subj].find(q=>qid(q)===x.id);if(q&&!(deaf&&ears(q)))add(q,x.lv)}   // missed before
   if(l>0)take(weakLevel(k,l),1),take(weakLevel(k,l),1);
-  take(l,LEN-list.length);if(list.length<LEN){for(const c in CAP)CAP[c]+=0;take(Math.max(0,l-1),LEN-list.length)}
+  take(l,size-list.length);if(he&&list.length<size){from='abc';take(l,size-list.length);cap=CAP;take(l,size-list.length);from=R.subj}if(list.length<size)take(Math.max(0,l-1),size-list.length);
   if(!math){for(const q of list)if(!seen.includes(qid(q)))seen.push(qid(q));if(seen.length>30)seen.splice(0,seen.length-30)}
   if(math)shuffle(list);else shuffle(list).sort((a,b)=>RANK[a.t]-RANK[b.t]);
-  return list.map(ready);
+  return [...meets.map(x=>LESSONS.he.meet[x]&&{...LESSONS.he.meet[x],id:x,lv:l}),...list].map(ready);
 }
 function ready(q){
   q={...q,tries:0,help:false,done:false,shown:false,wrong:[],put:[],val:'',tip:'',ink:[]};
-  const right=answerOf(q);
+  const right=answerOf(q),hint=R.grade==='he'&&LESSONS.he.hints[q.t];if(hint)[q.h,q.hh]=hint;
   if(q.t==='yn')q.opts=['yes','no'];else if(q.t==='scene')q.opts=shuffle([q.a,...q.o]).map(x=>x.join(' '));else if(q.t==='part')q.opts=[...new Set(q.parts)];
   else if(q.o)q.opts=shuffle([right,...q.o]);
   if(q.t==='tiles')q.bank=shuffle([...q.g,...q.x]);
   if(q.t==='order'){do q.bank=shuffle([...q.s]);while(q.bank.join()===q.s.join())}
   return q;
 }
-const answerOf=q=>q.t==='yn'?(q.a?'yes':'no'):q.t==='scene'?q.a.join(' '):q.t==='miss'?q.w.substr(q.i,q.n):q.t==='hear'||q.t==='pic'||q.t==='spell'?q.w:q.t==='dict'?q.s:q.t==='tiles'?q.w:q.t==='order'?q.s.join(' '):q.a;
-const opening=q=>q.t==='num'?'':q.t==='yn'?T.en.isit:q.t==='scene'?T.en.match:q.t==='order'?T.en.orderq:q.t==='aloud'?T.en.aloudq:q.t==='trace'?SAY.ask(q)+' '+(q.lv>2?T.en.freeq:T.en.traceq):q.t==='pic'||q.t==='gap'?T.en.which:SAY.ask(q);
-const spoken=q=>q.t==='num'?'':q.done?SAY.done(q):q.help||q.tries?SAY.aid(q)||q.h||'':SAY.ask(q);
+const answerOf=q=>q.t==='yn'?(q.a?'yes':'no'):q.t==='scene'?q.a.join(' '):q.t==='miss'?q.w.substr(q.i,q.n):q.t==='hear'||q.t==='pic'||q.t==='spell'?(q.t==='spell'?bare(q.w):q.w):q.t==='dict'?q.s:q.t==='tiles'?q.w:q.t==='order'?q.s.join(' '):q.a;
+const opening=q=>R.grade==='he'?openHe(q):q.t==='num'?'':q.t==='yn'?T.en.isit:q.t==='scene'?T.en.match:q.t==='order'?T.en.orderq:q.t==='aloud'?T.en.aloudq:q.t==='trace'?SAY.ask(q)+' '+(q.lv>2?T.en.freeq:T.en.traceq):q.t==='pic'||q.t==='gap'?T.en.which:SAY.ask(q);
+const askHe=q=>HTXT[{meet:q.word?'newl':'newm',first:'firstq',hear:'which1',name:'which1',miss:'missq',yn:'isit',scene:'match',pic:'which',gap:'which',order:'orderq',aloud:'aloudq',trace:(q.w||'').length<2?'tracel':'traceq',tiles:'tileq',spell:'spellq',quiz:'quizq'}[q.t]]||'';
+const openHe=q=>[askHe(q),SAY.ask(q)].filter(Boolean).join(' ');
+const aided=q=>q.hh||q.h||'', spoken=q=>q.t==='num'?'':q.done?SAY.done(q):q.help||q.tries?(R.grade==='he'?askHe(q)+' ':'')+(SAY.aid(q)||aided(q)):R.grade==='he'?openHe(q):SAY.ask(q);
 function sent(s,slot=''){                                                             // words in the lessons' word lists can be tapped to hear them
-  return s.split(' ').map(x=>{if(x.includes('___'))return x.replace('___',slot);const w=x.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g,'');return HEB[w]?`<span data-say="${w}">${x}</span>`:x}).join(' ');
+  return s.split(' ').map(x=>{if(x.includes('___'))return x.replace('___',slot);if(HE.test(x))return `<span data-say="${x.replace(/[^\u05b0-\u05ea]+/g,'')}">${x}</span>`;const w=x.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g,'');return HEB[w]?`<span data-say="${w}">${x}</span>`:x}).join(' ');
 }
 const boxes={};
 function boxOf(n){if(!boxes[n]){const d=document.createElement('div');d.innerHTML=`<svg viewBox="0 0 100 100" style="position:absolute;width:100px;height:100px;visibility:hidden"><g>${PIC[n]||''}</g></svg>`;document.body.append(d);const b=d.querySelector('g').getBBox();boxes[n]=[b.x,b.y,b.width||1,b.height||1];d.remove()}return boxes[n]}
@@ -728,8 +737,8 @@ function numHint(q){
   const [k,a,b]=q.h,d=(k==='times'&&a<=10&&b<=10)?`<div class="dots">${`<div>${'<i></i>'.repeat(a)}</div>`.repeat(b)}</div>`:'';return d+`<p>${t().mh[k](a,b)}</p>`;
 }
 function drawItem(q){
-  const h=t(),w=q.w,pic=w&&PIC[w];let b='',p='';
-  $('help').hidden=q.done||q.help||FREE.includes(q.t);$('say').hidden=!spoken(q);$('q').dataset.t=q.t;$('q').dataset.sum='';
+  const h=t(),heb=h===HTXT,note=k=>heb?`<p class="ask">${h[k]}</p>`:'',w=q.w,pic=PIC[q.pic||w],he=R.grade==='he',glyphs=he&&(q.t==='name'||q.t==='first'||(q.t==='hear'&&bare(w).length<3&&q.lv!==undefined&&q.o.every(x=>bare(x).length<3)&&bare(w).length===1+/[וי]/.test(bare(w).slice(1))));let b='',p='';
+  $('help').hidden=q.done||q.help||FREE.includes(q.t);$('say').hidden=!spoken(q)||(he&&mute());$('q').dataset.t=q.t;$('q').dataset.sum='';
   const grid=(c,o=q.opts,show=x=>x)=>`<div class="words ${c}">${o.map((x,i)=>`<button type="button" data-k="opt" data-v="${i}" ${q.wrong.includes(x)?'disabled':''}>${show(x)}</button>`).join('')}</div>`;
   const typed=v=>`<div class="typed ${q.t==='dict'?'sm':''}">${v}<u></u></div>`;
   const bank=()=>`<div class="bank">${q.bank.map((x,i)=>`<button type="button" data-k="put" data-v="${i}" ${q.put.includes(i)?'disabled':''}>${x}</button>`).join('')}</div><div class="duo"><button type="button" data-k="undo">${h.undo}</button><button type="button" class="big" data-k="build">${h.check}</button></div>`;
@@ -738,44 +747,50 @@ function drawItem(q){
     b=q.shown?'':`<h1>${q.praise}</h1>`;
     if(pic)b+=`<div class="bigpic">${draws(pic)}</div>`;
     if(q.t==='num')b+=numEq(q,q.a);
-    else if(w)b+=`<div class="said">${w}</div>`;
+    else if(w||q.t==='name')b+=`<div class="said">${w||q.a}</div>`;
     else if(q.t==='gap')b+=`<p class="sent">${sent(q.s,`<span class="slot ok">${q.a}</span>`)}</p>`;
     else if(q.t==='scene')b+=`<div style="width:min(46vw,190px);margin-inline:auto">${scene(answerOf(q))}</div><p class="sent">${sent(q.s)}</p>`;
-    else if(q.t==='yn')b+=`<p class="sent">${sent(q.s)}</p><div class="said">${q.a?'Yes':'No'}</div>`;
-    else if(q.t==='quiz')b+=`<p class="ask">${sent(q.q)}</p><p class="sent">${sent(q.a)}</p>`;
+    else if(q.t==='yn')b+=`<p class="sent">${sent(q.s)}</p><div class="said">${h.yesno[q.a?0:1]}</div>`;
+    else if(q.t==='quiz')b+=`<p class="ask t">${sent(q.q)}</p><p class="sent">${sent(q.a)}</p>`;
     else if(q.t!=='story')b+=`<p class="sent">${sent(SAY.done(q))}</p>`;
     p=`<div class="next"><button type="button" class="big" data-k="next">${h.next}</button></div>`;
   }else switch(q.t){
     case 'num':b=numEq(q,q.val);p=q.opts?`<div class="opts">${q.opts.map((o,i)=>`<button type="button" data-k="opt" data-v="${i}" ${q.wrong.includes(o)?'disabled':''}>${o}</button>`).join('')}</div>`:keysHtml();break;
-    case 'hear':b=spk();p=grid('');break;
-    case 'pic':b=`<div class="bigpic">${draws(pic)}</div>`;p=grid('');break;
-    case 'miss':b=(pic?`<div class="bigpic">${draws(pic)}</div>`:spk())+`<div class="eq" style="gap:.04em">${w.slice(0,q.i)}<span class="box">&nbsp;</span>${w.slice(q.i+q.n)}</div>`;p=grid('two');break;
+    case 'meet':b=`<p class="ask">${q.word?h.newl:h.newm}</p><div class="glyph">${q.l}</div>${q.word?`<div class="meet">${pic?draws(pic):''}<div class="said">${q.word}</div></div>`:''}${q.note?`<p class="ask">${heb?q.nh:q.note}</p>`:''}`;p=`<div class="next"><button type="button" class="big" data-k="met">${h.gotit}</button></div>`;break;
+    case 'name':b=`<p class="ask">${h.which1}</p>`+spk();p=grid('glyphs');break;
+    case 'first':b=`<p class="ask">${h.firstq}</p><div class="bigpic">${draws(pic)}</div>`;p=grid('glyphs');break;
+    case 'hear':b=(he?`<p class="ask">${h.which1}</p>`:'')+spk();p=grid(glyphs?'glyphs':'');break;
+    case 'pic':b=note('which')+`<div class="bigpic">${draws(pic)}</div>`;p=grid('');break;
+    case 'miss':b=note('missq')+(pic?`<div class="bigpic">${draws(pic)}</div>`:spk())+`<div class="eq" style="gap:.04em">${w.slice(0,q.i)}<span class="box">&nbsp;</span>${w.slice(q.i+q.n)}</div>`;p=grid(he?'glyphs':'two');break;
     case 'gap':b=`<p class="ask">${h.which}</p><p class="sent">${sent(q.s,'<span class="slot">&nbsp;</span>')}</p>`;p=grid(q.a.length>14?'long':'');break;
-    case 'yn':b=`<p class="ask">${h.isit}</p><p class="sent">${sent(q.s)}</p>`;p=grid('two',q.opts,x=>x==='yes'?'Yes':'No');break;
+    case 'yn':b=`<p class="ask">${h.isit}</p><p class="sent">${sent(q.s)}</p>`;p=grid('two',q.opts,x=>h.yesno[x==='yes'?0:1]);break;
     case 'scene':b=`<p class="ask">${h.match}</p><p class="sent">${sent(q.s)}</p>`;p=`<div class="pics">${q.opts.map((o,i)=>`<button type="button" data-k="opt" data-v="${i}" aria-label="${o}" ${q.wrong.includes(o)?'disabled':''}>${scene(o)}</button>`).join('')}</div>`;break;
     case 'part':b=`<div class="said">${w}</div><p class="ask">${q.q}</p>`;p=grid('');break;
-    case 'quiz':b=`<div class="pass">${sent(q.p)}</div><p class="ask">${q.q}</p>`;p=grid('long');break;
+    case 'quiz':b=note('quizq')+`<div class="pass">${sent(q.p)}</div><p class="ask t">${sent(q.q)}</p>`;p=grid('long');break;
     case 'fix':b=`<p class="ask">${q.q}</p>`;p=grid('long');break;
-    case 'tiles':b=(pic?`<div class="bigpic" style="width:96px">${draws(pic)}</div>`:'')+spk()+tray();p=bank();break;
+    case 'tiles':b=(q.help||q.tries?'':note('tileq'))+(pic?`<div class="bigpic" style="width:${heb&&(q.help||q.tries)?52:96}px">${draws(pic)}</div>`:'')+spk()+tray();p=bank();break;
     case 'order':b=`<p class="ask">${h.orderq}</p>`+tray();p=bank();break;
-    case 'spell':b=spk()+typed(q.val);p=letters(q);break;
+    case 'spell':b=note('spellq')+spk()+typed(q.val);p=letters(q);break;
     case 'dict':b=spk()+typed(q.val);p=letters(q);break;
-    case 'trace':b=(q.lv>2?`<p class="ask">${q.look?h.look:h.freeq}</p><div class="said">${w}</div>`:`<p class="ask">${h.traceq}</p>`)+(q.tip?`<p>${q.tip}</p>`:'')+'<canvas id="trace"></canvas>';p=`<div class="duo"><button type="button" data-k="wipe">${h.redo}</button><button type="button" class="big" data-k="traced">${q.look?h.wrote:h.check}</button></div>`;break;
+    case 'trace':b=(blind(q)?`<p class="ask">${q.look?h.look:h.freeq}</p><div class="said">${w}</div>`:`<p class="ask">${he&&w.length<2?h.tracel:h.traceq}</p>`)+(q.tip?`<p>${q.tip}</p>`:'')+'<canvas id="trace"></canvas>';p=`<div class="duo"><button type="button" data-k="wipe">${h.redo}</button><button type="button" class="big" data-k="traced">${q.look?h.wrote:h.check}</button></div>`;break;
     case 'aloud':b=`<p class="ask">${h.aloudq}</p><p class="sent">${sent(q.s)}</p>`;p=`<button type="button" class="big" style="width:100%" data-k="free">${h.readit}</button>`;break;
     case 'story':b=`<p class="ask">${q.q}</p><textarea id="tell" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="${h.tlt}"></textarea><div class="chk">${q.c.map((c,i)=>`<label><input type="checkbox" id="c${i}" ${q.put.includes(i)?'checked':''}>${c}</label>`).join('')}</div>`;p=`<button type="button" class="big" style="width:100%" data-k="free">${h.wrote}</button>`;break;
   }
-  if(!q.done&&(q.help||q.tries)&&!FREE.includes(q.t))b+=`<div class="hint">${q.tries?`<p>${tip(q.tip)}</p>`:''}${q.t==='num'?numHint(q):`<p style="direction:ltr">${q.h}</p>`}</div>`;
+  if(!q.done&&(q.help||q.tries)&&!FREE.includes(q.t))b+=`<div class="hint">${q.tries?`<p>${tip(q.tip)}</p>`:''}${q.t==='num'?numHint(q):`<p${heb?'':' style="direction:ltr"'}>${heb?q.hh:q.h}</p>${glyphs?cues(q):''}`}</div>`;
   if(q.done&&R.streak>1&&!q.tries&&!q.help&&q.praise!==h.row(R.streak))b+=`<div class="streak">${h.row(R.streak)}</div>`;
   $('q').innerHTML=b;$('pad').innerHTML=p;
   if(q.t==='trace'&&!q.done)tracing(q);
   if(q.t==='story'&&!q.done){const e=$('tell');e.value=q.val;e.oninput=()=>{q.val=e.value};q.c.forEach((_,i)=>{$('c'+i).onchange=x=>{q.put=x.target.checked?[...q.put,i]:q.put.filter(y=>y!==i)}})}
 }
+const blind=q=>q.lv>2&&R.grade!=='he';                                               // later English words are written from memory
+const cues=q=>{const c=q.opts.map(o=>{const m=LESSONS.he.meet[o]||LESSONS.he.meet[o.replace(/[\u05b0-\u05bb]/g,'').slice(0,3).replace(/[וי]$/,'')];return m?.pic?`<div>${m.l}${draws(PIC[m.pic])}</div>`:''});return q.t!=='first'&&c.every(Boolean)&&new Set(c).size===c.length?`<div class="cues">${c.join('')}</div>`:''};   // the picture that goes with each letter
 function numEq(q,v){
   const s=q.s.includes('?')?q.s:q.s+' = ?';return `<div class="eq long">${s.split(' ').map(x=>x==='?'?`<span class="box ${q.done?'ok':''}" style="padding-inline:.2em">${v===''?'&nbsp;':v}</span>`:`<span>${x}</span>`).join('')}</div>`;
 }
 const keysHtml=()=>`<div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="num" data-v="${n}">${n}</button>`).join('')}<button data-k="del" aria-label="${t().erase}">${BACK}</button><button data-k="num" data-v="0">0</button><button class="go" data-k="check" aria-label="${t().check}">${TICK}</button></div>`;
 function letters(q){
   const c=q.caps,key=l=>`<button type="button" data-k="key" data-v="${c?l.toUpperCase():l}">${c?l.toUpperCase():l}</button>`,row=l=>[...l].map(key).join(''),d=q.t==='dict',go=`<button type="button" class="go w" data-k="typed" aria-label="${t().check}">${TICK}</button>`;
+  if(R.grade==='he')return `<div class="kb">${['אבגדהוזחט','יכלמנסעפצ','קרשתםןךףץ'].map(x=>`<div>${row(x)}</div>`).join('')}<div><button type="button" class="w" data-k="rub" aria-label="${t().erase}">${BACK}</button>${go.replace('go w','go sp')}</div></div>`;
   return `<div class="kb"><div>${row('qwertyuiop')}</div><div>${row('asdfghjkl')}</div><div>${d?`<button type="button" class="w" data-k="caps" aria-label="${t().shift}" aria-pressed="${!!c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"><path d="M12 4l8 9h-4v7H8v-7H4z"/></svg></button>`:''}${row('zxcvbnm')}<button type="button" class="w" data-k="rub" aria-label="${t().erase}">${BACK}</button></div>${d?`<div>${[',',"'"].map(key).join('')}<button type="button" class="sp" data-k="key" data-v=" ">${t().space}</button>${['.','?','!'].map(key).join('')}${go}</div>`:`<div>${/'/.test(q.w)?key("'"):''}${go.replace('go w','go sp')}</div>`}</div>`;
 }
 
@@ -788,8 +803,8 @@ function tracing(q){
   const model=(g,color)=>{g.font=`500 ${f}px Fredoka,"Arial Rounded MT Bold",Arial,sans-serif`;g.textAlign='center';g.fillStyle=color;g.fillText(q.w,W/2,base)};
   const stroke=(g,s)=>{g.lineWidth=pen;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(s[0]*W,s[1]*H);for(let i=2;i<s.length;i+=2)g.lineTo(s[i]*W,s[i+1]*H);if(s.length===2)g.lineTo(s[0]*W+.1,s[1]*H);g.stroke()};
   const paint=()=>{
-    x.clearRect(0,0,W,H);x.lineWidth=2;x.strokeStyle='#bcd6ee';for(const y of [base,base-f*.5]){x.setLineDash(y===base?[]:[8,8]);x.beginPath();x.moveTo(8,y);x.lineTo(W-8,y);x.stroke()}x.setLineDash([]);
-    if(q.lv<3||q.look)model(x,'#cfc5dd');x.strokeStyle='#e8386d';for(const s of q.ink)stroke(x,s);
+    x.clearRect(0,0,W,H);x.lineWidth=2;x.strokeStyle='#bcd6ee';for(const y of [base,base-f*(HE.test(q.w)?.62:.5)]){x.setLineDash(y===base?[]:[8,8]);x.beginPath();x.moveTo(8,y);x.lineTo(W-8,y);x.stroke()}x.setLineDash([]);
+    if(!blind(q)||q.look)model(x,'#cfc5dd');x.strokeStyle='#e8386d';for(const s of q.ink)stroke(x,s);
   };
   paint();document.fonts?.ready.then(()=>{if($('trace')===c)paint()});
   const at=e=>{const r=c.getBoundingClientRect();return [Math.round((e.clientX-r.left)/W*1e3)/1e3,Math.round((e.clientY-r.top)/H*1e3)/1e3]};let on=null;
@@ -811,11 +826,11 @@ function right(q){
   won(q,q.t==='num'?String(q.a):q.w||'');const clean=!q.tries&&!q.help,k=R.subj+R.grade;
   if(firstTime()){R.scored++;if(clean)R.first++;if(q.help&&!q.tries)R.helped=(R.helped||0)+1;else learn(k,q.lv,clean)}
   if(clean&&S.again[k])S.again[k]=S.again[k].filter(x=>x.id!==qid(q)||--x.n>0);
-  save();draw();if(S.sound)speak(S.lang==='he'&&q.t==='num'?q.praise:q.praiseEn+'\n'+(q.t==='num'?'':SAY.done(q)),undefined,q.t==='num'?S.lang:'en');
+  save();draw();if(S.sound)speak(q.cheer+'\n'+(q.t==='num'?'':SAY.done(q)));
 }
 function wrong(q,k,got,keep){
   q.tries++;beep(330,294);lost(q,k);const key=R.subj+R.grade;
-  if(typeof got==='string'&&(q.w||q.t==='gap')){const m=mixUp(q.w&&q.t!=='miss'?q.w:answerOf(q),got);if(m.length>1)S.mix[m]=(S.mix[m]||0)+1}
+  if(typeof got==='string'&&(q.w||q.t==='gap'||q.t==='name')){const m=mixUp(q.w&&!['miss','first','spell'].includes(q.t)?q.w:answerOf(q),got);if(m.length>1)S.mix[m]=(S.mix[m]||0)+1}
   if(q.tries===1){
     const a=S.again[key]=(S.again[key]||[]).filter(x=>x.id!==qid(q));a.unshift({id:qid(q),lv:q.lv,n:2,...(q.t==='num'?{q:{t:'num',s:q.s,a:q.a,h:q.h,...(q.o?{o:q.o}:{})}}:{})});a.length=Math.min(a.length,14);
     const j=R.i+3;if(j<R.list.length&&firstTime()&&!R.repeat.includes(j)&&!FREE.includes(R.list[j].t)){R.list[j]=ready(rawOf(q));R.repeat.push(j)}
@@ -823,20 +838,20 @@ function wrong(q,k,got,keep){
   if(q.t==='num')keepWork(q,q.s,got);
   if(q.tries>=(q.opts?.length===2?1:2)){q.done=q.shown=true;q.praise='';if(firstTime()){R.scored++;learn(key,q.lv,false)}}
   save();draw();
-  if(S.sound)speak(q.done?(q.t==='num'?'':SAY.done(q)||q.h):q.t==='num'?tip(k):tip(k,'en')+' '+q.h,undefined,q.t==='num'?S.lang:'en');
+  if(S.sound)speak(q.done?(q.t==='num'?'':SAY.done(q)||aided(q)):q.t==='num'?tip(k):tipSaid(k)+' '+aided(q));
 }
-const rawOf=q=>{const o={};for(const k of ['t','w','s','a','o','h','g','x','i','n','q','p','c','alt','parts','lv'])if(q[k]!==undefined)o[k]=q[k];return o};
+const rawOf=q=>{const o={};for(const k of ['t','w','s','a','o','h','g','x','i','n','q','p','c','alt','parts','lv','pic','say'])if(q[k]!==undefined)o[k]=q[k];return o};
 const lead=(a,b)=>{let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return i};
 const TIPOF={gap:'sense',yn:'slow',scene:'slow',quiz:'back',fix:'slow',part:'parts'};
 const ACT={
-  opt(q,v){const x=q.opts[v];if(x===answerOf(q))return right(q);q.wrong.push(x);wrong(q,q.t==='num'?'far':TIPOF[q.t]||wordTip(q.w,q.t==='miss'?q.w.slice(0,q.i)+x+q.w.slice(q.i+q.n):x),x)},
+  opt(q,v){const x=q.opts[v];if(x===answerOf(q))return right(q);q.wrong.push(x);wrong(q,q.t==='num'?'far':TIPOF[q.t]||(q.t==='name'||q.t==='first')&&(wordTip(q.a,x)==='look'?'look':q.t==='first'?'start':'far')||wordTip(q.w,q.t==='miss'?q.w.slice(0,q.i)+x+q.w.slice(q.i+q.n):x),x)},
   put(q,v){if(!q.put.includes(v))q.put.push(v);beep(440+q.put.length*40);draw()},
   pull(q,v){q.put.splice(v,1);draw()},
   undo(q){q.put.pop();draw()},
   build(q){
     if(!q.put.length)return;const got=q.put.map(i=>q.bank[i]),goals=q.t==='tiles'?[q.g]:[q.s,...(q.alt||[])];
     if(q.t==='tiles'?got.join('')===q.w:goals.some(g=>g.join(' ')===got.join(' ')))return right(q);
-    const keep=Math.max(...goals.map(g=>lead(g,got)));const extra=goals.some(g=>g.length===keep);if(!extra)q.put=q.put.slice(0,keep);wrong(q,extra?'extra':keep?'build':q.t==='order'?'first':'start',q.t==='tiles'?got.join(''):null);
+    const keep=Math.max(...goals.map(g=>lead(g,got)));const extra=goals.some(g=>g.length===keep);if(!extra)q.put=q.put.slice(0,keep);wrong(q,extra?'extra':keep?'build':q.t==='order'?(R.grade==='he'?'head':'first'):'start',q.t==='tiles'?got.join(''):null);
   },
   key(q,v,raw){if(q.val.length<(q.t==='dict'?70:16)){q.val+=raw;q.caps=false;draw()}},
   rub(q){q.val=q.val.slice(0,-1);draw()},
@@ -854,33 +869,35 @@ const ACT={
   },
   wipe(q){q.ink=[];q.look=false;q.tip='';draw()},
   traced(q){
-    if(!q.ink.length)return;if(q.lv>2){if(!q.look){q.look=true;return draw()}return free(q)}
-    const [cover,off]=trace();if((cover>=.62&&off<=.4)||q.again)return free(q);q.again=true;const k=off>.4?2:0;q.tip=TIPSTRACE[k+(S.lang==='he'?1:0)];draw();if(S.sound)speak(TIPSTRACE[k],undefined,'en');
+    if(!q.ink.length)return;if(blind(q)){if(!q.look){q.look=true;return draw()}return free(q)}
+    const [cover,off]=trace();if((cover>=.62&&off<=.4)||q.again)return free(q);q.again=true;const k=off>.4?2:0;q.tip=TIPSTRACE[k+(t()===HTXT?1:0)];draw();if(S.sound)speak(TIPSTRACE[k+(tongue()==='he'?1:0)]);
   },
   free(q){
     if(q.t==='story'){const x=q.val.trim();if(!x)return $('tell').focus();const d=new Date();S.tales=[{d:`${d.getDate()}.${d.getMonth()+1}`,q:q.q,x:x.slice(0,2000)},...S.tales].slice(0,20)}free(q);
   },
-  say(q){speak(spoken(q),undefined,'en')},
+  say(q){speak(R.grade==='he'&&!q.done&&SAY.ask(q)||spoken(q))},
+  met(q){S.met[q.id]=1;save();beep(523,659);next()},
   next(){next()},
 };
-const TIPSTRACE=['Good start! Now fill in all of the grey letters.','התחלה טובה! עכשיו ממלאים את כל האותיות האפורות.','Try again, and stay on the grey letters.','מנסים שוב, ונשארים על האותיות האפורות.'];
-function free(q){won(q,q.w||'');save();draw();if(S.sound)speak(q.praiseEn+'\n'+SAY.done(q),undefined,'en')}
+const TIPSTRACE=['Good start! Now fill in all of the grey letters.','הַתְחָלָה טוֹבָה! עַכְשָׁו מְמַלְּאִים אֶת כָּל הָאוֹתִיּוֹת הָאֲפֹרוֹת.','Try again, and stay on the grey letters.','מְנַסִּים שׁוּב, וְנִשְׁאָרִים עַל הָאוֹתִיּוֹת הָאֲפֹרוֹת.'];
+function free(q){won(q,q.w||'');save();draw();if(S.sound)speak(q.cheer+'\n'+SAY.done(q))}
 
 // ---------- screens ----------
 function voiceBox(){
-  const h=t(),l=REC[S.lang]?[]:voices(),no=mute();$('vt').textContent=h.vt;$('vp').textContent=no?h.vno:h.vp;$('vtry').textContent=h.vtry;$('vtry').hidden=no;$('vs').textContent='';
+  const h=t(),rec=REC[tongue()],l=rec?[]:voices(),no=mute();$('vt').textContent=h.vt;$('vp').textContent=no?h.vno:rec?h.vp:h.vpd;$('vtry').textContent=h.vtry;$('vtry').hidden=no;$('vs').textContent='';
   const e=$('voice');e.hidden=!l.length;e.ariaLabel=h.vt;e.replaceChildren(...l.map(v=>new Option(v.name,v.voiceURI)));if(l.length)e.value=voice().voiceURI;
 }
-const heard=()=>{if(view==='play')$('say').hidden=isSum()?mute():!spoken(R.list[R.i]);if(view==='adult')voiceBox()};
+const heard=()=>{if(view==='play'){if(R.grade==='he'&&R.list[R.i].t!=='trace')draw();$('say').hidden=isSum()?mute():!spoken(R.list[R.i])}if(view==='adult')voiceBox();if(view==='home')$('novoice').hidden=!(S.course==='he'&&mute())};
 TTS?.addEventListener?.('voiceschanged',heard);
-const levelNames=(b,g)=>b==='math'?(g===1?t().lv:t().lvn[g]):(window.LESSONS?.[g]?.levels||[]).map(l=>S.lang==='he'?l.nameHe:l.name);
+const levelNames=(b,g)=>b==='math'?(g===1?t().lv:t().lvn[g]):(window.LESSONS?.[g]?.levels||[]).map(l=>l.name);
+const cut=k=>k.endsWith('he')?[k.slice(0,-2),'he']:[k.slice(0,-1),+k.slice(-1)], keyName=k=>{const [b,g]=cut(k);return g==='he'?`Hebrew ${t().subj[b].toLowerCase()}`:`${t().subj[b]}, ${t().grade} ${g}`};
 const plain=x=>String(x).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 let topic='', mode='form';
 function show(v){
   if(v!=='play')quiet()
-  view=v;const h=t(),d=document.documentElement;d.lang=S.lang;d.dir=S.lang==='he'?'rtl':'ltr';
+  view=v;const h=t(),d=document.documentElement;d.lang='en';d.dir='ltr';
   for(const x of ['home','play','win','adult','who2'])$(x).hidden=x!==v;
-  $('title').textContent=h.title;$('lang').textContent=h.other;$('grown').textContent=h.grown;
+  $('title').textContent=h.title;$('grown').textContent=h.grown;
   $('quit').ariaLabel=h.close;$('say').ariaLabel=h.say;$('help').ariaLabel=h.help;
   if(v==='who2'){
     const m=me();$('form').hidden=mode!=='form';$('hi').hidden=mode!=='hi';$('join').hidden=mode!=='join';$('mix').hidden=mode!=='mix';$('jopen').hidden=!SYNC.on;for(const i of ['hi3','hic','hi4'])$(i).hidden=!SYNC.on;$('pick').hidden=mode!=='pick';
@@ -891,24 +908,25 @@ function show(v){
   }
   if(v==='home'){
     $('me').textContent=me()?.first||h.player;$('me').ariaLabel=`${h.player}: ${me()?.first||''}`;
+    const he=S.course==='he',g0=he?'he':S.grade;$('course').ariaLabel=h.learn;$('course').innerHTML=[['en','English'],['he','עברית']].map(([k,n])=>`<button type="button" lang="${k}" data-c="${k}" aria-pressed="${k===S.course}">${n}</button>`).join('');$('grades').hidden=he;$('novoice').textContent=h.vhe;$('novoice').hidden=!(he&&mute());
     $('grades').innerHTML=`<span>${h.grade}</span>`+[1,2,3,4].map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===S.grade}">${g}</button>`).join('');
-    $('cards').innerHTML=[['math',PIC.rocket],['read',PIC.rabbit],['write',PIC.fox]].map(([k,m])=>`<button type="button" data-s="${k}">${draws(m)}<span>${h.subj[k]}<small>${h.step(levelOf(k+S.grade)+1,levelsIn(k+S.grade))}</small></span></button>`).join('');
+    $('cards').innerHTML=[he?['abc',PIC.lion]:['math',PIC.rocket],['read',PIC.rabbit],['write',PIC.fox]].map(([k,m])=>`<button type="button" data-s="${k}">${draws(m)}<span>${h.subj[k]}<small>${h.step(levelOf(k+g0)+1,levelsIn(k+g0))}</small></span></button>`).join('');
 $('count').textContent=h.count(S.friends);$('friends').innerHTML=ART.slice(0,S.friends>13?ART.length:16).map((_,i)=>i<S.friends?`<button type="button" data-f="${i}" aria-label="${h.count(1).split('.')[0]}">${art(i)}</button>`:`<div class="off">${art(i)}</div>`).join('')}
-  $('game').dir=d.dir;if(v!=='play'&&v!=='win')window.FUN?.stop();
+  $('game').classList.toggle('heb',R?.grade==='he');$('win').dir=$('q').dir=h===HTXT?'rtl':'ltr';if(v!=='play'&&v!=='win')window.FUN?.stop();
   if(v==='play'){draw();paper()}
   if(v==='win'){const n=R?.fresh;$('wt').textContent=n?h.winT:h.allT;$('wp').textContent=R?.top?h.top(R.grade+1):n?h.winP:h.allP;$('who').innerHTML=art(n?S.friends-1:S.rounds%ART.length);$('more').textContent=h.again;$('stop').textContent=h.stop}
   if(v==='adult'){
     for(const k of ['at','back','lt','lp','pt','pp','ft','gt','ht','wkt','wkp','tlt'])$(k).textContent=h[k];
     const m0=me();$('pn').textContent=m0?`${m0.first} ${m0.last}`:h.player;$('pu').textContent=m0?.user||'';$('pc').hidden=!SYNC.on||!m0?.code;$('pc').textContent=nice(m0?.code);$('ps').textContent=SYNC.on?h.sync[state]:'';if(SYNC.on)sync();$('prem').textContent=h.remove;delete $('prem').dataset.sure;
-    const k=topic||S.subj+S.grade,g=+k.slice(-1),b=k.slice(0,-1),names=levelNames(b,g),all=['math','read','write'].flatMap(x=>[1,2,3,4].map(y=>x+y));
-    $('topic').innerHTML=all.map(x=>`<option value="${x}" ${x===k?'selected':''}>${h.subj[x.slice(0,-1)]}, ${h.grade} ${x.slice(-1)}</option>`).join('');$('topic').ariaLabel=h.topic;
+    const heb=S.course==='he',k=topic||(heb?(S.subj==='math'?'abc':S.subj)+'he':(S.subj==='abc'?'read':S.subj)+S.grade),[b,g]=cut(k),names=levelNames(b,g),en=['math','read','write'].flatMap(x=>[1,2,3,4].map(y=>x+y)),hk=['abche','readhe','writehe'],all=heb?[...hk,...en]:[...en,...hk];
+    $('topic').innerHTML=all.map(x=>`<option value="${x}" ${x===k?'selected':''}>${keyName(x)}</option>`).join('');$('topic').ariaLabel=h.topic;
     $('level').innerHTML=names.map((n,i)=>`<option value="${i}" ${i===levelOf(k)?'selected':''}>${i+1}. ${n}</option>`).join('');$('level').ariaLabel=h.lt;
     $('bars').innerHTML=names.map((n,i)=>{const s=k==='math1'&&S.stats[i],x=s?s[0]/s[1]:share(k,i),p=x===null?0:Math.round(100*x);return `<div class="row"><div><span>${n}</span><span>${x===null?h.new:p+'%'}</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('');
     const m=Object.keys(S.miss).map(unid);$('facts').innerHTML=m.length?m.map(q=>`<span>${q.a} ${q.op==='+'?'+':'−'} ${q.hide==='b'?'? = '+total(q):q.b}</span>`).join(''):`<p>${h.none}</p>`;
-    const rec=Object.keys(S.rec).filter(x=>S.rec[x].length>3).map(x=>{const [a,l]=x.split('-');return [share(a,l),`${h.subj[a.slice(0,-1)]}, ${h.grade} ${a.slice(-1)}: ${levelNames(a.slice(0,-1),+a.slice(-1))[l]}`]}).sort((a,b)=>b[0]-a[0]),li=(a,no)=>(a.length?a:[no]).map(x=>`<li>${x}</li>`).join('');
+    const rec=Object.keys(S.rec).filter(x=>S.rec[x].length>3).map(x=>{const [a,l]=x.split('-');return [share(a,l),`${keyName(a)}: ${levelNames(...cut(a))[l]}`]}).sort((a,b)=>b[0]-a[0]),li=(a,no)=>(a.length?a:[no]).map(x=>`<li>${x}</li>`).join('');
     $('good').innerHTML=li(rec.filter(x=>x[0]>=.8).slice(0,4).map(x=>x[1]),h.nogood);
     const mix=Object.entries(S.mix).filter(x=>x[1]>=1.5&&!/^\||\|$/.test(x[0])).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>`${h.mixl} <bdi>${plain(x[0].replace('|',' / '))}</bdi>`);
-    $('hard').innerHTML=li([...rec.filter(x=>x[0]<.65).reverse().slice(0,3).map(x=>x[1]),...Object.entries(S.err).filter(x=>x[1]>=1.5).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>TIPS[x[0]]?.[S.lang==='he'?3:2]).filter(Boolean),...mix],h.nohard);
+    $('hard').innerHTML=li([...rec.filter(x=>x[0]<.65).reverse().slice(0,3).map(x=>x[1]),...Object.entries(S.err).filter(x=>x[1]>=1.5).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>TIPS[x[0]]?.[2]).filter(Boolean),...mix],h.nohard);
     $('works').hidden=!S.work.length;$('work').innerHTML=S.work.map(w=>{let X=1,Y=1;for(const s of w.ink)s.p.forEach((n,i)=>{if(i%2)Y=Math.max(Y,n);else X=Math.max(X,n)});return `<figure><svg viewBox="-10 -10 ${X+20} ${Y+20}" fill="none" stroke-linecap="round" stroke-linejoin="round">${w.ink.map(s=>`<polyline points="${s.p.join(' ')}" stroke="${s.c===3?'#fff':INK[s.c]||D}" stroke-width="${s.c===3?34:5}"/>`).join('')}</svg><figcaption>${plain(w.q)} → ${plain(w.v)} (${plain(w.d)})</figcaption></figure>`}).join('');
     $('tales').hidden=!S.tales.length;$('tale').replaceChildren(...S.tales.map(x=>{const e=document.createElement('div');e.className='tale';e.textContent=`${x.d}  ${x.q}\n\n${x.x}`;return e}));
     $('funb').textContent=S.fun?h.funOn:h.funOff;
@@ -922,6 +940,7 @@ $('grades').onclick=e=>{const b=e.target.closest('[data-g]');if(b){S.grade=+b.da
 $('friends').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const n=+b.dataset.f;beep(392+n*22,523+n*22);b.animate?.([{transform:'none'},{transform:'translateY(-26px) rotate(-14deg)'},{transform:'translateY(0) rotate(12deg)'},{transform:n%2?'rotate(360deg)':'scale(1.25)'},{transform:'none'}],{duration:700,easing:'ease-in-out'})};
 $('more').onclick=()=>{if(!held())start()};
 $('quit').onclick=$('stop').onclick=$('back').onclick=()=>show('home');
+const testLine=()=>tongue()==='he'?HTXT.test:t().vsay;
 const nice=c=>c?c.slice(0,4)+'-'+c.slice(4):'';
 const who=m=>{mode=m;show('who2')};
 $('me').onclick=()=>who('pick');$('padd').onclick=()=>{$('first').value=$('last').value='';who('form');$('first').focus()};
@@ -961,14 +980,14 @@ $('prem').onclick=e=>{
 $('grown').onclick=()=>{topic='';show('adult')};
 $('topic').onchange=e=>{topic=e.target.value;show('adult')};
 $('funb').onclick=()=>{S.fun=!S.fun;save();show('adult')};
-$('lang').onclick=()=>{S.lang=S.lang==='he'?'en':'he';save();show('home');preload()};
+$('course').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(!c||c===S.course)return;S.course=c;R=null;save();beep(523,659);show('home');preload()};
 $('say').onclick=()=>isSum()?speak(readQ(R.list[R.i])):ACT.say(R.list[R.i]);
-$('help').onclick=()=>{const q=R.list[R.i];q.help=true;draw();if(!S.sound)return;if(isSum())speak(words(hintText(q)));else if(q.t!=='num')speak(q.h+'\n'+SAY.aid(q),undefined,'en')};
-$('vtry').onclick=()=>speak(t().vsay,(k,e)=>{$('vs').textContent=t().vst[k]+(e?` (${e?.name||e})`:'')});
-$('voice').onchange=e=>{S.voice[S.lang]=e.target.value;save();speak(t().vsay)};
+$('help').onclick=()=>{const q=R.list[R.i];q.help=true;draw();if(!S.sound)return;if(isSum())speak(words(hintText(q)));else if(q.t!=='num')speak(aided(q)+'\n'+SAY.aid(q))};
+$('vtry').onclick=()=>speak(testLine(),(k,e)=>{$('vs').textContent=t().vst[k]+(e?` (${e?.name||e})`:'')});
+$('voice').onchange=e=>{S.voice[tongue()]=e.target.value;save();speak(testLine())};
 $('level').onchange=e=>{setLevel($('topic').value,+e.target.value);save()};
 $('sound').onclick=()=>{S.sound=!S.sound;save();show('adult')};
-$('reset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent=t().sure;return}S={...fresh(),...keep(),grade:S.grade};R=null;save();show('adult')};
+$('reset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent=t().sure;return}S={...fresh(),...keep(),grade:S.grade,course:S.course};R=null;save();show('adult')};
 $('pad').onclick=e=>{
   const b=e.target.closest('[data-k]');if(!b||b.disabled)return;
   if(held())return;
@@ -980,7 +999,7 @@ $('pad').onclick=e=>{
 const drag=e=>{const s=e.target.closest?.('#line')||(drag.on&&$('line'));if(!s)return;const r=s.getBoundingClientRect(),m=+s.dataset.m,q=R.list[R.i];const v=Math.max(0,Math.min(m,Math.round(((e.clientX-r.left)/r.width*360-16)/(328/m))));if(v!==+q.val){q.val=v;draw()}};
 $('q').addEventListener('click',e=>{
   if(isSum())return;const q=R.list[R.i],w=e.target.closest('[data-say]'),b=e.target.closest('[data-k]');
-  if(w)speak(w.dataset.say+'.',undefined,'en');else if(b)ACT[b.dataset.k]?.(q,+b.dataset.v,b.dataset.v);
+  if(w)speak(w.dataset.say+'.');else if(b)ACT[b.dataset.k]?.(q,+b.dataset.v,b.dataset.v);
 });
 $('q').addEventListener('pointerdown',e=>{if(e.target.closest('#line')){drag.on=true;drag(e)}});
 addEventListener('pointermove',e=>{if(drag.on)drag(e)});
@@ -988,7 +1007,7 @@ for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>{drag.on=fal
 addEventListener('keydown',e=>{
   if(view!=='play'||e.metaKey||e.ctrlKey||e.altKey)return;const q=R.list[R.i];if(q.done||held()||e.target.matches?.('textarea,input'))return;
   if(q.t==='spell'||q.t==='dict'){
-    if(e.key==='Backspace')ACT.rub(q);else if(e.key==='Enter')ACT.typed(q);else if(q.t==='dict'?/^[A-Za-z ',.?!]$/.test(e.key):/^[a-z']$/i.test(e.key))ACT.key(q,0,q.t==='dict'?e.key:e.key.toLowerCase());else return;e.preventDefault();return}
+    if(e.key==='Backspace')ACT.rub(q);else if(e.key==='Enter')ACT.typed(q);else if(q.t==='dict'?/^[A-Za-z ',.?!]$/.test(e.key):(R.grade==='he'?/^[א-ת]$/:/^[a-z']$/i).test(e.key))ACT.key(q,0,q.t==='dict'?e.key:e.key.toLowerCase());else return;e.preventDefault();return}
   if(q.input!=='type'&&!(q.t==='num'&&!q.opts))return;
   const k=/^\d$/.test(e.key)?`[data-k=num][data-v="${e.key}"]`:e.key==='Backspace'?'[data-k=del]':e.key==='Enter'?'[data-k=check]':'';if(k){e.preventDefault();$('pad').querySelector(k)?.click()}
 });

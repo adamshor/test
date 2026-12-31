@@ -2,8 +2,8 @@
 
 ## To do
 
-- Natural recorded voice for Hebrew. It still uses the device's own voice.
-- Reading and writing in Hebrew.
+- Natural recorded voice for the Hebrew lessons. They still use the device's own voice.
+- Hebrew handwriting letters (ktav). The Hebrew lessons teach print letters.
 
 ## Ideas to decide on
 
@@ -13,6 +13,7 @@
 
 ## To check on a real device
 
+- Is the device's Hebrew voice clear, and does it say single letters and syllables correctly?
 - Is the recorded English voice loud and clear on the tablet?
 - Are close words such as pen, pan and pin easy to tell apart?
 - Is tracing with a finger comfortable, and is it marked fairly?
@@ -20,6 +21,7 @@
 
 ## Done
 
+- Hebrew version, not on the live site yet: a switch on the main screen between English and Hebrew. Letters, reading and writing in 10 steps, every word with its vowel marks, instructions written and spoken in Hebrew.
 - Version 3, players: a first and last name make a username, each player has separate progress, and a secret code brings the same player to every device.
 - Version 2, Learning Meadow: reading and writing for grades 1 to 4, math for grades 2 to 4, celebrations, spoken tips by kind of mistake, practice that follows weak points.
 - Natural recorded voice for English in all four grades, the same on every device.

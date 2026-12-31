@@ -32,3 +32,7 @@ Writing
 Rules for all text: American spelling; straight quotes; characters A-Z a-z 0-9 space and `. , ? ! ' " : ; -` only (`___` in `gap`). `w` is lower case, one word, no names. Avoid words with two pronunciations (read, live, wind, tear, lead, close, bow, wound). Nothing scary, no brands, no religion, no food or family assumptions that leave a child out. `he` gives a short Hebrew meaning, without vowel points, for every `w` and every `gap` answer that has a clear one, plus harder words used in sentences and passages.
 
 Picture list: see `PICS` in `check.js`.
+
+## Hebrew lessons
+
+`lessons/he.js` is generated. Edit the words and sentences in `lesson-src/he-data.js`, then run `node lesson-src/build-he.js`. It writes every question, and stops if a word uses a letter or vowel mark before the step that teaches it, or if a wrong answer sounds the same as the right one. All Hebrew text carries vowel marks, except what the child types. The instructions are in `HTXT` in `index.html`, and the same line is shown and spoken. Extra pictures are in `lessons/pics-he.js`.
