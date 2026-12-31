@@ -2,7 +2,7 @@
 
 ## To do
 
-- Put the recorded Hebrew voice live. It is on the working branch. Check Google's terms on under-18s again before publishing the game for children.
+- Check Google's terms on under-18s again before publishing the game for children: the Hebrew voice is made with Gemini.
 - Hebrew handwriting letters (ktav). The Hebrew lessons teach print letters.
 
 ## Ideas to decide on
@@ -21,6 +21,7 @@
 
 ## Done
 
+- Natural recorded voice for the Hebrew lessons, the same on every device.
 - Hebrew version: a switch on the main screen between English and Hebrew. Letters, reading and writing in 10 steps, every word with its vowel marks, instructions written and spoken in Hebrew.
 - Version 3, players: a first and last name make a username, each player has separate progress, and a secret code brings the same player to every device.
 - Version 2, Learning Meadow: reading and writing for grades 1 to 4, math for grades 2 to 4, celebrations, spoken tips by kind of mistake, practice that follows weak points.
