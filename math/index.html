@@ -908,7 +908,7 @@ function show(v){
   }
   if(v==='home'){
     $('me').textContent=me()?.first||h.player;$('me').ariaLabel=`${h.player}: ${me()?.first||''}`;
-    const he=S.course==='he',g0=he?'he':S.grade;$('course').ariaLabel=h.learn;$('course').innerHTML=[['en','English'],['he','עברית']].map(([k,n])=>`<button type="button" lang="${k}" data-c="${k}" aria-pressed="${k===S.course}">${n}</button>`).join('');$('grades').hidden=he;$('novoice').textContent=h.vhe;$('novoice').hidden=!(he&&mute());
+    const he=S.course==='he',g0=he?'he':S.grade;$('course').ariaLabel=h.learn;$('course').innerHTML=[['en','English'],['he','עִבְרִית']].map(([k,n])=>`<button type="button" lang="${k}" data-c="${k}" aria-pressed="${k===S.course}">${n}</button>`).join('');$('grades').hidden=he;$('novoice').textContent=h.vhe;$('novoice').hidden=!(he&&mute());
     $('grades').innerHTML=`<span>${h.grade}</span>`+[1,2,3,4].map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===S.grade}">${g}</button>`).join('');
     $('cards').innerHTML=[he?['abc',PIC.lion]:['math',PIC.rocket],['read',PIC.rabbit],['write',PIC.fox]].map(([k,m])=>`<button type="button" data-s="${k}">${draws(m)}<span>${h.subj[k]}<small>${h.step(levelOf(k+g0)+1,levelsIn(k+g0))}</small></span></button>`).join('');
 $('count').textContent=h.count(S.friends);$('friends').innerHTML=ART.slice(0,S.friends>13?ART.length:16).map((_,i)=>i<S.friends?`<button type="button" data-f="${i}" aria-label="${h.count(1).split('.')[0]}">${art(i)}</button>`:`<div class="off">${art(i)}</div>`).join('')}
