@@ -5,6 +5,9 @@
 - Check Google's terms on under-18s again before publishing the game for children: the Hebrew voice is made with Gemini.
 - Hebrew handwriting letters (ktav). The Hebrew lessons teach print letters.
 
+- Before publishing the game for children, ask a parent to agree to the usage counts (usernames, log-in days, rounds). They contain a first name.
+- Creator page: turn on sign-in and publish the new database rules (`sync-rules/SETUP.md`).
+
 ## Ideas to decide on
 
 - Connect the app to an AI model (Gemini was suggested) so tips respond to how she thinks, it can look at the writing paper, and a parent can ask about her results. Needs a small private server, because a key placed in a public web page can be copied and run up charges. Also needs a check of the provider's terms on children's data, a parent's consent step, and a spending limit.
@@ -21,6 +24,7 @@
 
 ## Done
 
+- Creator page (`admin.html`): how many players, who logs in, when, and how much they play.
 - Natural recorded voice for the Hebrew lessons, the same on every device.
 - Hebrew version: a switch on the main screen between English and Hebrew. Letters, reading and writing in 10 steps, every word with its vowel marks, instructions written and spoken in Hebrew.
 - Version 3, players: a first and last name make a username, each player has separate progress, and a secret code brings the same player to every device.

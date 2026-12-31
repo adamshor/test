@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Learning Meadow: creator page</title>
+<style>
+:root{color-scheme:light dark;--page:#f9f9f9;--card:#fff;--ink:#191919;--soft:#666;--line:#e7e7e7;--base:#c2c2c2;--ring:rgba(11,11,11,.1);--bar:#257de0;--btn:#2370cd;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--page:#0b0b0b;--card:#191919;--ink:#efefef;--soft:#9c9c9c;--line:#303030;--base:#474747;--ring:rgba(255,255,255,.1);--bar:#338ced;--bad:#ff9a92}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:auto;padding:20px 16px 48px;display:grid;gap:16px}
+header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+h1{font-size:22px;margin:0;flex:1 1 200px}h2{font-size:16px;margin:0 0 2px}p{margin:0}
+.soft{color:var(--soft);font-size:14px}
+.card{background:var(--card);border:1px solid var(--ring);border-radius:12px;padding:16px}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--base);border-radius:8px;padding:9px 12px;min-height:44px}
+button{cursor:pointer}button.main{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:600}
+:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+form{display:grid;gap:12px;max-width:380px;width:100%;margin:6vh auto 0}label{display:grid;gap:4px;font-size:14px}
+textarea{width:100%;height:220px;font:12px/1.4 ui-monospace,monospace;margin:10px 0}
+.err{color:var(--bad)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tiles b{display:block;font-size:34px;line-height:1.2;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+svg{display:block;width:100%;height:190px;margin-top:10px;overflow:visible}svg text{fill:var(--soft);font-size:12px;font-variant-numeric:tabular-nums}
+svg .b{fill:var(--bar)}svg g:hover .b,svg g:focus .b{opacity:.75}svg g{outline:none}svg g:focus-visible .hit{stroke:var(--bar);stroke-width:2}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--page);border-radius:8px;padding:6px 10px;font-size:13px;z-index:2;max-width:220px}#tip b{font-size:15px}
+.wrap{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--soft);font-weight:500}.n{text-align:right}
+details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--soft);padding:6px 0}details .wrap{max-height:240px;overflow:auto}
+.subj{display:grid;grid-template-columns:minmax(90px,150px) 1fr 44px;gap:10px;align-items:center;font-size:14px;margin-top:10px}.subj i{display:block;height:14px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.log .wrap{max-height:330px;overflow:auto}.log th{position:sticky;top:0;background:var(--card)}
+@media(max-width:600px){h1{flex-basis:100%}.tiles>:first-child{grid-column:1/-1}table{font-size:13px}th,td{padding-right:7px;white-space:normal}th:last-child,td:last-child{padding-right:0}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Learning Meadow: creator page</h1>
+<select id="range" aria-label="Time range" hidden><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
+<button id="again" hidden>Refresh</button><button id="out" hidden>Sign out</button></header>
+<p id="note" class="soft" role="status" hidden></p>
+<form id="login" class="card" hidden><h2>Sign in</h2><p class="soft">This page is only for the maker of the game.</p>
+<label>Email<input id="email" type="email" autocomplete="username" required></label>
+<label>Password<input id="pass" type="password" autocomplete="current-password" required></label>
+<button class="main" id="go">Sign in</button><p id="err" class="err" role="alert"></p></form>
+<section id="setup" class="card" hidden><h2>One step left</h2>
+<p>You are signed in, but the database does not yet know that this account may see the numbers. If this is your account, press Copy. Then open Firestore Database in the Firebase console, go to the Rules tab, replace everything there with what you copied, and press Publish. It can take a few minutes to work.</p>
+<textarea id="rules" readonly aria-label="Database rules"></textarea><button class="main" id="copy">Copy</button> <button id="retry">Try again</button></section>
+<div id="board" hidden style="display:grid;gap:16px"></div>
+</main>
+<div id="tip" hidden></div>
+<script src="sync-config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id), cfg=window.SYNC_CONFIG||{}, KEEP='learning-meadow-creator', demo=new URLSearchParams(location.search).has('demo');
+const key=`key=${encodeURIComponent(cfg.apiKey)}`, docs=`${cfg.host||'https://firestore.googleapis.com'}/v1/projects/${cfg.projectId}/databases/(default)/documents`;
+let who=null, data=null;                                                               // who: {id,refresh,uid}. The sign-in lasts until this tab closes
+try{who=JSON.parse(sessionStorage.getItem(KEEP))}catch{}
+const keep=x=>{who=x;try{x?sessionStorage.setItem(KEEP,JSON.stringify(x)):sessionStorage.removeItem(KEEP)}catch{}};
+
+// ---------- signing in ----------
+async function signIn(email,password){
+  const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?${key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password,returnSecureToken:true})}), d=await r.json();
+  if(!r.ok)throw d.error?.message||'';keep({id:d.idToken,refresh:d.refreshToken,uid:d.localId});
+}
+async function renew(){
+  const r=await fetch(`https://securetoken.googleapis.com/v1/token?${key}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'refresh_token',refresh_token:who.refresh})});
+  if(!r.ok)throw 401;const d=await r.json();keep({id:d.id_token,refresh:d.refresh_token,uid:d.user_id});
+}
+const WHY=[[/INVALID|NOT_FOUND$|MISSING/,'The email or password is not right.'],[/DISABLED|NOT_ALLOWED|CONFIGURATION/,'Sign-in is not set up yet in the Firebase console.'],[/TOO_MANY/,'Too many tries. Wait a few minutes and try again.']];
+const why=m=>/CONFIGURATION/.test(m)?WHY[1][1]:WHY.find(x=>x[0].test(m))?.[1]||'Could not sign in. Check the internet and try again.';
+
+// ---------- loading ----------
+async function list(path,mask){
+  const all=[];let page='',tried=false;
+  for(;;){
+    const r=await fetch(`${docs}/${path}?pageSize=300${mask}${page&&'&pageToken='+encodeURIComponent(page)}`,{cache:'no-store',headers:{Authorization:`Bearer ${who.id}`}});
+    if(r.status===401&&!tried){tried=true;await renew();continue}if(!r.ok)throw r.status;
+    const d=await r.json();all.push(...d.documents||[]);if(!(page=d.nextPageToken||''))return all;
+  }
+}
+const plain=v=>'mapValue' in v?Object.fromEntries(Object.entries(v.mapValue.fields||{}).map(([k,x])=>[k,plain(x)])):'integerValue' in v?+v.integerValue:Object.values(v)[0];
+async function load(){                                                                 // one entry a player: {name,made,seen,v,r,d,k}
+  const players=await list('players','&mask.fieldPaths=__name__'), usage=await list('usage',''), by={}, id=x=>x.name.split('/').pop();
+  for(const x of players)by[id(x)]={name:'',made:new Date(x.createTime),seen:null,v:0,r:0,d:{},k:{}};
+  for(const x of usage){const f=plain({mapValue:x}),p=by[id(x)]=by[id(x)]||{made:new Date(x.createTime)};Object.assign(p,{name:f.u,seen:new Date(f.t),v:f.v||0,r:f.r||0,d:f.d||{},k:f.k||{}})}
+  return Object.values(by);
+}
+const dkey=d=>`d${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`, ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
+function sample(){
+  let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647, names=['bluefox12','redkite40','sunny77','tigerm23','lionel58','דובי31','panda64','robin19'], subj=['math1','math2','read1','read2','write1','abche','readhe'];
+  return names.map((name,i)=>{const from=[80,61,44,26,19,12,5,2][i],p={name:i===2?'':name,made:ago(from),seen:null,v:0,r:0,d:{},k:{}};if(i===2)return p;
+    for(let n=Math.min(from,45);n>=0;n--)if(rnd()<.45){const v=1+(rnd()<.3),r=Math.floor(rnd()*5);p.d[dkey(ago(n))]={v,r};p.v+=v;p.r+=r;p.seen=ago(n);for(let j=0;j<r;j++){const k=subj[Math.floor(rnd()*7)];p.k[k]=(p.k[k]||0)+1}}return p});
+}
+
+// ---------- showing. Usernames come from outside, so they are only ever set as text ----------
+const el=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids);return e};
+const svg=(tag,a,...kids)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in a)e.setAttribute(k,a[k]);e.append(...kids);return e};
+const say=(d,o={day:'numeric',month:'short',year:d.getFullYear()===new Date().getFullYear()?undefined:'numeric'})=>d.toLocaleDateString('en-GB',o), time=d=>d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const when=d=>{if(!d)return '–';const k=dkey(d);return k===dkey(new Date())?`Today ${time(d)}`:k===dkey(ago(1))?`Yesterday ${time(d)}`:`${say(d)} ${time(d)}`};
+const named=p=>p.name?el('bdi','',p.name):el('span','soft','Not seen yet');
+const SUBJ={math:'Math',read:'Reading',write:'Writing',abc:'Letters'};
+const subject=k=>{const m=k.match(/^(math|read|write|abc)(he)?(\d?)$/);return m?`${m[2]?'Hebrew '+SUBJ[m[1]].toLowerCase():SUBJ[m[1]]}${m[3]?', grade '+m[3]:''}`:k};
+function table(head,rows){                                                             // a heading that starts with # is a number column
+  const num=head.map(h=>h[0]==='#');
+  return el('div','wrap',el('table','',el('thead','',el('tr','',...head.map((h,i)=>el('th',num[i]?'n':'',h.replace('#',''))))),el('tbody','',...rows.map(r=>el('tr','',...r.map((c,i)=>el('td',num[i]?'n':'',c instanceof Node?c:String(c))))))));
+}
+function tip(e,n,label){const t=$('tip');t.replaceChildren(el('b','',String(n)),` ${label}`);t.hidden=false;const b=e.currentTarget.getBoundingClientRect(),w=t.offsetWidth;t.style.left=Math.max(8,Math.min(innerWidth-w-8,b.x+b.width/2-w/2))+'px';t.style.top=Math.max(8,b.y-t.offsetHeight-6)+'px'}
+function columns(title,sub,days,vals,unit){
+  const W=Math.max(280,Math.min(520,innerWidth-66)),H=190,L=30,B=24,T=8,top=Math.max(...vals,1),step=[1,2,5,10,20,50,100,200,500,1000,2000,5000].find(x=>top/x<=4)||Math.ceil(top/4),max=Math.ceil(top/step)*step,w=(W-L)/days.length,y=v=>T+(H-B-T)*(1-v/max);
+  const s=svg('svg',{viewBox:`0 0 ${W} ${H}`,role:'group','aria-label':title});
+  for(let v=0;v<=max;v+=step)s.append(svg('line',{x1:L,x2:W,y1:y(v),y2:y(v),stroke:v?'var(--line)':'var(--base)'}),svg('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},String(v)));
+  const every=Math.ceil(days.length/(W<400?4:5)),last=days.length-1;
+  days.forEach((d,i)=>{
+    const v=vals[i],bw=Math.min(24,Math.max(1.5,w-2)),x=L+i*w+(w-bw)/2,h=y(0)-y(v),r=Math.min(4,bw/2,h),g=svg('g',{tabindex:v?0:-1,role:'img','aria-label':`${say(d)}: ${v} ${unit}`},svg('rect',{class:'hit',x:L+i*w,y:T,width:w,height:H-B-T,fill:'transparent'}));
+    if(v)g.append(svg('path',{class:'b',d:`M${x} ${y(0)}v${-(h-r)}q0 ${-r} ${r} ${-r}h${bw-2*r}q${r} 0 ${r} ${r}v${h-r}z`}));
+    g.onpointerenter=g.onfocus=e=>tip(e,v,`${unit}, ${say(d)}`);g.onpointerleave=g.onblur=()=>$('tip').hidden=true;s.append(g);
+    if((last-i)%every===0)s.append(svg('text',{x:i===last?W:L+i*w+w/2,y:H-6,'text-anchor':i===last?'end':'middle'},say(d,{day:'numeric',month:'short'})));
+  });
+  return el('section','card',el('h2','',title),el('p','soft',sub),s,el('details','',el('summary','','Show as a table'),table(['Day','#Number'],days.map((d,i)=>[say(d),vals[i]]).reverse())));
+}
+function draw(){
+  const n=+$('range').value,days=[...Array(n)].map((_,i)=>ago(n-1-i)),keys=days.map(dkey),inside=new Set(keys),ps=data;
+  const sum=(p,f)=>keys.reduce((a,k)=>a+(p.d[k]?.[f]||0),0),playing=ps.filter(p=>sum(p,'v')||sum(p,'r')),fresh=ps.filter(p=>inside.has(dkey(p.made)));
+  const total=f=>ps.reduce((a,p)=>a+sum(p,f),0),tile=(label,x,sub)=>el('div','card',el('span','soft',label),el('b','',x.toLocaleString('en')),el('span','soft',sub));
+  const span=`in the last ${n} days`,log=[];
+  for(const p of ps)for(const k of keys)if(p.d[k]?.v||p.d[k]?.r)log.push([k,p]);
+  log.sort((a,b)=>b[0].localeCompare(a[0])||(b[1].seen-a[1].seen));
+  const subs={};for(const p of ps)for(const k in p.k)subs[k]=(subs[k]||0)+p.k[k];const top=Object.entries(subs).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const empty=x=>el('p','soft',x),day=k=>new Date(+k.slice(1,5),k.slice(5,7)-1,+k.slice(7),12);
+  $('board').replaceChildren(
+    el('div','tiles',tile('Players',ps.length,'created so far'),tile('New players',fresh.length,span),tile('Active players',playing.length,span),tile('Log-ins',total('v'),span),tile('Rounds finished',total('r'),span)),
+    el('div','two',columns('Active players each day','Players who opened the game',days,keys.map(k=>ps.filter(p=>p.d[k]).length),'active'),columns('New players each day','Players created',days,keys.map(k=>ps.filter(p=>dkey(p.made)===k).length),'new')),
+    el('div','two',
+      el('section','card log',el('h2','','Who logged in'),el('p','soft','Newest first. Opening the game, or coming back after 30 minutes, counts as one log-in.'),log.length?table(['Day','Username','#Log-ins','#Rounds'],log.slice(0,200).map(([k,p])=>[say(day(k)),named(p),p.d[k].v||0,p.d[k].r||0])):empty('Nobody in this time range.')),
+      el('section','card',el('h2','','What they play'),el('p','soft','Rounds finished since counting began'),...(top.length?top.map(([k,v])=>{const i=el('i');i.style.width=100*v/top[0][1]+'%';return el('div','subj',el('span','',subject(k)),el('div','',i),el('span','n',String(v)))}):[empty('No finished rounds yet.')]))),
+    el('section','card',el('h2','','All players'),el('p','soft','Log-ins and rounds are totals since counting began. “Not seen yet” is a player made before counting began who has not opened the game since.'),ps.length?table(['Username','Created','Last seen','#Log-ins','#Rounds'],[...ps].sort((a,b)=>(b.seen||0)-(a.seen||0)||b.made-a.made).map(p=>[named(p),say(p.made),when(p.seen),p.v,p.r])):empty('No players yet.')));
+}
+const view=v=>{for(const x of ['login','setup','board'])$(x).hidden=x!==v;$('range').hidden=$('again').hidden=v!=='board';$('out').hidden=demo||v==='login'};
+const note=x=>{$('note').textContent=x;$('note').hidden=!x};
+async function open(){
+  if(demo){data=sample();view('board');note('Sample data. These players are made up.');return draw()}
+  if(!who)return view('login');
+  note('Loading…');$('board').style.opacity=.5;
+  try{data=await load();view('board');draw();note(`Updated at ${time(new Date())}.`)}
+  catch(e){
+    if(e===401){keep(null);view('login');note('Please sign in again.')}
+    else if(e===403){view('setup');note('');const r=await fetch('sync-rules/firestore.rules',{cache:'no-store'}).catch(()=>null);$('rules').value=r?.ok?(await r.text()).replace("'CREATOR_UID'",`'${who.uid}'`):'The rules could not be loaded. Refresh the page.'}
+    else{$('out').hidden=$('again').hidden=false;note('Could not load the numbers. Check the internet and press Refresh.')}
+  }finally{$('board').style.opacity=1}
+}
+$('login').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('err').textContent='';try{await signIn($('email').value.trim(),$('pass').value);$('pass').value='';await open()}catch(x){$('err').textContent=why(typeof x==='string'?x:'')}finally{$('go').disabled=false}};
+$('copy').onclick=async()=>{const r=$('rules');try{await navigator.clipboard.writeText(r.value)}catch{r.select();document.execCommand('copy')}$('copy').textContent='Copied'};
+$('retry').onclick=$('again').onclick=open;$('range').onchange=draw;$('out').onclick=()=>{keep(null);data=null;$('board').replaceChildren();note('');view('login')};
+let wide=innerWidth;addEventListener('resize',()=>{if(data&&innerWidth!==wide){wide=innerWidth;draw()}});
+open();
+}
+</script>
+</body>
+</html>
