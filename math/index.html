@@ -313,6 +313,8 @@ tileq:'בּוֹנִים אֶת הַמִּלָּה.',spellq:'כּוֹתְבִים
  gotit:'הֵבַנְתִּי',next:'הָלְאָה',check:'בְּדִיקָה',undo:'בִּטּוּל',redo:'נִקּוּי',readit:'קָרָאתִי!',yesno:['כֵּן','לֹא'],top:g=>`סִיַּמְנוּ אֶת הַשָּׁלָב הָאַחֲרוֹן! עַכְשָׁו אֶפְשָׁר לִבְחֹר כִּתָּה ${g}.`,
  winT:'חָבֵר חָדָשׁ!',winP:'סִיַּמְנוּ עֶשֶׂר שְׁאֵלוֹת, וְחָבֵר חָדָשׁ הִגִּיעַ!',allT:'כָּל הַכָּבוֹד!',allP:'סִיַּמְנוּ עוֹד עֶשֶׂר שְׁאֵלוֹת. כָּל הַחֲבֵרִים כָּאן!',again:'עוֹד פַּעַם',stop:'סִיַּמְנוּ לְהַיּוֹם',test:'שָׁלוֹם! לוֹמְדִים עִבְרִית.'};
 const t=()=>(view==='play'||view==='win')&&tongue()==='he'&&!mute()?HTXT:T.en;
+// The words on the home screen when Hebrew is chosen.
+const MENU={grown:'מְבֻגָּרִים',player:'שַׂחְקָן',grade:'כִּתָּה',subj:{abc:'אוֹתִיּוֹת',read:'קְרִיאָה',write:'כְּתִיבָה'},step:(a,b)=>`שָׁלָב ${a} מִתּוֹךְ ${b}`,count:n=>n===1?'חָבֵר אֶחָד גָּר כָּאן':`${n} חֲבֵרִים גָּרִים כָּאן`};
 
 // ---------- the same player on every device (sync.js) ----------
 // p.key+':base' keeps what this device and the online copy last agreed on, so that progress made on two devices adds up.
@@ -927,11 +929,12 @@ function show(v){
     if(mode==='pick')$('plist').replaceChildren(...P.list.map(p=>{const b=document.createElement('button'),x=document.createElement('span'),y=document.createElement('small');b.type='button';b.innerHTML=art(p.face%ART.length);x.textContent=`${p.first} ${p.last}`;y.textContent=p.user;y.dir='ltr';x.append(y);b.append(x);if(p===m)b.setAttribute('aria-current','true');b.onclick=()=>{if(p!==me()){playAs(p);preload()}show('home')};return b}));
   }
   if(v==='home'){
-    $('me').textContent=me()?.first||h.player;$('me').ariaLabel=`${h.player}: ${me()?.first||''}`;
-    const he=S.course==='he',g0=he?'he':S.grade;$('course').ariaLabel=h.learn;$('course').innerHTML=[['en','English'],['he','עִבְרִית']].map(([k,n])=>`<button type="button" lang="${k}" data-c="${k}" aria-pressed="${k===S.course}">${n}</button>`).join('');$('novoice').textContent=h.vhe;$('novoice').hidden=!(he&&mute());
-    $('grades').innerHTML=`<span>${h.grade}</span>`+[1,2,3,4].map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===(he?heG():S.grade)}">${g}</button>`).join('');
-    $('cards').innerHTML=[he?['abc',PIC.lion]:['math',PIC.rocket],['read',PIC.rabbit],['write',PIC.fox]].map(([k,m])=>`<button type="button" data-s="${k}">${draws(m)}<span>${h.subj[k]}<small>${h.step(levelOf(k+g0)%(he?HEN:99)+1,levelsIn(k+g0))}</small></span></button>`).join('');
-$('count').textContent=h.count(S.friends);$('friends').innerHTML=ART.slice(0,S.friends>13?ART.length:16).map((_,i)=>i<S.friends?`<button type="button" data-f="${i}" aria-label="${h.count(1).split('.')[0]}">${art(i)}</button>`:`<div class="off">${art(i)}</div>`).join('')}
+    const he=S.course==='he',m=he?MENU:h;$('grown').textContent=m.grown;$('home').lang=he?'he':'en';for(const x of ['grades','cards','count'])$(x).dir=he?'rtl':'ltr';
+    $('me').textContent=me()?.first||m.player;$('me').ariaLabel=`${m.player}: ${me()?.first||''}`;
+    const g0=he?'he':S.grade;$('course').ariaLabel=h.learn;$('course').innerHTML=[['en','English'],['he','עִבְרִית']].map(([k,n])=>`<button type="button" lang="${k}" data-c="${k}" aria-pressed="${k===S.course}">${n}</button>`).join('');$('novoice').textContent=h.vhe;$('novoice').hidden=!(he&&mute());
+    $('grades').innerHTML=`<span>${m.grade}</span>`+[1,2,3,4].map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===(he?heG():S.grade)}">${g}</button>`).join('');
+    $('cards').innerHTML=[he?['abc',PIC.lion]:['math',PIC.rocket],['read',PIC.rabbit],['write',PIC.fox]].map(([k,pic])=>`<button type="button" data-s="${k}">${draws(pic)}<span>${m.subj[k]}<small>${m.step(levelOf(k+g0)%(he?HEN:99)+1,levelsIn(k+g0))}</small></span></button>`).join('');
+$('count').textContent=m.count(S.friends);$('friends').innerHTML=ART.slice(0,S.friends>13?ART.length:16).map((_,i)=>i<S.friends?`<button type="button" data-f="${i}" aria-label="${m.count(1).split('.')[0]}">${art(i)}</button>`:`<div class="off">${art(i)}</div>`).join('')}
   $('game').classList.toggle('heb',R?.grade==='he');$('win').dir=$('q').dir=h===HTXT?'rtl':'ltr';if(v!=='play'&&v!=='win')window.FUN?.stop();
   if(v==='play'){draw();paper()}
   if(v==='win'){const n=R?.fresh;$('wt').textContent=n?h.winT:h.allT;$('wp').textContent=R?.top?h.top((R.hg||R.grade)+1):n?h.winP:h.allP;$('who').innerHTML=art(n?S.friends-1:S.rounds%ART.length);$('more').textContent=h.again;$('stop').textContent=h.stop}

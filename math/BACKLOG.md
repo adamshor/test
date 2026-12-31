@@ -28,6 +28,7 @@
 
 ## Done
 
+- Home screen menu in Hebrew, with vowel marks, when Hebrew is chosen. The game's name and the Grown-ups page stay in English.
 - Grade buttons in Hebrew too: the 20 levels are shared out over grades 1 to 4, five in each, and each grade keeps its own place.
 - Hebrew through first grade: ten more levels (11 to 20), from small words in front of a word to stories of 55 to 65 words, with dictation, word families and writing on paper, all in the recorded voice.
 - Creator page (`admin.html`): how many players, who logs in, when, and how much they play.
