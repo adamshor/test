@@ -305,7 +305,7 @@ function playAs(p){R=null;P.now=p.user;put(PKEY,P);S={...fresh(),...keep(),...re
 const keep=()=>({sound:S.sound,paper:S.paper,left:S.left,voice:S.voice,fun:S.fun});     // how the device is set up, for a new player
 // Inside the Hebrew lessons the text is Hebrew, with vowel marks, and the speaker button reads it out. Without a Hebrew voice it stays English.
 const HTXT={...T.en,yes:['כֵּן!','נָכוֹן!','אֵיזֶה יֹפִי!','חֲשִׁיבָה מְצֻיֶּנֶת!'],row:n=>({2:'שְׁתַּיִם',3:'שָׁלוֹשׁ',4:'אַרְבַּע',5:'חָמֵשׁ',6:'שֵׁשׁ',7:'שֶׁבַע',8:'שְׁמוֹנֶה',9:'תֵּשַׁע',10:'עֶשֶׂר'}[n]||n)+' בְּרֶצֶף!',stuck:'לֹא מְוַתְּרִים. כָּכָה לוֹמְדִים!',
- newl:'אוֹת חֲדָשָׁה.',newm:'נִקּוּד חָדָשׁ.',which1:'מָה שׁוֹמְעִים?',firstq:'בְּאֵיזוֹ אוֹת מַתְחִילָה הַמִּלָּה?',missq:'מָה חָסֵר בַּמִּלָּה?',tileq:'בּוֹנִים אֶת הַמִּלָּה.',spellq:'כּוֹתְבִים אֶת הַמִּלָּה.',quizq:'קוֹרְאִים אֶת הַסִּפּוּר וְעוֹנִים.',
+ newl:'אוֹת חֲדָשָׁה.',newm:'נִקּוּד חָדָשׁ.',which1:'מַה שּׁוֹמְעִים?',firstq:'בְּאֵיזוֹ אוֹת מַתְחִילָה הַמִּלָּה?',missq:'אֵיזֶה חֵלֶק חָסֵר בַּמִּלָּה?',tileq:'בּוֹנִים אֶת הַמִּלָּה.',spellq:'כּוֹתְבִים אֶת הַמִּלָּה.',quizq:'קוֹרְאִים אֶת הַסִּפּוּר וְעוֹנִים.',
  isit:'זֶה נָכוֹן?',match:'אֵיזוֹ תְּמוּנָה מַתְאִימָה?',which:'אֵיזוֹ מִלָּה מַתְאִימָה?',orderq:'מְסַדְּרִים אֶת הַמִּלִּים.',aloudq:'קוֹרְאִים בְּקוֹל לְמִישֶׁהוּ גָּדוֹל.',traceq:'עוֹבְרִים עַל הַמִּלָּה עִם הָאֶצְבַּע.',tracel:'עוֹבְרִים עַל הָאוֹת עִם הָאֶצְבַּע.',
  gotit:'הֵבַנְתִּי',next:'הָלְאָה',check:'בְּדִיקָה',undo:'בִּטּוּל',redo:'נִקּוּי',readit:'קָרָאתִי!',yesno:['כֵּן','לֹא'],top:()=>'',
  winT:'חָבֵר חָדָשׁ!',winP:'סִיַּמְנוּ עֶשֶׂר שְׁאֵלוֹת, וְחָבֵר חָדָשׁ הִגִּיעַ!',allT:'כָּל הַכָּבוֹד!',allP:'סִיַּמְנוּ עוֹד עֶשֶׂר שְׁאֵלוֹת. כָּל הַחֲבֵרִים כָּאן!',again:'עוֹד פַּעַם',stop:'סִיַּמְנוּ לְהַיּוֹם',test:'שָׁלוֹם! לוֹמְדִים עִבְרִית.'};
@@ -562,6 +562,7 @@ function answer(v){
   if(S.sound)speak(q.done?(q.shown?words(q.hide==='b'?`${q.a}+${q.b}=${total(q)}`:`${q.a}${q.op==='+'?'+':'−'}${q.b}=${ans(q)}`):q.praise):words((q.tip?tip(q.tip):t().retry)+' '+hintText(q)));
 }
 function start(subj=S.subj){
+  if(S.course==='he'&&subj==='math')subj='abc';if(S.course!=='he'&&subj==='abc')subj='read';   // the switch may have been moved on another device
   wake();up=false;S.subj=subj;save();window.FUN?.stop();
   R={subj,grade:S.course==='he'?'he':S.grade,i:0,first:0,scored:0,streak:0,repeat:[],list:[]};
   R.list=isSum()?buildSums():buildItems();hold();show('play');auto();
@@ -580,7 +581,7 @@ function next(){
   for(const e in S.err)if((S.err[e]*=.85)<.3)delete S.err[e];
   for(const e in S.mix)if((S.mix[e]*=.85)<.3)delete S.mix[e];
   S.rounds++;R.fresh=S.friends<ART.length;if(R.fresh)S.friends++;
-  save();beep(523,659,784,1047);show('win');cheer({big:true});
+  save();beep(523,659,784,1047);show('win');cheer({big:true});if(S.sound&&R.grade==='he')speak((R.fresh?HTXT.winT+' '+HTXT.winP:HTXT.allT+' '+HTXT.allP)+' '+HTXT.again+'?');
 }
 
 // ---------- what she is good at, and what she needs ----------
@@ -618,7 +619,7 @@ const TIPS={
  back:['The answer is in the story. Look back and find it.','הַתְּשׁוּבָה נִמְצֵאת בַּסִּפּוּר. חוֹזְרִים וּמְחַפְּשִׂים.','Finding the answer in a story'],
  slow:['Read it again slowly, one word at a time.','קוֹרְאִים שׁוּב לְאַט, מִלָּה אַחַר מִלָּה.','Reading a whole sentence closely'],
  parts:['Cover one part of the word and look at the rest.','מכסים חלק אחד של המילה ומסתכלים על השאר.','Beginnings and endings of words'],
- marks:['The letters are right. Now look at the little marks.','הָאוֹתִיּוֹת נְכוֹנוֹת. עַכְשָׁו מִסְתַּכְּלִים עַל הַנִּקּוּד.','The vowel marks in Hebrew'],
+ marks:['Nearly! Now look at the little marks.','כִּמְעַט! עַכְשָׁו מִסְתַּכְּלִים עַל הַנִּקּוּד.','The vowel marks in Hebrew'],
  twin:['Two letters make that sound. Try the other one.','יֵשׁ שְׁתֵּי אוֹתִיּוֹת עִם הַצְּלִיל הַזֶּה. מְנַסִּים אֶת הַשְּׁנִיָּה.','Hebrew letters that sound the same'],
  look:['Look closely. Some letters look almost the same.','מִסְתַּכְּלִים טוֹב. יֵשׁ אוֹתִיּוֹת שֶׁדּוֹמוֹת מְאוֹד.','Letters that look alike in Hebrew'],
  head:['Look for the word that starts the sentence, on the right.','מְחַפְּשִׂים אֶת הַמִּלָּה שֶׁמַּתְחִילָה אֶת הַמִּשְׁפָּט, מִיָּמִין.','Which word starts a sentence'],
@@ -632,12 +633,12 @@ function sumTip(a,op,b,right,v){
   if(Math.abs(v-right)===10&&right>=10&&v>=0)return 'ten';
   if(v===a||v===b)return 'same';return 'far';
 }
-const LIKE=['דרך','החת','בכ','וזן','םס','עצץ','גנ','טמ'], SOUND={ע:'א',ת:'ט',ק:'כ',ח:'כ',ו:'ב',ש:'ס'};
-function wordTip(want,got){
+const LIKE=['דרך','החת','בכ','וזן','םס','עצץ','גנ','טמ'], TWINS=['אע','טת','כק','כח','ךח','בו','סש','םמ','ןנ','ךכ','ףפ','ץצ'];                       // TWINS: letters that can sound the same
+function wordTip(want,got,full=want){
   if(!got)return 'far';
   if(HE.test(want)){
-    const a=bare(want),b=bare(got);if(a===b)return 'marks';
-    if(a.length===b.length){const d=[...a].map((x,i)=>[x,b[i]]).filter(x=>x[0]!==x[1]);if(d.length===1){if((SOUND[d[0][0]]||d[0][0])===(SOUND[d[0][1]]||d[0][1])&&want===a)return 'twin';if(LIKE.some(g=>g.includes(d[0][0])&&g.includes(d[0][1])))return 'look'}}
+    const a=bare(want),b=bare(got);if(a===b||(want!==a&&a.replace(/[וי]/g,'')===b.replace(/[וי]/g,'')))return 'marks';
+    if(a.length===b.length){const d=[...a].map((x,i)=>[x,b[i]]).filter(x=>x[0]!==x[1]);if(d.length===1){const i=[...a].findIndex((x,j)=>x!==b[j]),c=(full.match(/[א-ת][\u05b0-\u05c7]*/g)||[])[i]||'',hard=c.includes('\u05bc'),p=TWINS.find(g=>g.includes(d[0][0])&&g.includes(d[0][1]));if(p&&want===a&&!(p==='סש'&&c.includes('\u05c1'))&&!(c[0]==='כ'&&(p==='כח'?hard:p==='כק'&&!hard))&&!(p==='בו'&&(hard||c.includes('\u05b9'))))return 'twin';if(LIKE.some(g=>g.includes(d[0][0])&&g.includes(d[0][1])))return 'look'}}
     want=a;got=b;
   }
   if(want.length!==got.length&&[...want].sort().join('')!==[...got].sort().join('')&&Math.abs(want.length-got.length)===1&&!/^(ch|sh|th)/.test(want+got)){
@@ -700,16 +701,18 @@ function buildItems(){
   const pool=lv=>math?Array.from({length:16},()=>SUMS[R.grade][lv]()):LESSONS[R.grade].levels[lv][from].filter(q=>!he||known(q,lv));
   const wish=q=>(seen.includes(qid(q))?0:3)+Math.random()*2+(q.w||typeof q.a==='string'?(q.o||[]).reduce((m,o)=>m+(typeof o==='string'?S.mix[mixUp(['miss','first'].includes(q.t)?answerOf(q):q.w||q.a,o)]||0:0),0):0);   // unseen first, then the letters she mixes up
   const take=(lv,c)=>{const p=pool(lv).map(q=>[wish(q),q]).sort((a,b)=>b[0]-a[0]);for(const [,q] of p){if(c<=0)break;if(add(q,lv))c--}};
-  for(const x of shuffle((S.again[k]||[]).filter(x=>x.lv<=l)).slice(0,2)){const q=math?x.q:LESSONS[R.grade].levels[x.lv]?.[R.subj].find(q=>qid(q)===x.id);if(q&&!(deaf&&ears(q)))add(q,x.lv)}   // missed before
+  for(const x of shuffle((S.again[k]||[]).filter(x=>x.lv<=l)).slice(0,2)){const q=math?x.q:(he?[R.subj,'abc','read','write']:[R.subj]).flatMap(f=>LESSONS[R.grade].levels[x.lv]?.[f]||[]).find(q=>qid(q)===x.id);if(q&&!(deaf&&ears(q)))add(q,x.lv)}   // missed before
   if(l>0)take(weakLevel(k,l),1),take(weakLevel(k,l),1);
-  take(l,size-list.length);if(he&&list.length<size){from='abc';take(l,size-list.length);cap=CAP;take(l,size-list.length);from=R.subj}if(list.length<size)take(Math.max(0,l-1),size-list.length);
+  take(l,size-list.length);if(he&&list.length<size){from='abc';take(l,size-list.length);cap=CAP;take(l,size-list.length);from=R.subj}
+  if(deaf)for(const f of ['read','write','abc'])if(list.length<size){from=f;take(l,size-list.length);if(l)take(l-1,size-list.length)}from=R.subj;   // no voice: fill up from the other two
+  if(list.length<size)take(Math.max(0,l-1),size-list.length);
   if(!math){for(const q of list)if(!seen.includes(qid(q)))seen.push(qid(q));if(seen.length>30)seen.splice(0,seen.length-30)}
   if(math)shuffle(list);else shuffle(list).sort((a,b)=>RANK[a.t]-RANK[b.t]);
   return [...meets.map(x=>LESSONS.he.meet[x]&&{...LESSONS.he.meet[x],id:x,lv:l}),...list].map(ready);
 }
 function ready(q){
   q={...q,tries:0,help:false,done:false,shown:false,wrong:[],put:[],val:'',tip:'',ink:[]};
-  const right=answerOf(q),hint=R.grade==='he'&&LESSONS.he.hints[q.t];if(hint)[q.h,q.hh]=hint;
+  const right=answerOf(q),hint=R.grade==='he'&&LESSONS.he.hints[q.t];if(hint)[q.h,q.hh]=hint;if(hint&&q.t==='name'&&/^[בכפםןךףץ]$/.test(q.a))[q.h,q.hh]=['Which word has this letter in it?','בְּאֵיזוֹ מִלָּה שׁוֹמְעִים אֶת הָאוֹת הַזֹּאת?'];
   if(q.t==='yn')q.opts=['yes','no'];else if(q.t==='scene')q.opts=shuffle([q.a,...q.o]).map(x=>x.join(' '));else if(q.t==='part')q.opts=[...new Set(q.parts)];
   else if(q.o)q.opts=shuffle([right,...q.o]);
   if(q.t==='tiles')q.bank=shuffle([...q.g,...q.x]);
@@ -770,7 +773,7 @@ function drawItem(q){
     case 'fix':b=`<p class="ask">${q.q}</p>`;p=grid('long');break;
     case 'tiles':b=(q.help||q.tries?'':note('tileq'))+(pic?`<div class="bigpic" style="width:${heb&&(q.help||q.tries)?52:96}px">${draws(pic)}</div>`:'')+spk()+tray();p=bank();break;
     case 'order':b=`<p class="ask">${h.orderq}</p>`+tray();p=bank();break;
-    case 'spell':b=note('spellq')+spk()+typed(q.val);p=letters(q);break;
+    case 'spell':b=note('spellq')+(he&&pic&&(mute()||!(q.help||q.tries))?`<div class="bigpic" style="width:${q.help||q.tries?64:96}px">${draws(pic)}</div>`:'')+(he&&mute()?'':spk())+typed(q.val);p=letters(q);break;
     case 'dict':b=spk()+typed(q.val);p=letters(q);break;
     case 'trace':b=(blind(q)?`<p class="ask">${q.look?h.look:h.freeq}</p><div class="said">${w}</div>`:`<p class="ask">${he&&w.length<2?h.tracel:h.traceq}</p>`)+(q.tip?`<p>${q.tip}</p>`:'')+'<canvas id="trace"></canvas>';p=`<div class="duo"><button type="button" data-k="wipe">${h.redo}</button><button type="button" class="big" data-k="traced">${q.look?h.wrote:h.check}</button></div>`;break;
     case 'aloud':b=`<p class="ask">${h.aloudq}</p><p class="sent">${sent(q.s)}</p>`;p=`<button type="button" class="big" style="width:100%" data-k="free">${h.readit}</button>`;break;
@@ -838,7 +841,7 @@ function wrong(q,k,got,keep){
   if(q.t==='num')keepWork(q,q.s,got);
   if(q.tries>=(q.opts?.length===2?1:2)){q.done=q.shown=true;q.praise='';if(firstTime()){R.scored++;learn(key,q.lv,false)}}
   save();draw();
-  if(S.sound)speak(q.done?(q.t==='num'?'':SAY.done(q)||aided(q)):q.t==='num'?tip(k):tipSaid(k)+' '+aided(q));
+  if(S.sound)speak(q.done?(q.t==='num'?'':SAY.done(q)||(R.grade==='he'&&q.t==='yn'?HTXT.isit+' '+HTXT.yesno[1]+'.':aided(q))):q.t==='num'?tip(k):tipSaid(k)+' '+aided(q));
 }
 const rawOf=q=>{const o={};for(const k of ['t','w','s','a','o','h','g','x','i','n','q','p','c','alt','parts','lv','pic','say'])if(q[k]!==undefined)o[k]=q[k];return o};
 const lead=(a,b)=>{let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return i};
@@ -858,7 +861,7 @@ const ACT={
   caps(q){q.caps=!q.caps;draw()},
   typed(q){
     const g=q.val.trim(),a=answerOf(q);if(!g)return;if(g===a)return right(q);const keep=lead(a,g);let k='build';
-    if(q.t==='spell')k=wordTip(a,g);else if(g[0]!==a[0]&&g[0].toLowerCase()===a[0].toLowerCase())k='capital';else if(g===a.slice(0,-1)||(g.slice(0,-1)===a.slice(0,-1)))k='mark';else if(!keep)k='start';
+    if(q.t==='spell')k=wordTip(a,g,q.w);else if(g[0]!==a[0]&&g[0].toLowerCase()===a[0].toLowerCase())k='capital';else if(g===a.slice(0,-1)||(g.slice(0,-1)===a.slice(0,-1)))k='mark';else if(!keep)k='start';
     if(keep<a.length)q.val=a.slice(0,keep);wrong(q,k,q.t==='spell'?g:null);
   },
   num(q,v){if(String(q.val).length<4){q.val=String(+(q.val+String(v)));draw()}},
@@ -887,7 +890,7 @@ function voiceBox(){
   const h=t(),rec=REC[tongue()],l=rec?[]:voices(),no=mute();$('vt').textContent=h.vt;$('vp').textContent=no?h.vno:rec?h.vp:h.vpd;$('vtry').textContent=h.vtry;$('vtry').hidden=no;$('vs').textContent='';
   const e=$('voice');e.hidden=!l.length;e.ariaLabel=h.vt;e.replaceChildren(...l.map(v=>new Option(v.name,v.voiceURI)));if(l.length)e.value=voice().voiceURI;
 }
-const heard=()=>{if(view==='play'){if(R.grade==='he'&&R.list[R.i].t!=='trace')draw();$('say').hidden=isSum()?mute():!spoken(R.list[R.i])}if(view==='adult')voiceBox();if(view==='home')$('novoice').hidden=!(S.course==='he'&&mute())};
+const heard=()=>{if(view==='play'){const q=R.list[R.i],he=R.grade==='he';if(he&&mute()&&!R.i&&!q.tries&&!q.done&&!q.ink.length){R.list=buildItems();draw()}else if(he&&q.t!=='trace')draw();$('say').hidden=isSum()?mute():!spoken(R.list[R.i])||(he&&mute())}if(view==='adult')voiceBox();if(view==='home')$('novoice').hidden=!(S.course==='he'&&mute())};
 TTS?.addEventListener?.('voiceschanged',heard);
 const levelNames=(b,g)=>b==='math'?(g===1?t().lv:t().lvn[g]):(window.LESSONS?.[g]?.levels||[]).map(l=>l.name);
 const cut=k=>k.endsWith('he')?[k.slice(0,-2),'he']:[k.slice(0,-1),+k.slice(-1)], keyName=k=>{const [b,g]=cut(k);return g==='he'?`Hebrew ${t().subj[b].toLowerCase()}`:`${t().subj[b]}, ${t().grade} ${g}`};
