@@ -26,7 +26,7 @@
 
 ## Done
 
-- Hebrew through first grade: ten more levels (11 to 20), from small words in front of a word to stories of 55 to 65 words, with dictation, word families and writing on paper, all in the recorded voice. Not live yet.
+- Hebrew through first grade: ten more levels (11 to 20), from small words in front of a word to stories of 55 to 65 words, with dictation, word families and writing on paper, all in the recorded voice.
 - Creator page (`admin.html`): how many players, who logs in, when, and how much they play.
 - Natural recorded voice for the Hebrew lessons, the same on every device.
 - Hebrew version: a switch on the main screen between English and Hebrew. Letters, reading and writing in 10 steps, every word with its vowel marks, instructions written and spoken in Hebrew.
